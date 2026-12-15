@@ -313,6 +313,11 @@ pub enum Apuesta {
 }
 
 impl Prevision {
+    /// Media esperada (local, visitante) de una estadística
+    pub fn media(&self, est: Estadistica) -> Option<(f64, f64)> {
+        self.medias.get(&format!("{est:?}")).copied()
+    }
+
     /// Probabilidad de que salga una apuesta
     pub fn probabilidad(&self, apuesta: &Apuesta) -> Option<f64> {
         match apuesta {
@@ -556,6 +561,50 @@ fn normalizar(nombre: &str) -> String {
         .collect()
 }
 
+/// Nombre corto y bonito que se enseña en la app (football-data -> app)
+const NOMBRES_APP: [(&str, &str); 24] = [
+    ("Espanol", "Espanyol"),
+    ("Ath Madrid", "Atlético de Madrid"),
+    ("Ath Bilbao", "Athletic Club"),
+    ("Real Madrid", "Real Madrid"),
+    ("Barcelona", "Barcelona"),
+    ("Sociedad", "Real Sociedad"),
+    ("Betis", "Betis"),
+    ("Celta", "Celta de Vigo"),
+    ("Vallecano", "Rayo Vallecano"),
+    ("Santander", "Racing de Santander"),
+    ("La Coruna", "Deportivo"),
+    ("Alaves", "Alavés"),
+    ("Elche", "Elche"),
+    ("Getafe", "Getafe"),
+    ("Girona", "Girona"),
+    ("Levante", "Levante"),
+    ("Mallorca", "Mallorca"),
+    ("Osasuna", "Osasuna"),
+    ("Oviedo", "Real Oviedo"),
+    ("Sevilla", "Sevilla"),
+    ("Valencia", "Valencia"),
+    ("Villarreal", "Villarreal"),
+    ("Malaga", "Málaga"),
+    ("Las Palmas", "Las Palmas"),
+];
+
+/// Nombre de la app a partir del nombre de football-data
+fn nombre_desde_fd(fd: &str) -> String {
+    NOMBRES_APP
+        .iter()
+        .find(|(f, _)| *f == fd)
+        .map_or_else(|| fd.to_string(), |(_, app)| app.to_string())
+}
+
+/// Nombre de la app a partir del nombre de OddsPapi ("RC Deportivo de A Coruna" -> "Deportivo")
+pub fn nombre_app(nombre_oddspapi: &str) -> String {
+    match nombre_football_data(nombre_oddspapi) {
+        Some(fd) => nombre_desde_fd(fd),
+        None => nombre_oddspapi.to_string(),
+    }
+}
+
 /// Busca el nombre de football-data de un equipo de OddsPapi
 pub fn nombre_football_data(nombre_oddspapi: &str) -> Option<&'static str> {
     let n = normalizar(nombre_oddspapi);
@@ -584,6 +633,45 @@ pub struct Pick {
     pub probabilidad: f64, // en %
     pub valor: f64,        // en %
     pub apuesta: Apuesta,
+    // Datos que explican el pick (los picks antiguos no lo tienen)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub detalle: Option<Detalle>,
+}
+
+/// Cuota de una casa para la apuesta del pick
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct CuotaCasa {
+    pub casa: String,
+    pub cuota: f64,
+}
+
+/// Un partido reciente de un equipo, para la pantalla de detalle
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct PartidoDetalle {
+    pub fecha: String,     // "06/12"
+    pub rival: String,     // "Betis"
+    pub marcador: String,  // "2-1" (local-visitante)
+    pub resultado: String, // "V", "E" o "D" (visto desde el equipo)
+    pub dato: f64,         // la estadística del pick en ese partido
+}
+
+/// Todo lo que enseña la pantalla "Por qué este pick"
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Detalle {
+    pub explicacion: String,
+    pub prob_casa: f64,          // lo que cree la casa (100 / cuota), en %
+    pub estadistica: String,     // "goles", "córners"...
+    pub esperado_local: f64,     // lo que espera el modelo de cada equipo
+    pub esperado_visitante: f64,
+    pub cuotas: Vec<CuotaCasa>,  // la misma apuesta en cada casa
+    pub forma_local: String,     // últimos 5 partidos, ej. "VVEDV" (el último a la derecha)
+    pub forma_visitante: String,
+    pub titulo_local: String,    // "Sevilla en casa"
+    pub titulo_visitante: String,
+    pub etiqueta_local: String,  // qué significa el dato: "goles marcados"
+    pub etiqueta_visitante: String,
+    pub ultimos_local: Vec<PartidoDetalle>,
+    pub ultimos_visitante: Vec<PartidoDetalle>,
 }
 
 /// Recorre todas las cuotas de todas las casas y devuelve la apuesta con más valor
@@ -599,9 +687,13 @@ pub fn mejor_apuesta(
     visitante: &str,
     local_fd: &str,
     visitante_fd: &str,
+    jugados: &[PartidoJugado],
+    dia: NaiveDate,
 ) -> Option<Pick> {
     // 1. Mejor cuota de cada apuesta entre todas las casas
     let mut mejores: HashMap<String, (f64, String, Apuesta)> = HashMap::new();
+    // y la cuota de cada casa (para enseñarlas en el detalle)
+    let mut todas: HashMap<String, Vec<CuotaCasa>> = HashMap::new();
     for (codigo, nombre_casa) in casas {
         let casa = &casas_api[*codigo];
         if casa.is_null() || casa["suspended"].as_bool() == Some(true) {
@@ -617,6 +709,12 @@ pub fn mejor_apuesta(
                 }
                 let cuota = precio["price"].as_f64().unwrap_or(0.0);
                 let clave = format!("{id_mercado}-{id_resultado}");
+                if cuota > 1.0 {
+                    todas.entry(clave.clone()).or_default().push(CuotaCasa {
+                        casa: nombre_casa.to_string(),
+                        cuota,
+                    });
+                }
                 if cuota > mejores.get(&clave).map_or(0.0, |m| m.0) {
                     mejores.insert(clave, (cuota, nombre_casa.to_string(), apuesta.clone()));
                 }
@@ -625,8 +723,8 @@ pub fn mejor_apuesta(
     }
 
     // 2. De las que están en el rango de cuota, la de más valor
-    let mut mejor: Option<Pick> = None;
-    for (cuota, casa, apuesta) in mejores.into_values() {
+    let mut mejor: Option<(Pick, String)> = None;
+    for (clave, (cuota, casa, apuesta)) in mejores.into_iter() {
         if !(CUOTA_MIN..=CUOTA_MAX).contains(&cuota) {
             continue;
         }
@@ -653,13 +751,13 @@ pub fn mejor_apuesta(
                 continue;
             }
         }
-        if mejor.as_ref().map_or(true, |m| valor * 100.0 > m.valor) {
+        if mejor.as_ref().map_or(true, |m| valor * 100.0 > m.0.valor) {
             let categoria = match &apuesta {
                 Apuesta::MasMenos { est, .. } => est.nombre().to_string(),
                 Apuesta::AmbosMarcan(_) => "ambos marcan".to_string(),
                 _ => "resultado".to_string(),
             };
-            mejor = Some(Pick {
+            mejor = Some((Pick {
                 id_partido: id_partido.to_string(),
                 fecha: fecha.to_string(),
                 local: local.to_string(),
@@ -673,8 +771,182 @@ pub fn mejor_apuesta(
                 probabilidad: (prob * 1000.0).round() / 10.0,
                 valor: (valor * 1000.0).round() / 10.0,
                 apuesta,
-            });
+                detalle: None,
+            }, clave));
         }
     }
-    mejor
+
+    // 3. Datos que explican el pick elegido
+    let (mut pick, clave) = mejor?;
+    let mut cuotas = todas.remove(&clave).unwrap_or_default();
+    cuotas.sort_by(|a, b| b.cuota.total_cmp(&a.cuota));
+    pick.detalle = Some(crear_detalle(&pick, prevision, jugados, local_fd, visitante_fd, dia, cuotas));
+    Some(pick)
+}
+
+// ---------------------------------------------------------------------
+//  Detalle del pick ("Por qué este pick")
+// ---------------------------------------------------------------------
+
+/// Número con coma: es(1.25, 1) -> "1,3"
+fn es(x: f64, decimales: usize) -> String {
+    format!("{x:.decimales$}").replace('.', ",")
+}
+
+/// Últimos `n` partidos de un equipo antes del día del pick (el más reciente primero).
+/// `sitio`: Some(true) solo en casa, Some(false) solo fuera, None todos.
+fn ultimos<'a>(jugados: &'a [PartidoJugado], equipo: &str, sitio: Option<bool>, dia: NaiveDate, n: usize) -> Vec<&'a PartidoJugado> {
+    let mut lista: Vec<&PartidoJugado> = jugados
+        .iter()
+        .filter(|p| p.fecha < dia)
+        .filter(|p| match sitio {
+            Some(true) => p.local == equipo,
+            Some(false) => p.visitante == equipo,
+            None => p.local == equipo || p.visitante == equipo,
+        })
+        .collect();
+    lista.sort_by(|a, b| b.fecha.cmp(&a.fecha));
+    lista.truncate(n);
+    lista
+}
+
+/// "V", "E" o "D" visto desde el equipo
+fn resultado_de(p: &PartidoJugado, equipo: &str) -> &'static str {
+    let (mios, suyos) = if p.local == equipo { (p.goles_l, p.goles_v) } else { (p.goles_v, p.goles_l) };
+    if mios > suyos {
+        "V"
+    } else if mios == suyos {
+        "E"
+    } else {
+        "D"
+    }
+}
+
+fn crear_detalle(
+    pick: &Pick,
+    prevision: &Prevision,
+    jugados: &[PartidoJugado],
+    local_fd: &str,
+    visitante_fd: &str,
+    dia: NaiveDate,
+    cuotas: Vec<CuotaCasa>,
+) -> Detalle {
+    let local = pick.local.as_str();
+    let visitante = pick.visitante.as_str();
+
+    // Qué estadística mirar y qué dato enseñar de cada partido reciente:
+    // (estadística, etiqueta local, etiqueta visitante, dato del local en casa, dato del visitante fuera)
+    type Dato = fn(f64, f64) -> f64;
+    let a_favor_local: Dato = |l, _| l;
+    let en_contra_local: Dato = |_, v| v;
+    let suma: Dato = |l, v| l + v;
+    let etiquetas = |est: Estadistica| -> (&'static str, &'static str) {
+        match est {
+            Estadistica::Goles => ("goles marcados", "goles encajados"),
+            Estadistica::Corners => ("córners a favor", "córners en contra"),
+            Estadistica::Amarillas => ("amarillas propias", "amarillas del rival"),
+            Estadistica::Tiros => ("tiros hechos", "tiros recibidos"),
+            Estadistica::Paradas => ("paradas de su portero", "paradas del portero rival"),
+        }
+    };
+    let (est, etiqueta_l, etiqueta_v, dato_l, dato_v): (Estadistica, String, String, Dato, Dato) = match &pick.apuesta {
+        Apuesta::MasMenos { est, alcance, .. } => {
+            let (favor, contra) = etiquetas(*est);
+            match alcance {
+                // Lo que hace el local en casa y lo que concede el visitante fuera
+                Alcance::Local => (*est, favor.into(), contra.into(), a_favor_local, a_favor_local),
+                // Lo que concede el local en casa y lo que hace el visitante fuera
+                Alcance::Visitante => (*est, contra.into(), favor.into(), en_contra_local, en_contra_local),
+                Alcance::Total => {
+                    let t = format!("{} en el partido", est.nombre());
+                    (*est, t.clone(), t, suma, suma)
+                }
+            }
+        }
+        // 1X2, doble oportunidad y ambos marcan: goles de cada uno
+        _ => (Estadistica::Goles, "goles marcados".into(), "goles marcados".into(), a_favor_local, en_contra_local),
+    };
+
+    // Partidos recientes: el local en casa y el visitante fuera
+    let filas = |lista: Vec<&PartidoJugado>, equipo: &str, en_casa: bool, dato: Dato| -> Vec<PartidoDetalle> {
+        lista
+            .into_iter()
+            .map(|p| {
+                let (l, v) = est.valores(p, 0.0, false);
+                PartidoDetalle {
+                    fecha: p.fecha.format("%d/%m").to_string(),
+                    rival: nombre_desde_fd(if en_casa { &p.visitante } else { &p.local }),
+                    marcador: format!("{}-{}", p.goles_l, p.goles_v),
+                    resultado: resultado_de(p, equipo).to_string(),
+                    dato: dato(l, v),
+                }
+            })
+            .collect()
+    };
+    let ultimos_local = filas(ultimos(jugados, local_fd, Some(true), dia, 5), local_fd, true, dato_l);
+    let ultimos_visitante = filas(ultimos(jugados, visitante_fd, Some(false), dia, 5), visitante_fd, false, dato_v);
+
+    // Forma: últimos 5 partidos (en casa o fuera), el más reciente a la derecha
+    let forma = |equipo: &str| -> String {
+        ultimos(jugados, equipo, None, dia, 5).iter().rev().map(|p| resultado_de(p, equipo)).collect()
+    };
+
+    // Lo que espera el modelo
+    let (esp_l, esp_v) = prevision.media(est).unwrap_or((0.0, 0.0));
+    let prob = pick.probabilidad;
+    let prob_casa = 100.0 / pick.cuota;
+
+    let mut explicacion = match &pick.apuesta {
+        Apuesta::MasMenos { est, alcance, linea, mas } => {
+            let (esperado, quien) = match alcance {
+                Alcance::Total => (esp_l + esp_v, "entre los dos equipos".to_string()),
+                Alcance::Local if *est == Estadistica::Paradas => (esp_l, format!("del portero del {local}")),
+                Alcance::Visitante if *est == Estadistica::Paradas => (esp_v, format!("del portero del {visitante}")),
+                Alcance::Local => (esp_l, format!("del {local}")),
+                Alcance::Visitante => (esp_v, format!("del {visitante}")),
+            };
+            format!(
+                "El modelo espera {} {} {quien}. La línea es {}, así que calcula un {} % de que haya {} de {}.",
+                es(esperado, 1),
+                est.nombre(),
+                es(*linea, 1),
+                es(prob, 1),
+                if *mas { "más" } else { "menos" },
+                es(*linea, 1)
+            )
+        }
+        otra => {
+            let p = |r: &str| prevision.probabilidad(&Apuesta::Resultado(r.to_string())).unwrap_or(0.0) * 100.0;
+            let mut t = format!(
+                "Goles esperados: {local} {} - {} {visitante}. Con eso, el modelo da: gana {local} {} %, empate {} %, gana {visitante} {} %.",
+                es(esp_l, 1), es(esp_v, 1), es(p("1"), 1), es(p("X"), 1), es(p("2"), 1)
+            );
+            if matches!(otra, Apuesta::AmbosMarcan(_)) {
+                let ambos = prevision.probabilidad(&Apuesta::AmbosMarcan(true)).unwrap_or(0.0) * 100.0;
+                t.push_str(&format!(" Que marquen los dos: {} %.", es(ambos, 1)));
+            }
+            t
+        }
+    };
+    explicacion.push_str(&format!(
+        " La cuota {} de {} equivale a un {} %: es lo que cree la casa. El modelo le da un {} %, por eso el pick tiene un valor de +{} %.",
+        es(pick.cuota, 2), pick.casa, es(prob_casa, 1), es(prob, 1), es(pick.valor, 1)
+    ));
+
+    Detalle {
+        explicacion,
+        prob_casa: (prob_casa * 10.0).round() / 10.0,
+        estadistica: est.nombre().to_string(),
+        esperado_local: (esp_l * 100.0).round() / 100.0,
+        esperado_visitante: (esp_v * 100.0).round() / 100.0,
+        cuotas,
+        forma_local: forma(local_fd),
+        forma_visitante: forma(visitante_fd),
+        titulo_local: format!("{local} en casa"),
+        titulo_visitante: format!("{visitante} fuera"),
+        etiqueta_local: etiqueta_l,
+        etiqueta_visitante: etiqueta_v,
+        ultimos_local,
+        ultimos_visitante,
+    }
 }

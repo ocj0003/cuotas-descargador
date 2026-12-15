@@ -202,6 +202,9 @@ fn main() {
             candidatos.push(pick);
         }
 
+        // En la app se enseña el nombre corto ("Deportivo" en vez de "RC Deportivo de A Coruna")
+        let local = modelo::nombre_app(&local);
+        let visitante = modelo::nombre_app(&visitante);
         if let Some(resumen) = calcular_mejores_cuotas(&cuotas, local, visitante, fecha) {
             todos.push(resumen);
         } else {
@@ -281,8 +284,11 @@ fn analizar_partido(
         &cuotas["data"]["bookmakerOdds"]
     };
 
+    let local_app = modelo::nombre_app(local);
+    let visitante_app = modelo::nombre_app(visitante);
     modelo::mejor_apuesta(
-        casas_api, &CASAS, catalogo, &prevision, id, fecha, local, visitante, local_fd, visitante_fd,
+        casas_api, &CASAS, catalogo, &prevision, id, fecha, &local_app, &visitante_app, local_fd, visitante_fd,
+        jugados, dia,
     )
 }
 
