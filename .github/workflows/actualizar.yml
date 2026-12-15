@@ -1,0 +1,49 @@
+# =====================================================================
+#  ACTUALIZAR CUOTAS
+#  GitHub ejecuta el descargador de Rust automáticamente y guarda
+#  el cuotas.json nuevo en el repositorio. La app lo lee de aquí.
+# =====================================================================
+
+name: Actualizar cuotas
+
+on:
+  # Martes, jueves, viernes y sábado a las 07:17 UTC (08:17 en España).
+  # Así gastamos unas 190 peticiones al mes de las 250 gratis.
+  schedule:
+    - cron: "17 7 * * 2,4,5,6"
+  # Añade un botón "Run workflow" para lanzarlo a mano cuando queramos
+  workflow_dispatch:
+
+# Permiso para poder guardar el cuotas.json nuevo en el repositorio
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Guardar caché de Rust (para que compile más rápido)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+
+      - name: Ejecutar el descargador de cuotas
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: cargo run --release
+
+      - name: Guardar cuotas.json en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cuotas.json
+          git commit -m "Actualizar cuotas" || echo "No hay cambios"
+          git push

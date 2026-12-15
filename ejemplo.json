@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ejemplo1",
+    "sport_key": "soccer_spain_la_liga",
+    "commence_time": "2026-12-20T20:00:00Z",
+    "home_team": "Real Madrid",
+    "away_team": "Sevilla",
+    "bookmakers": [
+      {
+        "key": "casa_a",
+        "title": "Casa A",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Real Madrid",
+                "price": 1.72
+              },
+              {
+                "name": "Sevilla",
+                "price": 4.40
+              },
+              {
+                "name": "Draw",
+                "price": 3.90
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "casa_b",
+        "title": "Casa B",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Real Madrid",
+                "price": 1.78
+              },
+              {
+                "name": "Sevilla",
+                "price": 4.20
+              },
+              {
+                "name": "Draw",
+                "price": 3.80
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ejemplo2",
+    "sport_key": "soccer_spain_la_liga",
+    "commence_time": "2026-12-19T18:30:00Z",
+    "home_team": "Granada",
+    "away_team": "Betis",
+    "bookmakers": [
+      {
+        "key": "casa_a",
+        "title": "Casa A",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Granada",
+                "price": 3.10
+              },
+              {
+                "name": "Betis",
+                "price": 2.35
+              },
+              {
+                "name": "Draw",
+                "price": 3.30
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "casa_c",
+        "title": "Casa C",
+        "markets": [
+          {
+            "key": "h2h",
+            "outcomes": [
+              {
+                "name": "Granada",
+                "price": 3.25
+              },
+              {
+                "name": "Betis",
+                "price": 2.30
+              },
+              {
+                "name": "Draw",
+                "price": 3.45
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[package]
+name = "cuotas-descargador"
+version = "0.1.0"
+edition = "2021"
+# Con "cargo run" se ejecuta el descargador normal (el de src/main.rs).
+# El explorador se ejecuta aparte con "cargo run --bin explorar".
+default-run = "cuotas-descargador"
+
+[dependencies]
+# Para hacer peticiones a la API por internet
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+# Para leer y escribir JSON
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Para poner la fecha y hora de actualización
+chrono = "0.4"
