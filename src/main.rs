@@ -140,6 +140,7 @@ struct ResumenHistorial {
 
 const ARCHIVO_HISTORIAL: &str = "historial.json";
 const ARCHIVO_CATALOGO: &str = "mercados_cache.json";
+const CARPETA_ESTADISTICAS: &str = "estadisticas";
 
 // ---------------------------------------------------------------------
 //  Programa principal
@@ -286,6 +287,7 @@ fn analizar_partido(
 }
 
 /// Descarga los partidos jugados de esta temporada y la anterior (football-data.co.uk).
+/// Cada descarga buena se guarda en la carpeta "estadisticas" (plan B si otro día falla).
 /// Para probar sin internet: variable FOOTBALL_DATA_DIR con archivos 2627.csv, 2526.csv...
 fn cargar_football_data() -> Vec<PartidoJugado> {
     use chrono::Datelike;
@@ -296,17 +298,47 @@ fn cargar_football_data() -> Vec<PartidoJugado> {
         format!("{:02}{:02}", anio % 100, (anio + 1) % 100),
     ];
 
+    // Algunas webs rechazan las descargas que no dicen qué programa son
+    let cliente = reqwest::blocking::Client::builder()
+        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) CuotasApp/1.0")
+        .timeout(std::time::Duration::from_secs(30))
+        .build()
+        .expect("No se pudo crear el cliente HTTP");
+
+    let _ = fs::create_dir_all(CARPETA_ESTADISTICAS);
     let mut jugados = Vec::new();
+
     for temporada in &temporadas {
+        let copia = format!("{CARPETA_ESTADISTICAS}/{temporada}.csv");
+
         let texto = match env::var("FOOTBALL_DATA_DIR") {
             Ok(carpeta) => fs::read_to_string(format!("{carpeta}/{temporada}.csv")).unwrap_or_default(),
             Err(_) => {
                 let url = format!("https://www.football-data.co.uk/mmz4281/{temporada}/SP1.csv");
-                match reqwest::blocking::get(&url).and_then(|r| r.text()) {
-                    Ok(t) => t,
-                    Err(e) => {
-                        println!("   ❌ No se pudo descargar {url}: {e}");
-                        String::new()
+                let descarga = cliente
+                    .get(&url)
+                    .send()
+                    .and_then(|r| r.error_for_status())
+                    .and_then(|r| r.text());
+                match descarga {
+                    Ok(t) if t.contains("HomeTeam") => {
+                        println!("   Estadísticas {temporada}: descargadas");
+                        let _ = fs::write(&copia, &t);
+                        t
+                    }
+                    resultado => {
+                        let motivo = match resultado {
+                            Err(e) => e.to_string(),
+                            Ok(_) => "la respuesta no es un CSV".to_string(),
+                        };
+                        println!("   ⚠️  Estadísticas {temporada}: no se pudieron descargar ({motivo})");
+                        match fs::read_to_string(&copia) {
+                            Ok(t) => {
+                                println!("      Uso la copia guardada en {copia}");
+                                t
+                            }
+                            Err(_) => String::new(),
+                        }
                     }
                 }
             }
