@@ -1,0 +1,71 @@
+[
+  {
+    "id_partido": "id1000000872478798",
+    "fecha": "2026-12-19T17:30:00.000Z",
+    "local": "CA Osasuna",
+    "visitante": "Villarreal CF",
+    "local_fd": "Osasuna",
+    "visitante_fd": "Villarreal",
+    "texto": "Villarreal CF: menos de 13,5 tiros",
+    "categoria": "tiros",
+    "cuota": 1.83,
+    "casa": "bet365",
+    "probabilidad": 80.8,
+    "valor": 47.9,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Tiros",
+        "alcance": "Visitante",
+        "linea": 13.5,
+        "mas": false
+      }
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000000872478804",
+    "fecha": "2026-12-19T15:15:00.000Z",
+    "local": "Valencia CF",
+    "visitante": "Espanyol Barcelona",
+    "local_fd": "Valencia",
+    "visitante_fd": "Espanol",
+    "texto": "Valencia CF: más de 12,5 tiros",
+    "categoria": "tiros",
+    "cuota": 1.72,
+    "casa": "bet365",
+    "probabilidad": 67.5,
+    "valor": 16.1,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Tiros",
+        "alcance": "Local",
+        "linea": 12.5,
+        "mas": true
+      }
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000000872478802",
+    "fecha": "2026-12-19T13:00:00.000Z",
+    "local": "Sevilla FC",
+    "visitante": "Racing Santander",
+    "local_fd": "Sevilla",
+    "visitante_fd": "Santander",
+    "texto": "Sevilla FC: menos de 2,5 goles",
+    "categoria": "goles",
+    "cuota": 1.56,
+    "casa": "Winamax",
+    "probabilidad": 70.8,
+    "valor": 10.4,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Local",
+        "linea": 2.5,
+        "mas": false
+      }
+    },
+    "estado": "pendiente"
+  }
+]

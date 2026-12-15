@@ -1,0 +1,668 @@
+// =====================================================================
+//  MODELO DE PICKS
+//  1. Lee los partidos jugados de football-data.co.uk (gratis).
+//  2. Calcula lo que se espera de cada equipo (goles, córners, tarjetas,
+//     tiros y paradas) según cómo juega en casa / fuera y su forma reciente.
+//  3. Con eso calcula la probabilidad de cada apuesta (Poisson o
+//     binomial negativa) y la compara con la mejor cuota de las casas.
+// =====================================================================
+
+use chrono::NaiveDate;
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+use std::collections::HashMap;
+
+// ---------------------------------------------------------------------
+//  Ajustes del modelo (los mismos que en la prueba con temporadas pasadas)
+// ---------------------------------------------------------------------
+pub const CUOTA_MIN: f64 = 1.55;
+pub const CUOTA_MAX: f64 = 1.90;
+pub const MAX_PICKS: usize = 3;
+const VIDA_MEDIA_DIAS: f64 = 150.0; // un partido de hace 150 días pesa la mitad
+const PESO_PREVIO: f64 = 6.0; // "partidos fantasma" con la media de la liga
+const PESO_TIROS: f64 = 0.5; // goles: 50 % reales y 50 % estimados por tiros a puerta
+const DIAS_HISTORIAL: i64 = 550; // usamos los partidos de los últimos ~18 meses
+
+// ---------------------------------------------------------------------
+//  Datos de un partido jugado (de football-data.co.uk)
+// ---------------------------------------------------------------------
+#[derive(Clone, Debug)]
+pub struct PartidoJugado {
+    pub fecha: NaiveDate,
+    pub local: String,
+    pub visitante: String,
+    pub goles_l: f64,
+    pub goles_v: f64,
+    pub tiros_l: f64,
+    pub tiros_v: f64,
+    pub tiros_puerta_l: f64,
+    pub tiros_puerta_v: f64,
+    pub corners_l: f64,
+    pub corners_v: f64,
+    pub amarillas_l: f64,
+    pub amarillas_v: f64,
+}
+
+/// Lee un archivo CSV de football-data.co.uk
+pub fn leer_csv(texto: &str) -> Vec<PartidoJugado> {
+    let texto = texto.trim_start_matches('\u{feff}'); // quita el BOM si lo hay
+    let mut lineas = texto.lines();
+    let Some(cabecera) = lineas.next() else {
+        return Vec::new();
+    };
+    let columnas: Vec<&str> = cabecera.split(',').collect();
+    let pos = |nombre: &str| columnas.iter().position(|c| c.trim() == nombre);
+
+    let (Some(c_fecha), Some(c_l), Some(c_v)) = (pos("Date"), pos("HomeTeam"), pos("AwayTeam")) else {
+        return Vec::new();
+    };
+    let nombres = ["FTHG", "FTAG", "HS", "AS", "HST", "AST", "HC", "AC", "HY", "AY"];
+    let pos_num: Vec<Option<usize>> = nombres.iter().map(|n| pos(n)).collect();
+
+    let mut partidos = Vec::new();
+    for linea in lineas {
+        let campos: Vec<&str> = linea.split(',').collect();
+        let fecha = campos
+            .get(c_fecha)
+            .and_then(|f| NaiveDate::parse_from_str(f.trim(), "%d/%m/%Y").ok());
+        let Some(fecha) = fecha else { continue };
+
+        // Si falta algún número, el partido no se usa
+        let mut v = [0.0; 10];
+        let mut completo = true;
+        for (i, p) in pos_num.iter().enumerate() {
+            match p.and_then(|p| campos.get(p)).and_then(|t| t.trim().parse::<f64>().ok()) {
+                Some(x) => v[i] = x,
+                None => completo = false,
+            }
+        }
+        if !completo {
+            continue;
+        }
+
+        partidos.push(PartidoJugado {
+            fecha,
+            local: campos[c_l].trim().to_string(),
+            visitante: campos[c_v].trim().to_string(),
+            goles_l: v[0],
+            goles_v: v[1],
+            tiros_l: v[2],
+            tiros_v: v[3],
+            tiros_puerta_l: v[4],
+            tiros_puerta_v: v[5],
+            corners_l: v[6],
+            corners_v: v[7],
+            amarillas_l: v[8],
+            amarillas_v: v[9],
+        });
+    }
+    partidos
+}
+
+// ---------------------------------------------------------------------
+//  Estadísticas que sabe predecir el modelo
+// ---------------------------------------------------------------------
+#[derive(Clone, Copy, PartialEq, Debug, Serialize, Deserialize)]
+pub enum Estadistica {
+    Goles,
+    Corners,
+    Amarillas,
+    Tiros,
+    Paradas,
+}
+
+impl Estadistica {
+    pub fn nombre(&self) -> &'static str {
+        match self {
+            Estadistica::Goles => "goles",
+            Estadistica::Corners => "córners",
+            Estadistica::Amarillas => "tarjetas amarillas",
+            Estadistica::Tiros => "tiros",
+            Estadistica::Paradas => "paradas",
+        }
+    }
+
+    /// Valor de la estadística (local, visitante) en un partido jugado.
+    /// Para los goles se usa la mezcla de goles reales y tiros a puerta.
+    fn valores(&self, p: &PartidoJugado, conversion: f64, mezclar_goles: bool) -> (f64, f64) {
+        match self {
+            Estadistica::Goles => {
+                if mezclar_goles {
+                    (
+                        (1.0 - PESO_TIROS) * p.goles_l + PESO_TIROS * conversion * p.tiros_puerta_l,
+                        (1.0 - PESO_TIROS) * p.goles_v + PESO_TIROS * conversion * p.tiros_puerta_v,
+                    )
+                } else {
+                    (p.goles_l, p.goles_v)
+                }
+            }
+            Estadistica::Corners => (p.corners_l, p.corners_v),
+            Estadistica::Amarillas => (p.amarillas_l, p.amarillas_v),
+            Estadistica::Tiros => (p.tiros_l, p.tiros_v),
+            // Paradas del portero local = tiros a puerta del visitante que no fueron gol
+            Estadistica::Paradas => (
+                (p.tiros_puerta_v - p.goles_v).max(0.0),
+                (p.tiros_puerta_l - p.goles_l).max(0.0),
+            ),
+        }
+    }
+
+    /// Córners y tarjetas varían más de lo que dice Poisson: usamos binomial negativa
+    fn usa_binomial_negativa(&self) -> bool {
+        matches!(self, Estadistica::Corners | Estadistica::Amarillas)
+    }
+
+    /// Valor mínimo exigido. En tiros el modelo es algo optimista, pedimos más.
+    pub fn valor_minimo(&self) -> f64 {
+        match self {
+            Estadistica::Tiros => 0.06,
+            _ => 0.03,
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+//  Lo que se espera de un partido concreto
+// ---------------------------------------------------------------------
+pub struct Prevision {
+    // media esperada (local, visitante) de cada estadística
+    medias: HashMap<String, (f64, f64)>,
+    // dispersión (varianza / media) del total y por equipo
+    dispersion: HashMap<String, (f64, f64)>,
+}
+
+/// Calcula la previsión de un partido usando solo partidos jugados ANTES de `fecha`
+pub fn prever(historial: &[PartidoJugado], local: &str, visitante: &str, fecha: NaiveDate) -> Option<Prevision> {
+    let hist: Vec<&PartidoJugado> = historial
+        .iter()
+        .filter(|p| p.fecha < fecha && (fecha - p.fecha).num_days() <= DIAS_HISTORIAL)
+        .collect();
+    if hist.len() < 100 {
+        return None;
+    }
+
+    // Cuántos goles salen por cada tiro a puerta en la liga
+    let goles: f64 = hist.iter().map(|p| p.goles_l + p.goles_v).sum();
+    let tiros_puerta: f64 = hist.iter().map(|p| p.tiros_puerta_l + p.tiros_puerta_v).sum();
+    let conversion = if tiros_puerta > 0.0 { goles / tiros_puerta } else { 0.3 };
+
+    // Peso de cada partido: los recientes cuentan más
+    let pesos: Vec<f64> = hist
+        .iter()
+        .map(|p| 0.5_f64.powf((fecha - p.fecha).num_days() as f64 / VIDA_MEDIA_DIAS))
+        .collect();
+
+    let mut medias = HashMap::new();
+    let mut dispersion = HashMap::new();
+
+    for est in [
+        Estadistica::Goles,
+        Estadistica::Corners,
+        Estadistica::Amarillas,
+        Estadistica::Tiros,
+        Estadistica::Paradas,
+    ] {
+        let valores: Vec<(f64, f64)> = hist.iter().map(|p| est.valores(p, conversion, true)).collect();
+
+        // Media de la liga en casa y fuera
+        let suma_pesos: f64 = pesos.iter().sum();
+        let media_casa = valores.iter().zip(&pesos).map(|(v, w)| v.0 * w).sum::<f64>() / suma_pesos;
+        let media_fuera = valores.iter().zip(&pesos).map(|(v, w)| v.1 * w).sum::<f64>() / suma_pesos;
+        if media_casa <= 0.0 || media_fuera <= 0.0 {
+            continue;
+        }
+
+        // Media de un equipo, mezclada con la de la liga ("partidos fantasma")
+        let media_equipo = |es_suyo: &dyn Fn(&PartidoJugado) -> bool, coger: &dyn Fn(&(f64, f64)) -> f64, media_liga: f64| {
+            let mut suma = PESO_PREVIO * media_liga;
+            let mut total_pesos = PESO_PREVIO;
+            for ((p, v), w) in hist.iter().zip(&valores).zip(&pesos) {
+                if es_suyo(p) {
+                    suma += coger(v) * w;
+                    total_pesos += w;
+                }
+            }
+            suma / total_pesos
+        };
+
+        let en_casa = |p: &PartidoJugado| p.local == local;
+        let fuera = |p: &PartidoJugado| p.visitante == visitante;
+
+        // Lo que hace el local EN CASA y lo que concede el visitante FUERA (y al revés)
+        let ataque_local = media_equipo(&en_casa, &|v| v.0, media_casa) / media_casa;
+        let concede_local = media_equipo(&en_casa, &|v| v.1, media_fuera) / media_fuera;
+        let ataque_visit = media_equipo(&fuera, &|v| v.1, media_fuera) / media_fuera;
+        let concede_visit = media_equipo(&fuera, &|v| v.0, media_casa) / media_casa;
+
+        let esperado_local = media_casa * ataque_local * concede_visit;
+        let esperado_visit = media_fuera * ataque_visit * concede_local;
+        medias.insert(format!("{est:?}"), (esperado_local, esperado_visit));
+
+        // Dispersión con los valores reales (sin mezclar)
+        let reales: Vec<(f64, f64)> = hist.iter().map(|p| est.valores(p, conversion, false)).collect();
+        let disp = |datos: Vec<f64>| -> f64 {
+            let n = datos.len() as f64;
+            let media = datos.iter().sum::<f64>() / n;
+            let var = datos.iter().map(|x| (x - media).powi(2)).sum::<f64>() / (n - 1.0);
+            if media > 0.0 { (var / media).max(1.0) } else { 1.0 }
+        };
+        let total = disp(reales.iter().map(|v| v.0 + v.1).collect());
+        let equipo = (disp(reales.iter().map(|v| v.0).collect()) + disp(reales.iter().map(|v| v.1).collect())) / 2.0;
+        dispersion.insert(format!("{est:?}"), (total, equipo));
+    }
+
+    Some(Prevision { medias, dispersion })
+}
+
+// ---------------------------------------------------------------------
+//  Probabilidades
+// ---------------------------------------------------------------------
+
+/// Probabilidad de que salgan exactamente 0, 1, 2... (hasta `maximo`)
+fn distribucion(media: f64, disp: f64, binomial_negativa: bool, maximo: usize) -> Vec<f64> {
+    let mut p = vec![0.0; maximo + 1];
+    if media <= 0.0 {
+        p[0] = 1.0;
+        return p;
+    }
+    if !binomial_negativa || disp <= 1.0001 {
+        // Poisson
+        p[0] = (-media).exp();
+        for k in 1..=maximo {
+            p[k] = p[k - 1] * media / k as f64;
+        }
+    } else {
+        // Binomial negativa con la misma media y varianza = disp * media
+        let q = 1.0 / disp;
+        let r = media * q / (1.0 - q);
+        p[0] = q.powf(r);
+        for k in 1..=maximo {
+            p[k] = p[k - 1] * (k as f64 - 1.0 + r) / k as f64 * (1.0 - q);
+        }
+    }
+    p
+}
+
+/// Probabilidad de que la estadística sea MAYOR que la línea (ej. más de 9,5)
+fn prob_mas_de(media: f64, disp: f64, binomial_negativa: bool, linea: f64) -> f64 {
+    let dist = distribucion(media, disp, binomial_negativa, 80);
+    let k = linea.floor() as usize;
+    1.0 - dist.iter().take(k + 1).sum::<f64>()
+}
+
+/// A qué se refiere una apuesta
+#[derive(Clone, Copy, PartialEq, Debug, Serialize, Deserialize)]
+pub enum Alcance {
+    Total,
+    Local,
+    Visitante,
+}
+
+/// Tipo de apuesta, ya traducida desde el catálogo de OddsPapi
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum Apuesta {
+    Resultado(String),       // "1", "X", "2"
+    DobleOportunidad(String), // "1X", "12", "2X"
+    AmbosMarcan(bool),
+    MasMenos { est: Estadistica, alcance: Alcance, linea: f64, mas: bool },
+}
+
+impl Prevision {
+    /// Probabilidad de que salga una apuesta
+    pub fn probabilidad(&self, apuesta: &Apuesta) -> Option<f64> {
+        match apuesta {
+            Apuesta::MasMenos { est, alcance, linea, mas } => {
+                let (ml, mv) = *self.medias.get(&format!("{est:?}"))?;
+                let (disp_total, disp_equipo) = *self.dispersion.get(&format!("{est:?}"))?;
+                let bn = est.usa_binomial_negativa();
+                let p = match alcance {
+                    Alcance::Total => prob_mas_de(ml + mv, disp_total, bn, *linea),
+                    Alcance::Local => prob_mas_de(ml, disp_equipo, bn, *linea),
+                    Alcance::Visitante => prob_mas_de(mv, disp_equipo, bn, *linea),
+                };
+                Some(if *mas { p } else { 1.0 - p })
+            }
+            _ => {
+                // Resultado, doble oportunidad y ambos marcan salen de los goles
+                let (ml, mv) = *self.medias.get("Goles")?;
+                let gl = distribucion(ml, 1.0, false, 12);
+                let gv = distribucion(mv, 1.0, false, 12);
+                let (mut p1, mut px, mut p2, mut ambos) = (0.0, 0.0, 0.0, 0.0);
+                for (i, a) in gl.iter().enumerate() {
+                    for (j, b) in gv.iter().enumerate() {
+                        let p = a * b;
+                        if i > j {
+                            p1 += p;
+                        } else if i == j {
+                            px += p;
+                        } else {
+                            p2 += p;
+                        }
+                        if i > 0 && j > 0 {
+                            ambos += p;
+                        }
+                    }
+                }
+                Some(match apuesta {
+                    Apuesta::Resultado(r) => match r.as_str() {
+                        "1" => p1,
+                        "X" => px,
+                        _ => p2,
+                    },
+                    Apuesta::DobleOportunidad(d) => match d.as_str() {
+                        "1X" => p1 + px,
+                        "12" => p1 + p2,
+                        _ => px + p2,
+                    },
+                    Apuesta::AmbosMarcan(si) => {
+                        if *si { ambos } else { 1.0 - ambos }
+                    }
+                    _ => return None,
+                })
+            }
+        }
+    }
+}
+
+/// Texto que ve el usuario. Ej: "Sevilla: más de 4,5 córners"
+pub fn texto_apuesta(apuesta: &Apuesta, local: &str, visitante: &str) -> String {
+    let linea_es = |l: f64| format!("{l:.1}").replace('.', ",");
+    match apuesta {
+        Apuesta::Resultado(r) => match r.as_str() {
+            "1" => format!("Gana {local}"),
+            "X" => "Empate".to_string(),
+            _ => format!("Gana {visitante}"),
+        },
+        Apuesta::DobleOportunidad(d) => match d.as_str() {
+            "1X" => format!("{local} o empate"),
+            "12" => format!("Gana {local} o {visitante} (no empate)"),
+            _ => format!("{visitante} o empate"),
+        },
+        Apuesta::AmbosMarcan(si) => format!("Ambos marcan: {}", if *si { "Sí" } else { "No" }),
+        Apuesta::MasMenos { est, alcance, linea, mas } => {
+            let cuanto = format!("{} {} {}", if *mas { "más de" } else { "menos de" }, linea_es(*linea), est.nombre());
+            match (alcance, est) {
+                (Alcance::Total, _) => primera_mayuscula(&format!("{cuanto} en el partido")),
+                (Alcance::Local, Estadistica::Paradas) => format!("Portero del {local}: {cuanto}"),
+                (Alcance::Visitante, Estadistica::Paradas) => format!("Portero del {visitante}: {cuanto}"),
+                (Alcance::Local, _) => format!("{local}: {cuanto}"),
+                (Alcance::Visitante, _) => format!("{visitante}: {cuanto}"),
+            }
+        }
+    }
+}
+
+fn primera_mayuscula(texto: &str) -> String {
+    let mut c = texto.chars();
+    match c.next() {
+        Some(p) => p.to_uppercase().collect::<String>() + c.as_str(),
+        None => String::new(),
+    }
+}
+
+/// ¿Ha salido la apuesta? (para el historial de aciertos)
+pub fn comprobar(apuesta: &Apuesta, p: &PartidoJugado) -> bool {
+    match apuesta {
+        Apuesta::Resultado(r) => match r.as_str() {
+            "1" => p.goles_l > p.goles_v,
+            "X" => p.goles_l == p.goles_v,
+            _ => p.goles_l < p.goles_v,
+        },
+        Apuesta::DobleOportunidad(d) => match d.as_str() {
+            "1X" => p.goles_l >= p.goles_v,
+            "12" => p.goles_l != p.goles_v,
+            _ => p.goles_l <= p.goles_v,
+        },
+        Apuesta::AmbosMarcan(si) => (p.goles_l > 0.0 && p.goles_v > 0.0) == *si,
+        Apuesta::MasMenos { est, alcance, linea, mas } => {
+            let (l, v) = est.valores(p, 0.0, false);
+            let valor = match alcance {
+                Alcance::Total => l + v,
+                Alcance::Local => l,
+                Alcance::Visitante => v,
+            };
+            (valor > *linea) == *mas
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+//  Catálogo de mercados de OddsPapi -> nuestras apuestas
+// ---------------------------------------------------------------------
+
+/// Traduce el catálogo (/markets) a: id de mercado -> (id de resultado -> apuesta)
+pub fn traducir_catalogo(catalogo: &Value) -> HashMap<String, HashMap<String, Apuesta>> {
+    let lista = if catalogo.is_array() { catalogo } else { &catalogo["data"] };
+    let mut mapa = HashMap::new();
+
+    for m in lista.as_array().cloned().unwrap_or_default() {
+        if m["period"].as_str() != Some("fulltime") {
+            continue; // solo partido completo (sin primera parte, prórroga...)
+        }
+        let tipo = m["marketType"].as_str().unwrap_or("");
+        let linea = m["handicap"].as_f64().unwrap_or(0.0);
+        let id_mercado = texto(&m["marketId"]);
+
+        // Más/menos: solo líneas ",5" (sin devoluciones)
+        let mas_menos = |est: Estadistica, alcance: Alcance| -> Option<(Estadistica, Alcance)> {
+            if (linea.fract() - 0.5).abs() < 1e-9 { Some((est, alcance)) } else { None }
+        };
+        let tipo_mm = match tipo {
+            "totals" => mas_menos(Estadistica::Goles, Alcance::Total),
+            "teamtotals-team1" => mas_menos(Estadistica::Goles, Alcance::Local),
+            "teamtotals-team2" => mas_menos(Estadistica::Goles, Alcance::Visitante),
+            "totals-corners" => mas_menos(Estadistica::Corners, Alcance::Total),
+            "teamtotals-corners-team1" => mas_menos(Estadistica::Corners, Alcance::Local),
+            "teamtotals-corners-team2" => mas_menos(Estadistica::Corners, Alcance::Visitante),
+            "totals-yellow-cards" => mas_menos(Estadistica::Amarillas, Alcance::Total),
+            "teamtotals-yellow-cards-team1" => mas_menos(Estadistica::Amarillas, Alcance::Local),
+            "teamtotals-yellow-cards-team2" => mas_menos(Estadistica::Amarillas, Alcance::Visitante),
+            "totals-shots" => mas_menos(Estadistica::Tiros, Alcance::Total),
+            "teamtotals-shots-team1" => mas_menos(Estadistica::Tiros, Alcance::Local),
+            "teamtotals-shots-team2" => mas_menos(Estadistica::Tiros, Alcance::Visitante),
+            "totals-saves" => mas_menos(Estadistica::Paradas, Alcance::Total),
+            "teamtotals-saves-team1" => mas_menos(Estadistica::Paradas, Alcance::Local),
+            "teamtotals-saves-team2" => mas_menos(Estadistica::Paradas, Alcance::Visitante),
+            _ => None,
+        };
+
+        let mut resultados = HashMap::new();
+        for o in m["outcomes"].as_array().cloned().unwrap_or_default() {
+            let id = texto(&o["outcomeId"]);
+            let nombre = o["outcomeName"].as_str().unwrap_or("");
+            let apuesta = match (tipo, nombre) {
+                ("1x2", "1" | "X" | "2") => Some(Apuesta::Resultado(nombre.to_string())),
+                ("doublechance", "1X" | "12" | "2X") => Some(Apuesta::DobleOportunidad(nombre.to_string())),
+                ("bothteamsscore", "Yes") => Some(Apuesta::AmbosMarcan(true)),
+                ("bothteamsscore", "No") => Some(Apuesta::AmbosMarcan(false)),
+                (_, "Over" | "Under") => tipo_mm.map(|(est, alcance)| Apuesta::MasMenos {
+                    est,
+                    alcance,
+                    linea,
+                    mas: nombre == "Over",
+                }),
+                _ => None,
+            };
+            if let Some(a) = apuesta {
+                resultados.insert(id, a);
+            }
+        }
+        if !resultados.is_empty() {
+            mapa.insert(id_mercado, resultados);
+        }
+    }
+    mapa
+}
+
+fn texto(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        Value::Null => String::new(),
+        otro => otro.to_string(),
+    }
+}
+
+// ---------------------------------------------------------------------
+//  Nombres de equipos: OddsPapi -> football-data
+// ---------------------------------------------------------------------
+
+/// Palabras clave (en orden: Espanyol antes que Barcelona, Atlético antes que Real Madrid)
+const EQUIPOS: [(&str, &[&str]); 24] = [
+    ("Espanol", &["espanyol", "espanol"]),
+    ("Ath Madrid", &["atletico", "atletico madrid"]),
+    ("Ath Bilbao", &["athletic"]),
+    ("Real Madrid", &["real madrid"]),
+    ("Barcelona", &["barcelona"]),
+    ("Sociedad", &["sociedad"]),
+    ("Betis", &["betis"]),
+    ("Celta", &["celta"]),
+    ("Vallecano", &["rayo", "vallecano"]),
+    ("Santander", &["racing"]),
+    ("La Coruna", &["coruna", "deportivo la"]),
+    ("Alaves", &["alaves"]),
+    ("Elche", &["elche"]),
+    ("Getafe", &["getafe"]),
+    ("Girona", &["girona"]),
+    ("Levante", &["levante"]),
+    ("Mallorca", &["mallorca"]),
+    ("Osasuna", &["osasuna"]),
+    ("Oviedo", &["oviedo"]),
+    ("Sevilla", &["sevilla"]),
+    ("Valencia", &["valencia"]),
+    ("Villarreal", &["villarreal"]),
+    ("Malaga", &["malaga"]),
+    ("Las Palmas", &["las palmas"]),
+];
+
+/// Quita tildes y pasa a minúsculas
+fn normalizar(nombre: &str) -> String {
+    nombre
+        .to_lowercase()
+        .chars()
+        .map(|c| match c {
+            'á' | 'à' | 'ä' => 'a',
+            'é' | 'è' | 'ë' => 'e',
+            'í' | 'ì' | 'ï' => 'i',
+            'ó' | 'ò' | 'ö' => 'o',
+            'ú' | 'ù' | 'ü' => 'u',
+            'ñ' => 'n',
+            otro => otro,
+        })
+        .collect()
+}
+
+/// Busca el nombre de football-data de un equipo de OddsPapi
+pub fn nombre_football_data(nombre_oddspapi: &str) -> Option<&'static str> {
+    let n = normalizar(nombre_oddspapi);
+    EQUIPOS
+        .iter()
+        .find(|(_, claves)| claves.iter().any(|c| n.contains(c)))
+        .map(|(fd, _)| *fd)
+}
+
+// ---------------------------------------------------------------------
+//  Elegir la mejor apuesta de un partido
+// ---------------------------------------------------------------------
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Pick {
+    pub id_partido: String,
+    pub fecha: String,
+    pub local: String,
+    pub visitante: String,
+    pub local_fd: String,
+    pub visitante_fd: String,
+    pub texto: String,
+    pub categoria: String,
+    pub cuota: f64,
+    pub casa: String,
+    pub probabilidad: f64, // en %
+    pub valor: f64,        // en %
+    pub apuesta: Apuesta,
+}
+
+/// Recorre todas las cuotas de todas las casas y devuelve la apuesta con más valor
+#[allow(clippy::too_many_arguments)]
+pub fn mejor_apuesta(
+    casas_api: &Value,
+    casas: &[(&str, &str)],
+    catalogo: &HashMap<String, HashMap<String, Apuesta>>,
+    prevision: &Prevision,
+    id_partido: &str,
+    fecha: &str,
+    local: &str,
+    visitante: &str,
+    local_fd: &str,
+    visitante_fd: &str,
+) -> Option<Pick> {
+    // 1. Mejor cuota de cada apuesta entre todas las casas
+    let mut mejores: HashMap<String, (f64, String, Apuesta)> = HashMap::new();
+    for (codigo, nombre_casa) in casas {
+        let casa = &casas_api[*codigo];
+        if casa.is_null() || casa["suspended"].as_bool() == Some(true) {
+            continue;
+        }
+        let Some(mercados) = casa["markets"].as_object() else { continue };
+        for (id_mercado, mercado) in mercados {
+            let Some(resultados) = catalogo.get(id_mercado) else { continue };
+            for (id_resultado, apuesta) in resultados {
+                let precio = &mercado["outcomes"][id_resultado]["players"]["0"];
+                if precio["active"].as_bool() == Some(false) {
+                    continue;
+                }
+                let cuota = precio["price"].as_f64().unwrap_or(0.0);
+                let clave = format!("{id_mercado}-{id_resultado}");
+                if cuota > mejores.get(&clave).map_or(0.0, |m| m.0) {
+                    mejores.insert(clave, (cuota, nombre_casa.to_string(), apuesta.clone()));
+                }
+            }
+        }
+    }
+
+    // 2. De las que están en el rango de cuota, la de más valor
+    let mut mejor: Option<Pick> = None;
+    for (cuota, casa, apuesta) in mejores.into_values() {
+        if !(CUOTA_MIN..=CUOTA_MAX).contains(&cuota) {
+            continue;
+        }
+        let Some(prob) = prevision.probabilidad(&apuesta) else { continue };
+        let valor = prob * cuota - 1.0;
+        // Con la variable MOSTRAR_TODO se ven todas las apuestas analizadas
+        if std::env::var("MOSTRAR_TODO").is_ok() {
+            println!(
+                "      {:<48} {:.2} ({:<7}) prob {:5.1} %  valor {:+6.1} %",
+                texto_apuesta(&apuesta, local, visitante), cuota, casa, prob * 100.0, valor * 100.0
+            );
+        }
+        let minimo = match &apuesta {
+            Apuesta::MasMenos { est, .. } => est.valor_minimo(),
+            _ => 0.03,
+        };
+        if valor < minimo {
+            continue;
+        }
+        if mejor.as_ref().map_or(true, |m| valor * 100.0 > m.valor) {
+            let categoria = match &apuesta {
+                Apuesta::MasMenos { est, .. } => est.nombre().to_string(),
+                Apuesta::AmbosMarcan(_) => "ambos marcan".to_string(),
+                _ => "resultado".to_string(),
+            };
+            mejor = Some(Pick {
+                id_partido: id_partido.to_string(),
+                fecha: fecha.to_string(),
+                local: local.to_string(),
+                visitante: visitante.to_string(),
+                local_fd: local_fd.to_string(),
+                visitante_fd: visitante_fd.to_string(),
+                texto: texto_apuesta(&apuesta, local, visitante),
+                categoria,
+                cuota,
+                casa,
+                probabilidad: (prob * 1000.0).round() / 10.0,
+                valor: (valor * 1000.0).round() / 10.0,
+                apuesta,
+            });
+        }
+    }
+    mejor
+}

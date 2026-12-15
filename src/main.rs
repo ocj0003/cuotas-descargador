@@ -3,10 +3,15 @@
 //  1. Pide a la API los partidos de LaLiga de los próximos días.
 //  2. Para cada partido pide las cuotas de bet365, Winamax y Betway (España).
 //  3. Busca la mejor cuota de cada resultado (1, X, 2).
-//  4. Lo guarda todo en cuotas.json, que es lo que leerá la app.
+//  4. Con las estadísticas de football-data.co.uk elige los 3 picks de la jornada.
+//  5. Lo guarda todo en cuotas.json (lo que lee la app) y apunta los picks
+//     en historial.json para llevar la cuenta de aciertos y fallos.
 // =====================================================================
 
-use serde::Serialize;
+mod modelo;
+
+use modelo::{PartidoJugado, Pick};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::BTreeMap;
 use std::env;
@@ -108,8 +113,33 @@ struct CuotaJugador {
 #[derive(Serialize)]
 struct ArchivoCuotas {
     actualizado: String,
+    // Los (como mucho) 3 mejores picks de la jornada
+    picks: Vec<Pick>,
+    // Resumen de aciertos y fallos de los picks anteriores
+    historial: ResumenHistorial,
     partidos: Vec<PartidoResumen>,
 }
+
+// Un pick guardado en historial.json con su estado
+#[derive(Serialize, Deserialize, Clone)]
+struct EntradaHistorial {
+    #[serde(flatten)]
+    pick: Pick,
+    estado: String, // "pendiente", "acierto" o "fallo"
+}
+
+#[derive(Serialize)]
+struct ResumenHistorial {
+    picks: usize,
+    aciertos: usize,
+    fallos: usize,
+    pendientes: usize,
+    beneficio_unidades: f64, // apostando 1 unidad a cada pick
+    ultimos: Vec<EntradaHistorial>,
+}
+
+const ARCHIVO_HISTORIAL: &str = "historial.json";
+const ARCHIVO_CATALOGO: &str = "mercados_cache.json";
 
 // ---------------------------------------------------------------------
 //  Programa principal
@@ -142,8 +172,15 @@ fn main() {
     let lista = sacar_lista(&partidos);
     println!("Partidos de {NOMBRE_LIGA} encontrados: {}", lista.len());
 
+    // Datos para el modelo: partidos jugados (football-data) y catálogo de mercados (OddsPapi)
+    let jugados = cargar_football_data();
+    println!("Partidos jugados cargados para las estadísticas: {}", jugados.len());
+    let catalogo = modelo::traducir_catalogo(&cargar_catalogo(&api_key, modo_prueba));
+    println!("Mercados del catálogo que sabe analizar el modelo: {}\n", catalogo.len());
+
     // 2. Cuotas de cada partido
     let mut todos: Vec<PartidoResumen> = Vec::new();
+    let mut candidatos: Vec<Pick> = Vec::new();
     let ejemplo_cuotas = if modo_prueba { leer_json("ejemplo_cuotas.json") } else { Value::Null };
 
     for partido in lista.iter().take(MAX_PARTIDOS) {
@@ -159,12 +196,35 @@ fn main() {
             descargar_cuotas(&api_key, &id)
         };
 
+        // La mejor apuesta de este partido según el modelo
+        if let Some(pick) = analizar_partido(&cuotas, &jugados, &catalogo, &id, &fecha, &local, &visitante) {
+            candidatos.push(pick);
+        }
+
         if let Some(resumen) = calcular_mejores_cuotas(&cuotas, local, visitante, fecha) {
             todos.push(resumen);
         } else {
             println!("   (Sin cuotas de estas casas para {id})");
         }
     }
+
+    // Los 3 picks de la jornada: los de más probabilidad entre los que tienen valor
+    candidatos.sort_by(|a, b| b.probabilidad.total_cmp(&a.probabilidad));
+    let picks: Vec<Pick> = candidatos.into_iter().take(modelo::MAX_PICKS).collect();
+
+    println!("\n🏆 PICKS DE LA JORNADA: {}", picks.len());
+    for (i, p) in picks.iter().enumerate() {
+        println!(
+            "   {}. {} - {} · {} · {:.2} ({}) · prob {:.1} % · valor +{:.1} %",
+            i + 1, p.local, p.visitante, p.texto, p.cuota, p.casa, p.probabilidad, p.valor
+        );
+    }
+    if picks.is_empty() {
+        println!("   Ninguna apuesta tiene valor suficiente esta vez.");
+    }
+
+    // Historial: apuntamos los picks nuevos y comprobamos los que ya se jugaron
+    let historial = actualizar_historial(&picks, &jugados);
 
     // Ordenamos los partidos por fecha (el más cercano primero)
     todos.sort_by(|a, b| a.fecha.cmp(&b.fecha));
@@ -181,12 +241,171 @@ fn main() {
     // 3. Guardamos el resultado en cuotas.json
     let archivo = ArchivoCuotas {
         actualizado: chrono::Utc::now().to_rfc3339(),
+        picks,
+        historial,
         partidos: todos,
     };
     let texto_json = serde_json::to_string_pretty(&archivo).expect("Error al crear el JSON");
     fs::write("cuotas.json", texto_json).expect("No se pudo guardar cuotas.json");
 
     println!("\n✅ Guardado cuotas.json con {} partidos", archivo.partidos.len());
+}
+
+// ---------------------------------------------------------------------
+//  Modelo de picks
+// ---------------------------------------------------------------------
+
+/// Busca la mejor apuesta de un partido (o None si no hay ninguna con valor)
+fn analizar_partido(
+    cuotas: &Value,
+    jugados: &[PartidoJugado],
+    catalogo: &std::collections::HashMap<String, std::collections::HashMap<String, modelo::Apuesta>>,
+    id: &str,
+    fecha: &str,
+    local: &str,
+    visitante: &str,
+) -> Option<Pick> {
+    let (Some(local_fd), Some(visitante_fd)) =
+        (modelo::nombre_football_data(local), modelo::nombre_football_data(visitante))
+    else {
+        println!("   ⚠️  No sé cómo se llama {local} o {visitante} en football-data. Partido sin pick.");
+        return None;
+    };
+    let dia = chrono::NaiveDate::parse_from_str(fecha.get(0..10)?, "%Y-%m-%d").ok()?;
+    let prevision = modelo::prever(jugados, local_fd, visitante_fd, dia)?;
+
+    let casas_api = if cuotas["bookmakerOdds"].is_object() {
+        &cuotas["bookmakerOdds"]
+    } else {
+        &cuotas["data"]["bookmakerOdds"]
+    };
+
+    modelo::mejor_apuesta(
+        casas_api, &CASAS, catalogo, &prevision, id, fecha, local, visitante, local_fd, visitante_fd,
+    )
+}
+
+/// Descarga los partidos jugados de esta temporada y la anterior (football-data.co.uk).
+/// Para probar sin internet: variable FOOTBALL_DATA_DIR con archivos 2627.csv, 2526.csv...
+fn cargar_football_data() -> Vec<PartidoJugado> {
+    use chrono::Datelike;
+    let hoy = chrono::Utc::now().date_naive();
+    let anio = if hoy.month() >= 7 { hoy.year() } else { hoy.year() - 1 };
+    let temporadas = [
+        format!("{:02}{:02}", (anio - 1) % 100, anio % 100),
+        format!("{:02}{:02}", anio % 100, (anio + 1) % 100),
+    ];
+
+    let mut jugados = Vec::new();
+    for temporada in &temporadas {
+        let texto = match env::var("FOOTBALL_DATA_DIR") {
+            Ok(carpeta) => fs::read_to_string(format!("{carpeta}/{temporada}.csv")).unwrap_or_default(),
+            Err(_) => {
+                let url = format!("https://www.football-data.co.uk/mmz4281/{temporada}/SP1.csv");
+                match reqwest::blocking::get(&url).and_then(|r| r.text()) {
+                    Ok(t) => t,
+                    Err(e) => {
+                        println!("   ❌ No se pudo descargar {url}: {e}");
+                        String::new()
+                    }
+                }
+            }
+        };
+        jugados.extend(modelo::leer_csv(&texto));
+    }
+    jugados
+}
+
+/// Catálogo de mercados de OddsPapi. Se guarda en mercados_cache.json y se renueva
+/// cada 30 días, para no gastar una petición en cada ejecución.
+fn cargar_catalogo(api_key: &str, modo_prueba: bool) -> Value {
+    let reciente = fs::metadata(ARCHIVO_CATALOGO)
+        .and_then(|m| m.modified())
+        .map(|t| t.elapsed().map_or(false, |e| e.as_secs() < 30 * 24 * 3600))
+        .unwrap_or(false);
+
+    if reciente || modo_prueba {
+        if let Ok(texto) = fs::read_to_string(ARCHIVO_CATALOGO) {
+            if let Ok(json) = serde_json::from_str(&texto) {
+                return json;
+            }
+        }
+    }
+    if modo_prueba {
+        return Value::Null;
+    }
+
+    println!("Descargando el catálogo de mercados...");
+    let catalogo = hacer_peticion(&format!("{URL_API}/markets?apiKey={api_key}&sportId={ID_FUTBOL}"));
+    if !catalogo.is_null() {
+        let _ = fs::write(ARCHIVO_CATALOGO, catalogo.to_string());
+    }
+    catalogo
+}
+
+/// Añade los picks nuevos a historial.json, comprueba los que ya se jugaron
+/// y devuelve el resumen para la app
+fn actualizar_historial(picks: &[Pick], jugados: &[PartidoJugado]) -> ResumenHistorial {
+    let mut historial: Vec<EntradaHistorial> = fs::read_to_string(ARCHIVO_HISTORIAL)
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .unwrap_or_default();
+
+    // 1. Picks nuevos (solo uno por partido: el primero que se dio)
+    for pick in picks {
+        if !historial.iter().any(|h| h.pick.id_partido == pick.id_partido) {
+            historial.push(EntradaHistorial { pick: pick.clone(), estado: "pendiente".to_string() });
+        }
+    }
+
+    // 2. Comprobar los pendientes con los resultados de football-data
+    for entrada in historial.iter_mut().filter(|h| h.estado == "pendiente") {
+        let Some(dia) = entrada
+            .pick
+            .fecha
+            .get(0..10)
+            .and_then(|f| chrono::NaiveDate::parse_from_str(f, "%Y-%m-%d").ok())
+        else {
+            continue;
+        };
+        let jugado = jugados.iter().find(|p| {
+            p.local == entrada.pick.local_fd
+                && p.visitante == entrada.pick.visitante_fd
+                && (p.fecha - dia).num_days().abs() <= 2
+        });
+        if let Some(p) = jugado {
+            entrada.estado = if modelo::comprobar(&entrada.pick.apuesta, p) { "acierto" } else { "fallo" }.to_string();
+        }
+    }
+
+    historial.sort_by(|a, b| b.pick.fecha.cmp(&a.pick.fecha));
+    let _ = fs::write(ARCHIVO_HISTORIAL, serde_json::to_string_pretty(&historial).unwrap_or_default());
+
+    let aciertos = historial.iter().filter(|h| h.estado == "acierto").count();
+    let fallos = historial.iter().filter(|h| h.estado == "fallo").count();
+    let beneficio: f64 = historial
+        .iter()
+        .map(|h| match h.estado.as_str() {
+            "acierto" => h.pick.cuota - 1.0,
+            "fallo" => -1.0,
+            _ => 0.0,
+        })
+        .sum();
+
+    println!(
+        "\n📒 Historial: {} picks · {aciertos} aciertos · {fallos} fallos · beneficio {:+.2} u",
+        historial.len(),
+        beneficio
+    );
+
+    ResumenHistorial {
+        picks: historial.len(),
+        aciertos,
+        fallos,
+        pendientes: historial.len() - aciertos - fallos,
+        beneficio_unidades: (beneficio * 100.0).round() / 100.0,
+        ultimos: historial.into_iter().take(30).collect(),
+    }
 }
 
 // ---------------------------------------------------------------------
