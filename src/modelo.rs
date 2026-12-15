@@ -21,6 +21,8 @@ pub const MAX_PICKS: usize = 3;
 // Si una apuesta sale con más valor que esto, casi seguro es un error de datos
 // (por ejemplo, la casa cuenta los tiros de otra forma). Se descarta.
 const VALOR_MAXIMO: f64 = 0.25;
+/// Cambiar a true para volver a meter los tiros en los picks
+pub const TIROS_EN_PICKS: bool = false;
 const VIDA_MEDIA_DIAS: f64 = 150.0; // un partido de hace 150 días pesa la mitad
 const PESO_PREVIO: f64 = 6.0; // "partidos fantasma" con la media de la liga
 const PESO_TIROS: f64 = 0.5; // goles: 50 % reales y 50 % estimados por tiros a puerta
@@ -643,6 +645,13 @@ pub fn mejor_apuesta(
         };
         if valor < minimo || valor > VALOR_MAXIMO {
             continue;
+        }
+        // Los tiros no se usan para los picks hasta comprobar que las casas
+        // los cuentan igual que football-data (el modelo exageraba en ese mercado)
+        if !TIROS_EN_PICKS {
+            if let Apuesta::MasMenos { est: Estadistica::Tiros, .. } = &apuesta {
+                continue;
+            }
         }
         if mejor.as_ref().map_or(true, |m| valor * 100.0 > m.valor) {
             let categoria = match &apuesta {
