@@ -18,6 +18,9 @@ use std::collections::HashMap;
 pub const CUOTA_MIN: f64 = 1.55;
 pub const CUOTA_MAX: f64 = 1.90;
 pub const MAX_PICKS: usize = 3;
+// Si una apuesta sale con más valor que esto, casi seguro es un error de datos
+// (por ejemplo, la casa cuenta los tiros de otra forma). Se descarta.
+const VALOR_MAXIMO: f64 = 0.25;
 const VIDA_MEDIA_DIAS: f64 = 150.0; // un partido de hace 150 días pesa la mitad
 const PESO_PREVIO: f64 = 6.0; // "partidos fantasma" con la media de la liga
 const PESO_TIROS: f64 = 0.5; // goles: 50 % reales y 50 % estimados por tiros a puerta
@@ -638,7 +641,7 @@ pub fn mejor_apuesta(
             Apuesta::MasMenos { est, .. } => est.valor_minimo(),
             _ => 0.03,
         };
-        if valor < minimo {
+        if valor < minimo || valor > VALOR_MAXIMO {
             continue;
         }
         if mejor.as_ref().map_or(true, |m| valor * 100.0 > m.valor) {
