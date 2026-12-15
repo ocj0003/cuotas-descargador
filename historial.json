@@ -1,5 +1,28 @@
 [
   {
+    "id_partido": "id1000000872478792",
+    "fecha": "2026-12-20T20:00:00.000Z",
+    "local": "RC Deportivo de A Coruna",
+    "visitante": "Real Madrid",
+    "local_fd": "La Coruna",
+    "visitante_fd": "Real Madrid",
+    "texto": "RC Deportivo de A Coruna: más de 0,5 goles",
+    "categoria": "goles",
+    "cuota": 1.56,
+    "casa": "Winamax",
+    "probabilidad": 67.5,
+    "valor": 5.3,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Local",
+        "linea": 0.5,
+        "mas": true
+      }
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000000872478798",
     "fecha": "2026-12-19T17:30:00.000Z",
     "local": "CA Osasuna",
