@@ -41,3 +41,24 @@ jobs:
 
       - name: Comprobar que el programa de Rust compila
         run: cargo build --release
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app-movil
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app-movil/package-lock.json
+
+      - name: Instalar dependencias de la app
+        run: npm ci
+
+      - name: TypeScript y pruebas de la app
+        run: npm run comprobar
