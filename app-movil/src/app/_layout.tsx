@@ -30,6 +30,7 @@ export default function Raiz() {
           <Stack.Screen name="pick/[id]" />
           <Stack.Screen name="partido/[id]" />
           <Stack.Screen name="comparar" />
+          <Stack.Screen name="pro" />
         </Stack>
       </Aviso18>
     </DatosProvider>
