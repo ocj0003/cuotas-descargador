@@ -1,3 +1,4 @@
-# El motor no necesita librerías externas (solo Python 3.11 o más nuevo).
+# El motor y el publicador no necesitan librerías externas (solo Python 3.11 o más nuevo).
 # Para ejecutar las pruebas:
 pytest==8.3.4
+psycopg[binary]==3.3.10

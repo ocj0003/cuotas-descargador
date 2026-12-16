@@ -8,6 +8,21 @@ on:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
+
+    # Un PostgreSQL 16 de usar y tirar para probar el historial inalterable
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
     steps:
       - uses: actions/checkout@v4
 
@@ -16,10 +31,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar pytest
+      - name: Instalar las librerías de las pruebas
         run: pip install -r requirements-dev.txt
 
-      - name: Pruebas del motor de Python (incluye la paridad con Rust)
+      - name: Pruebas (motor, paridad con Rust, publicador e historial inalterable)
+        env:
+          PG_TEST_DSN: postgresql://postgres:postgres@localhost:5432/postgres
         run: python -m pytest -v
 
       - name: Comprobar que el programa de Rust compila

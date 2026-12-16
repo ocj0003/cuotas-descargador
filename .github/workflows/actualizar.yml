@@ -1,7 +1,9 @@
 # =====================================================================
 #  ACTUALIZAR CUOTAS
-#  GitHub ejecuta el descargador de Rust automáticamente y guarda
-#  el cuotas.json nuevo en el repositorio. La app lo lee de aquí.
+#  1. El descargador de Rust calcula cuotas y picks (cuotas.json).
+#  2. El publicador guarda los picks en el historial inalterable (Supabase)
+#     y apunta los resultados de los partidos ya jugados.
+#  3. Se guarda todo en el repositorio. La app lo lee de aquí.
 # =====================================================================
 
 name: Actualizar cuotas
@@ -40,11 +42,24 @@ jobs:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
         run: cargo run --release
 
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Si los secretos de Supabase no están puestos, este paso avisa y no hace nada
+      - name: Guardar los picks en el historial inalterable (Supabase)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python -m publicador
+
       - name: Guardar cuotas, picks e historial en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cuotas.json historial.json mercados_cache.json estadisticas
+          if [ -d registro ]; then git add registro; fi
           git commit -m "Actualizar cuotas y picks" || echo "No hay cambios"
           # Por si en GitHub hay cambios más nuevos: los traemos y ponemos los nuestros encima
           git pull --rebase -X theirs origin master
