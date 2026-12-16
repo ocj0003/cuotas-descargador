@@ -2,10 +2,13 @@
  * Lectura de datos. La app SOLO LEE:
  *  - picks, historial y estadísticas: Supabase (con la clave pública "publishable", que solo permite leer)
  *  - partidos y cuotas: cuotas.json del repositorio de GitHub
+ *  - probabilidades Dixon-Coles y fichas de equipos: analisis.json del repositorio
  */
-import type { Datos, EstadisticaCategoria, Estadisticas, Partido, Pick } from './tipos';
+import type { Analisis, Datos, EstadisticaCategoria, Estadisticas, Partido, Pick } from './tipos';
 
-export const URL_CUOTAS = 'https://raw.githubusercontent.com/ocj0003/cuotas-descargador/master/cuotas.json';
+const REPO = 'https://raw.githubusercontent.com/ocj0003/cuotas-descargador/master';
+export const URL_CUOTAS = `${REPO}/cuotas.json`;
+export const URL_ANALISIS = `${REPO}/analisis.json`;
 
 export interface Config {
   supabaseUrl: string;
@@ -68,11 +71,13 @@ export function normalizarEstadisticas(f: Record<string, unknown> | undefined): 
 }
 
 export async function cargarDatos(config: Config): Promise<Datos> {
-  const [picks, est, cat, cuotas] = await Promise.all([
+  const [picks, est, cat, cuotas, analisis] = await Promise.all([
     supabase<Record<string, unknown>[]>(config, 'historial?select=*&order=fecha_partido.desc'),
     supabase<Record<string, unknown>[]>(config, 'estadisticas?select=*'),
     supabase<Record<string, unknown>[]>(config, 'estadisticas_por_categoria?select=*&order=picks.desc'),
     leerJson<{ actualizado?: string; partidos?: Partido[] }>(`${URL_CUOTAS}?t=${Date.now()}`),
+    // El análisis es un extra: si no se puede leer, la app sigue funcionando sin él
+    leerJson<Analisis>(`${URL_ANALISIS}?t=${Date.now()}`).then(validarAnalisis).catch(() => null),
   ]);
   return {
     picks: picks.map(normalizarPick),
@@ -82,7 +87,14 @@ export async function cargarDatos(config: Config): Promise<Datos> {
       fallos: aNumero(c.fallos) ?? 0, beneficio_unidades: aNumero(c.beneficio_unidades) ?? 0, yield_pct: aNumero(c.yield_pct),
     }) as EstadisticaCategoria),
     partidos: cuotas.partidos ?? [],
+    analisis,
     actualizado: cuotas.actualizado ?? null,
     demo: false,
   };
+}
+
+/** Solo se acepta un analisis.json con la forma esperada. */
+export function validarAnalisis(a: unknown): Analisis | null {
+  const x = a as Analisis | null;
+  return x && Array.isArray(x.partidos) && Array.isArray(x.equipos) && x.modelo ? x : null;
 }

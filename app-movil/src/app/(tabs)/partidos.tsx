@@ -1,15 +1,17 @@
 /** Partidos de LaLiga con las mejores cuotas, agrupados por día. */
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Segmentado, T } from '../../componentes/Base';
+import { Icono } from '../../componentes/Icono';
 import { AvisoResponsable, Cargando, ErrorVista, Vacio } from '../../componentes/Estados';
 import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPartido } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { diaMadrid, tituloDia } from '../../logica/formato';
 import { pickDePartido, proximosPartidos } from '../../logica/picks';
-import { espacio } from '../../tema';
+import { colores, espacio } from '../../tema';
 
 export default function Partidos() {
   const { datos, cargando, error, recargar } = useDatos();
@@ -27,7 +29,16 @@ export default function Partidos() {
 
   return (
     <Pantalla>
-      <T v="titulo">Partidos</T>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <T v="titulo">Partidos</T>
+        {!!datos.analisis?.equipos.length && (
+          <Pressable onPress={() => router.push('/comparar')} accessibilityRole="button" hitSlop={10}
+            style={{ flexDirection: 'row', alignItems: 'center', minHeight: 44 }}>
+            <T v="pequeno" style={{ color: colores.azul }}>Comparar equipos</T>
+            <Icono nombre="flecha" color={colores.azul} tam={16} />
+          </Pressable>
+        )}
+      </View>
       <T v="pequeno" style={{ marginTop: espacio.xs, marginBottom: espacio.l }}>LaLiga · mejor cuota entre bet365, Winamax y Betway</T>
       <AvisoDatos />
       <Segmentado opciones={opciones} valor={dia} alCambiar={setDia} />

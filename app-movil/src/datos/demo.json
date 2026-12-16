@@ -578,5 +578,1882 @@
   }
  ],
  "actualizado": "2026-12-16T15:39:54.432850551+00:00",
- "demo": true
+ "demo": true,
+ "analisis": {
+  "generado": "2026-12-16T12:00:00+00:00",
+  "modelo": {
+   "nombre": "Dixon-Coles",
+   "version": "dc-v1",
+   "xi": 0.0003,
+   "dias": 550,
+   "partidos_usados": 542,
+   "listo": true
+  },
+  "datos_hasta": "2026-12-14",
+  "temporada": "2026/27",
+  "partidos": [
+   {
+    "fecha": "2026-12-19T13:00:00.000Z",
+    "local": "Sevilla",
+    "visitante": "Racing de Santander",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 59.9,
+    "prob_empate": 19.7,
+    "prob_visitante": 20.5,
+    "goles_local": 2.47,
+    "goles_visitante": 1.43,
+    "mas_2_5": 74.7,
+    "ambos_marcan": 70.1,
+    "marcadores": [
+     {
+      "marcador": "2-1",
+      "prob": 8.8
+     },
+     {
+      "marcador": "1-1",
+      "prob": 7.7
+     },
+     {
+      "marcador": "3-1",
+      "prob": 7.3
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-19T15:15:00.000Z",
+    "local": "Valencia",
+    "visitante": "Espanyol",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 41.9,
+    "prob_empate": 30.7,
+    "prob_visitante": 27.5,
+    "goles_local": 1.25,
+    "goles_visitante": 0.96,
+    "mas_2_5": 38.1,
+    "ambos_marcan": 45.1,
+    "marcadores": [
+     {
+      "marcador": "1-1",
+      "prob": 14.2
+     },
+     {
+      "marcador": "1-0",
+      "prob": 12.7
+     },
+     {
+      "marcador": "0-0",
+      "prob": 11.9
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-19T17:30:00.000Z",
+    "local": "Osasuna",
+    "visitante": "Villarreal",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 24.8,
+    "prob_empate": 26.4,
+    "prob_visitante": 48.8,
+    "goles_local": 1.11,
+    "goles_visitante": 1.64,
+    "mas_2_5": 51.6,
+    "ambos_marcan": 54.8,
+    "marcadores": [
+     {
+      "marcador": "1-1",
+      "prob": 12.6
+     },
+     {
+      "marcador": "0-1",
+      "prob": 9.6
+     },
+     {
+      "marcador": "1-2",
+      "prob": 9.5
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-19T20:00:00.000Z",
+    "local": "Barcelona",
+    "visitante": "Real Sociedad",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 88.3,
+    "prob_empate": 7.5,
+    "prob_visitante": 4.2,
+    "goles_local": 4.16,
+    "goles_visitante": 1.03,
+    "mas_2_5": 89.0,
+    "ambos_marcan": 63.3,
+    "marcadores": [
+     {
+      "marcador": "4-1",
+      "prob": 7.2
+     },
+     {
+      "marcador": "4-0",
+      "prob": 7.0
+     },
+     {
+      "marcador": "3-1",
+      "prob": 6.9
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-20T13:00:00.000Z",
+    "local": "Rayo Vallecano",
+    "visitante": "Málaga",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 68.3,
+    "prob_empate": 20.7,
+    "prob_visitante": 10.9,
+    "goles_local": 2.06,
+    "goles_visitante": 0.7,
+    "mas_2_5": 52.3,
+    "ambos_marcan": 44.8,
+    "marcadores": [
+     {
+      "marcador": "2-0",
+      "prob": 13.4
+     },
+     {
+      "marcador": "1-0",
+      "prob": 12.3
+     },
+     {
+      "marcador": "1-1",
+      "prob": 9.8
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-20T15:15:00.000Z",
+    "local": "Celta de Vigo",
+    "visitante": "Atlético de Madrid",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 31.5,
+    "prob_empate": 28.4,
+    "prob_visitante": 40.1,
+    "goles_local": 1.19,
+    "goles_visitante": 1.38,
+    "mas_2_5": 47.3,
+    "ambos_marcan": 53.0,
+    "marcadores": [
+     {
+      "marcador": "1-1",
+      "prob": 13.5
+     },
+     {
+      "marcador": "0-1",
+      "prob": 9.6
+     },
+     {
+      "marcador": "1-2",
+      "prob": 8.6
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-20T17:30:00.000Z",
+    "local": "Alavés",
+    "visitante": "Elche",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 47.3,
+    "prob_empate": 26.7,
+    "prob_visitante": 26.0,
+    "goles_local": 1.59,
+    "goles_visitante": 1.12,
+    "mas_2_5": 51.0,
+    "ambos_marcan": 54.7,
+    "marcadores": [
+     {
+      "marcador": "1-1",
+      "prob": 12.7
+     },
+     {
+      "marcador": "1-0",
+      "prob": 9.6
+     },
+     {
+      "marcador": "2-1",
+      "prob": 9.4
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-20T17:30:00.000Z",
+    "local": "Getafe",
+    "visitante": "Levante",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 35.5,
+    "prob_empate": 33.6,
+    "prob_visitante": 31.0,
+    "goles_local": 1.01,
+    "goles_visitante": 0.92,
+    "mas_2_5": 30.4,
+    "ambos_marcan": 39.3,
+    "marcadores": [
+     {
+      "marcador": "0-0",
+      "prob": 15.6
+     },
+     {
+      "marcador": "1-1",
+      "prob": 14.5
+     },
+     {
+      "marcador": "1-0",
+      "prob": 13.6
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-20T20:00:00.000Z",
+    "local": "Deportivo",
+    "visitante": "Real Madrid",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 15.0,
+    "prob_empate": 22.7,
+    "prob_visitante": 62.3,
+    "goles_local": 0.86,
+    "goles_visitante": 1.96,
+    "mas_2_5": 53.5,
+    "ambos_marcan": 50.4,
+    "marcadores": [
+     {
+      "marcador": "0-2",
+      "prob": 11.4
+     },
+     {
+      "marcador": "0-1",
+      "prob": 10.9
+     },
+     {
+      "marcador": "1-1",
+      "prob": 10.8
+     }
+    ]
+   },
+   {
+    "fecha": "2026-12-21T20:00:00.000Z",
+    "local": "Athletic Club",
+    "visitante": "Betis",
+    "disponible": true,
+    "pocos_datos": false,
+    "prob_local": 36.6,
+    "prob_empate": 27.4,
+    "prob_visitante": 36.0,
+    "goles_local": 1.38,
+    "goles_visitante": 1.37,
+    "mas_2_5": 52.0,
+    "ambos_marcan": 56.9,
+    "marcadores": [
+     {
+      "marcador": "1-1",
+      "prob": 13.0
+     },
+     {
+      "marcador": "2-1",
+      "prob": 8.4
+     },
+     {
+      "marcador": "1-2",
+      "prob": 8.3
+     }
+    ]
+   }
+  ],
+  "equipos": [
+   {
+    "nombre": "Barcelona",
+    "pj": 17,
+    "g": 16,
+    "e": 0,
+    "p": 1,
+    "gf": 68,
+    "gc": 18,
+    "pts": 48,
+    "gf_media": 4.0,
+    "gc_media": 1.06,
+    "dg": 50,
+    "casa": {
+     "pj": 9,
+     "g": 8,
+     "e": 0,
+     "p": 1,
+     "gf": 33,
+     "gc": 11,
+     "pts": 24,
+     "gf_media": 3.67,
+     "gc_media": 1.22
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 8,
+     "e": 0,
+     "p": 0,
+     "gf": 35,
+     "gc": 7,
+     "pts": 24,
+     "gf_media": 4.38,
+     "gc_media": 0.88
+    },
+    "mas_2_5_pct": 94.1,
+    "ambos_marcan_pct": 70.6,
+    "porteria_cero_pct": 29.4,
+    "sin_marcar_pct": 0.0,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Málaga",
+      "en_casa": false,
+      "marcador": "0-6",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Celta de Vigo",
+      "en_casa": true,
+      "marcador": "4-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-12-02",
+      "rival": "Atlético de Madrid",
+      "en_casa": true,
+      "marcador": "2-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Deportivo",
+      "en_casa": false,
+      "marcador": "1-5",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Villarreal",
+      "en_casa": true,
+      "marcador": "3-2",
+      "resultado": "V"
+     }
+    ],
+    "posicion": 1,
+    "ataque": 2.411,
+    "defensa": 0.782
+   },
+   {
+    "nombre": "Real Madrid",
+    "pj": 17,
+    "g": 13,
+    "e": 1,
+    "p": 3,
+    "gf": 44,
+    "gc": 14,
+    "pts": 40,
+    "gf_media": 2.59,
+    "gc_media": 0.82,
+    "dg": 30,
+    "casa": {
+     "pj": 8,
+     "g": 7,
+     "e": 0,
+     "p": 1,
+     "gf": 25,
+     "gc": 6,
+     "pts": 21,
+     "gf_media": 3.12,
+     "gc_media": 0.75
+    },
+    "fuera": {
+     "pj": 9,
+     "g": 6,
+     "e": 1,
+     "p": 2,
+     "gf": 19,
+     "gc": 8,
+     "pts": 19,
+     "gf_media": 2.11,
+     "gc_media": 0.89
+    },
+    "mas_2_5_pct": 82.4,
+    "ambos_marcan_pct": 58.8,
+    "porteria_cero_pct": 35.3,
+    "sin_marcar_pct": 5.9,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Osasuna",
+      "en_casa": true,
+      "marcador": "5-0",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Athletic Club",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-02",
+      "rival": "Real Sociedad",
+      "en_casa": false,
+      "marcador": "0-4",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Alavés",
+      "en_casa": true,
+      "marcador": "1-2",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Celta de Vigo",
+      "en_casa": true,
+      "marcador": "2-1",
+      "resultado": "V"
+     }
+    ],
+    "posicion": 2,
+    "ataque": 1.758,
+    "defensa": 0.678
+   },
+   {
+    "nombre": "Atlético de Madrid",
+    "pj": 17,
+    "g": 11,
+    "e": 2,
+    "p": 4,
+    "gf": 37,
+    "gc": 22,
+    "pts": 35,
+    "gf_media": 2.18,
+    "gc_media": 1.29,
+    "dg": 15,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 2,
+     "p": 2,
+     "gf": 19,
+     "gc": 13,
+     "pts": 14,
+     "gf_media": 2.38,
+     "gc_media": 1.62
+    },
+    "fuera": {
+     "pj": 9,
+     "g": 7,
+     "e": 0,
+     "p": 2,
+     "gf": 18,
+     "gc": 9,
+     "pts": 21,
+     "gf_media": 2.0,
+     "gc_media": 1.0
+    },
+    "mas_2_5_pct": 76.5,
+    "ambos_marcan_pct": 52.9,
+    "porteria_cero_pct": 41.2,
+    "sin_marcar_pct": 5.9,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Valencia",
+      "en_casa": true,
+      "marcador": "2-2",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Betis",
+      "en_casa": true,
+      "marcador": "5-6",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-12-02",
+      "rival": "Barcelona",
+      "en_casa": false,
+      "marcador": "2-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Elche",
+      "en_casa": false,
+      "marcador": "2-3",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Getafe",
+      "en_casa": false,
+      "marcador": "0-3",
+      "resultado": "V"
+     }
+    ],
+    "posicion": 3,
+    "ataque": 1.482,
+    "defensa": 0.894
+   },
+   {
+    "nombre": "Betis",
+    "pj": 16,
+    "g": 9,
+    "e": 4,
+    "p": 3,
+    "gf": 28,
+    "gc": 23,
+    "pts": 31,
+    "gf_media": 1.75,
+    "gc_media": 1.44,
+    "dg": 5,
+    "casa": {
+     "pj": 8,
+     "g": 5,
+     "e": 1,
+     "p": 2,
+     "gf": 13,
+     "gc": 10,
+     "pts": 16,
+     "gf_media": 1.62,
+     "gc_media": 1.25
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 4,
+     "e": 3,
+     "p": 1,
+     "gf": 15,
+     "gc": 13,
+     "pts": 15,
+     "gf_media": 1.88,
+     "gc_media": 1.62
+    },
+    "mas_2_5_pct": 37.5,
+    "ambos_marcan_pct": 56.2,
+    "porteria_cero_pct": 37.5,
+    "sin_marcar_pct": 12.5,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Racing de Santander",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Atlético de Madrid",
+      "en_casa": false,
+      "marcador": "5-6",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Rayo Vallecano",
+      "en_casa": true,
+      "marcador": "0-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Sevilla",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Elche",
+      "en_casa": false,
+      "marcador": "0-2",
+      "resultado": "V"
+     }
+    ],
+    "posicion": 4,
+    "ataque": 1.315,
+    "defensa": 0.986
+   },
+   {
+    "nombre": "Sevilla",
+    "pj": 16,
+    "g": 7,
+    "e": 5,
+    "p": 4,
+    "gf": 28,
+    "gc": 23,
+    "pts": 26,
+    "gf_media": 1.75,
+    "gc_media": 1.44,
+    "dg": 5,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 2,
+     "p": 2,
+     "gf": 14,
+     "gc": 9,
+     "pts": 14,
+     "gf_media": 1.75,
+     "gc_media": 1.12
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 3,
+     "e": 3,
+     "p": 2,
+     "gf": 14,
+     "gc": 14,
+     "pts": 12,
+     "gf_media": 1.75,
+     "gc_media": 1.75
+    },
+    "mas_2_5_pct": 56.2,
+    "ambos_marcan_pct": 68.8,
+    "porteria_cero_pct": 31.2,
+    "sin_marcar_pct": 12.5,
+    "forma": [
+     {
+      "fecha": "2026-12-11",
+      "rival": "Elche",
+      "en_casa": false,
+      "marcador": "0-0",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-07",
+      "rival": "Málaga",
+      "en_casa": true,
+      "marcador": "6-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Real Sociedad",
+      "en_casa": false,
+      "marcador": "2-4",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Betis",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-06",
+      "rival": "Alavés",
+      "en_casa": true,
+      "marcador": "0-0",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 5,
+    "ataque": 1.139,
+    "defensa": 1.146
+   },
+   {
+    "nombre": "Real Sociedad",
+    "pj": 17,
+    "g": 8,
+    "e": 1,
+    "p": 8,
+    "gf": 28,
+    "gc": 34,
+    "pts": 25,
+    "gf_media": 1.65,
+    "gc_media": 2.0,
+    "dg": -6,
+    "casa": {
+     "pj": 9,
+     "g": 5,
+     "e": 1,
+     "p": 3,
+     "gf": 12,
+     "gc": 15,
+     "pts": 16,
+     "gf_media": 1.33,
+     "gc_media": 1.67
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 3,
+     "e": 0,
+     "p": 5,
+     "gf": 16,
+     "gc": 19,
+     "pts": 9,
+     "gf_media": 2.0,
+     "gc_media": 2.38
+    },
+    "mas_2_5_pct": 76.5,
+    "ambos_marcan_pct": 64.7,
+    "porteria_cero_pct": 17.6,
+    "sin_marcar_pct": 23.5,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Getafe",
+      "en_casa": true,
+      "marcador": "2-0",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Villarreal",
+      "en_casa": false,
+      "marcador": "3-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-12-02",
+      "rival": "Real Madrid",
+      "en_casa": true,
+      "marcador": "0-4",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Sevilla",
+      "en_casa": true,
+      "marcador": "2-4",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Racing de Santander",
+      "en_casa": false,
+      "marcador": "3-2",
+      "resultado": "D"
+     }
+    ],
+    "posicion": 6,
+    "ataque": 1.312,
+    "defensa": 1.31
+   },
+   {
+    "nombre": "Athletic Club",
+    "pj": 16,
+    "g": 6,
+    "e": 6,
+    "p": 4,
+    "gf": 26,
+    "gc": 17,
+    "pts": 24,
+    "gf_media": 1.62,
+    "gc_media": 1.06,
+    "dg": 9,
+    "casa": {
+     "pj": 8,
+     "g": 3,
+     "e": 3,
+     "p": 2,
+     "gf": 12,
+     "gc": 7,
+     "pts": 12,
+     "gf_media": 1.5,
+     "gc_media": 0.88
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 3,
+     "e": 3,
+     "p": 2,
+     "gf": 14,
+     "gc": 10,
+     "pts": 12,
+     "gf_media": 1.75,
+     "gc_media": 1.25
+    },
+    "mas_2_5_pct": 43.8,
+    "ambos_marcan_pct": 50.0,
+    "porteria_cero_pct": 37.5,
+    "sin_marcar_pct": 25.0,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Deportivo",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Real Madrid",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Málaga",
+      "en_casa": false,
+      "marcador": "3-4",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-20",
+      "rival": "Espanyol",
+      "en_casa": true,
+      "marcador": "0-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Osasuna",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 7,
+    "ataque": 1.064,
+    "defensa": 1.043
+   },
+   {
+    "nombre": "Villarreal",
+    "pj": 16,
+    "g": 7,
+    "e": 3,
+    "p": 6,
+    "gf": 26,
+    "gc": 20,
+    "pts": 24,
+    "gf_media": 1.62,
+    "gc_media": 1.25,
+    "dg": 6,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 1,
+     "p": 3,
+     "gf": 13,
+     "gc": 8,
+     "pts": 13,
+     "gf_media": 1.62,
+     "gc_media": 1.0
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 3,
+     "e": 2,
+     "p": 3,
+     "gf": 13,
+     "gc": 12,
+     "pts": 11,
+     "gf_media": 1.62,
+     "gc_media": 1.5
+    },
+    "mas_2_5_pct": 62.5,
+    "ambos_marcan_pct": 62.5,
+    "porteria_cero_pct": 18.8,
+    "sin_marcar_pct": 25.0,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Rayo Vallecano",
+      "en_casa": true,
+      "marcador": "2-0",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Real Sociedad",
+      "en_casa": true,
+      "marcador": "3-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Celta de Vigo",
+      "en_casa": false,
+      "marcador": "1-2",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Barcelona",
+      "en_casa": false,
+      "marcador": "3-2",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Getafe",
+      "en_casa": true,
+      "marcador": "2-0",
+      "resultado": "V"
+     }
+    ],
+    "posicion": 8,
+    "ataque": 1.465,
+    "defensa": 0.923
+   },
+   {
+    "nombre": "Alavés",
+    "pj": 16,
+    "g": 5,
+    "e": 6,
+    "p": 5,
+    "gf": 25,
+    "gc": 24,
+    "pts": 21,
+    "gf_media": 1.56,
+    "gc_media": 1.5,
+    "dg": 1,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 2,
+     "p": 2,
+     "gf": 16,
+     "gc": 9,
+     "pts": 14,
+     "gf_media": 2.0,
+     "gc_media": 1.12
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 1,
+     "e": 4,
+     "p": 3,
+     "gf": 9,
+     "gc": 15,
+     "pts": 7,
+     "gf_media": 1.12,
+     "gc_media": 1.88
+    },
+    "mas_2_5_pct": 62.5,
+    "ambos_marcan_pct": 68.8,
+    "porteria_cero_pct": 25.0,
+    "sin_marcar_pct": 18.8,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Levante",
+      "en_casa": false,
+      "marcador": "3-3",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-04",
+      "rival": "Espanyol",
+      "en_casa": true,
+      "marcador": "2-2",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Real Madrid",
+      "en_casa": false,
+      "marcador": "1-2",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Deportivo",
+      "en_casa": true,
+      "marcador": "3-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-06",
+      "rival": "Sevilla",
+      "en_casa": false,
+      "marcador": "0-0",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 9,
+    "ataque": 1.063,
+    "defensa": 1.099
+   },
+   {
+    "nombre": "Racing de Santander",
+    "pj": 16,
+    "g": 6,
+    "e": 3,
+    "p": 7,
+    "gf": 25,
+    "gc": 36,
+    "pts": 21,
+    "gf_media": 1.56,
+    "gc_media": 2.25,
+    "dg": -11,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 2,
+     "p": 2,
+     "gf": 15,
+     "gc": 15,
+     "pts": 14,
+     "gf_media": 1.88,
+     "gc_media": 1.88
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 2,
+     "e": 1,
+     "p": 5,
+     "gf": 10,
+     "gc": 21,
+     "pts": 7,
+     "gf_media": 1.25,
+     "gc_media": 2.62
+    },
+    "mas_2_5_pct": 81.2,
+    "ambos_marcan_pct": 75.0,
+    "porteria_cero_pct": 0.0,
+    "sin_marcar_pct": 25.0,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Betis",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Deportivo",
+      "en_casa": true,
+      "marcador": "1-2",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-27",
+      "rival": "Levante",
+      "en_casa": false,
+      "marcador": "1-3",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Real Sociedad",
+      "en_casa": true,
+      "marcador": "3-2",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Málaga",
+      "en_casa": false,
+      "marcador": "1-2",
+      "resultado": "V"
+     }
+    ],
+    "posicion": 10,
+    "ataque": 1.245,
+    "defensa": 1.646
+   },
+   {
+    "nombre": "Deportivo",
+    "pj": 16,
+    "g": 4,
+    "e": 7,
+    "p": 5,
+    "gf": 20,
+    "gc": 24,
+    "pts": 19,
+    "gf_media": 1.25,
+    "gc_media": 1.5,
+    "dg": -4,
+    "casa": {
+     "pj": 8,
+     "g": 2,
+     "e": 4,
+     "p": 2,
+     "gf": 10,
+     "gc": 12,
+     "pts": 10,
+     "gf_media": 1.25,
+     "gc_media": 1.5
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 2,
+     "e": 3,
+     "p": 3,
+     "gf": 10,
+     "gc": 12,
+     "pts": 9,
+     "gf_media": 1.25,
+     "gc_media": 1.5
+    },
+    "mas_2_5_pct": 43.8,
+    "ambos_marcan_pct": 81.2,
+    "porteria_cero_pct": 6.2,
+    "sin_marcar_pct": 18.8,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Athletic Club",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Racing de Santander",
+      "en_casa": false,
+      "marcador": "1-2",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Barcelona",
+      "en_casa": true,
+      "marcador": "1-5",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Alavés",
+      "en_casa": false,
+      "marcador": "3-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Espanyol",
+      "en_casa": false,
+      "marcador": "0-0",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 11,
+    "ataque": 0.963,
+    "defensa": 1.114
+   },
+   {
+    "nombre": "Osasuna",
+    "pj": 16,
+    "g": 5,
+    "e": 4,
+    "p": 7,
+    "gf": 16,
+    "gc": 29,
+    "pts": 19,
+    "gf_media": 1.0,
+    "gc_media": 1.81,
+    "dg": -13,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 3,
+     "p": 1,
+     "gf": 8,
+     "gc": 4,
+     "pts": 15,
+     "gf_media": 1.0,
+     "gc_media": 0.5
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 1,
+     "e": 1,
+     "p": 6,
+     "gf": 8,
+     "gc": 25,
+     "pts": 4,
+     "gf_media": 1.0,
+     "gc_media": 3.12
+    },
+    "mas_2_5_pct": 37.5,
+    "ambos_marcan_pct": 43.8,
+    "porteria_cero_pct": 31.2,
+    "sin_marcar_pct": 31.2,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Real Madrid",
+      "en_casa": false,
+      "marcador": "5-0",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Elche",
+      "en_casa": true,
+      "marcador": "2-0",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Valencia",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Málaga",
+      "en_casa": true,
+      "marcador": "1-0",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Athletic Club",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 12,
+    "ataque": 0.909,
+    "defensa": 1.116
+   },
+   {
+    "nombre": "Espanyol",
+    "pj": 16,
+    "g": 4,
+    "e": 6,
+    "p": 6,
+    "gf": 17,
+    "gc": 17,
+    "pts": 18,
+    "gf_media": 1.06,
+    "gc_media": 1.06,
+    "dg": 0,
+    "casa": {
+     "pj": 8,
+     "g": 1,
+     "e": 4,
+     "p": 3,
+     "gf": 7,
+     "gc": 8,
+     "pts": 7,
+     "gf_media": 0.88,
+     "gc_media": 1.0
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 3,
+     "e": 2,
+     "p": 3,
+     "gf": 10,
+     "gc": 9,
+     "pts": 11,
+     "gf_media": 1.25,
+     "gc_media": 1.12
+    },
+    "mas_2_5_pct": 43.8,
+    "ambos_marcan_pct": 56.2,
+    "porteria_cero_pct": 37.5,
+    "sin_marcar_pct": 18.8,
+    "forma": [
+     {
+      "fecha": "2026-12-14",
+      "rival": "Celta de Vigo",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-04",
+      "rival": "Alavés",
+      "en_casa": false,
+      "marcador": "2-2",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-30",
+      "rival": "Getafe",
+      "en_casa": true,
+      "marcador": "0-0",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-20",
+      "rival": "Athletic Club",
+      "en_casa": false,
+      "marcador": "0-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Deportivo",
+      "en_casa": true,
+      "marcador": "0-0",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 13,
+    "ataque": 0.914,
+    "defensa": 1.001
+   },
+   {
+    "nombre": "Rayo Vallecano",
+    "pj": 16,
+    "g": 5,
+    "e": 3,
+    "p": 8,
+    "gf": 18,
+    "gc": 30,
+    "pts": 18,
+    "gf_media": 1.12,
+    "gc_media": 1.88,
+    "dg": -12,
+    "casa": {
+     "pj": 8,
+     "g": 4,
+     "e": 1,
+     "p": 3,
+     "gf": 11,
+     "gc": 14,
+     "pts": 13,
+     "gf_media": 1.38,
+     "gc_media": 1.75
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 1,
+     "e": 2,
+     "p": 5,
+     "gf": 7,
+     "gc": 16,
+     "pts": 5,
+     "gf_media": 0.88,
+     "gc_media": 2.0
+    },
+    "mas_2_5_pct": 56.2,
+    "ambos_marcan_pct": 56.2,
+    "porteria_cero_pct": 12.5,
+    "sin_marcar_pct": 31.2,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Villarreal",
+      "en_casa": false,
+      "marcador": "2-0",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Levante",
+      "en_casa": true,
+      "marcador": "2-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Betis",
+      "en_casa": false,
+      "marcador": "0-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Valencia",
+      "en_casa": true,
+      "marcador": "0-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Real Sociedad",
+      "en_casa": false,
+      "marcador": "1-0",
+      "resultado": "D"
+     }
+    ],
+    "posicion": 14,
+    "ataque": 0.905,
+    "defensa": 1.006
+   },
+   {
+    "nombre": "Valencia",
+    "pj": 16,
+    "g": 4,
+    "e": 5,
+    "p": 7,
+    "gf": 15,
+    "gc": 23,
+    "pts": 17,
+    "gf_media": 0.94,
+    "gc_media": 1.44,
+    "dg": -8,
+    "casa": {
+     "pj": 8,
+     "g": 0,
+     "e": 3,
+     "p": 5,
+     "gf": 4,
+     "gc": 15,
+     "pts": 3,
+     "gf_media": 0.5,
+     "gc_media": 1.88
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 4,
+     "e": 2,
+     "p": 2,
+     "gf": 11,
+     "gc": 8,
+     "pts": 14,
+     "gf_media": 1.38,
+     "gc_media": 1.0
+    },
+    "mas_2_5_pct": 50.0,
+    "ambos_marcan_pct": 37.5,
+    "porteria_cero_pct": 37.5,
+    "sin_marcar_pct": 37.5,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Atlético de Madrid",
+      "en_casa": false,
+      "marcador": "2-2",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Getafe",
+      "en_casa": false,
+      "marcador": "0-3",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Osasuna",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Rayo Vallecano",
+      "en_casa": false,
+      "marcador": "0-1",
+      "resultado": "V"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Real Madrid",
+      "en_casa": true,
+      "marcador": "0-3",
+      "resultado": "D"
+     }
+    ],
+    "posicion": 15,
+    "ataque": 0.948,
+    "defensa": 1.054
+   },
+   {
+    "nombre": "Celta de Vigo",
+    "pj": 16,
+    "g": 2,
+    "e": 8,
+    "p": 6,
+    "gf": 14,
+    "gc": 19,
+    "pts": 14,
+    "gf_media": 0.88,
+    "gc_media": 1.19,
+    "dg": -5,
+    "casa": {
+     "pj": 8,
+     "g": 2,
+     "e": 3,
+     "p": 3,
+     "gf": 10,
+     "gc": 8,
+     "pts": 9,
+     "gf_media": 1.25,
+     "gc_media": 1.0
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 0,
+     "e": 5,
+     "p": 3,
+     "gf": 4,
+     "gc": 11,
+     "pts": 5,
+     "gf_media": 0.5,
+     "gc_media": 1.38
+    },
+    "mas_2_5_pct": 43.8,
+    "ambos_marcan_pct": 50.0,
+    "porteria_cero_pct": 37.5,
+    "sin_marcar_pct": 43.8,
+    "forma": [
+     {
+      "fecha": "2026-12-14",
+      "rival": "Espanyol",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Barcelona",
+      "en_casa": false,
+      "marcador": "4-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-29",
+      "rival": "Villarreal",
+      "en_casa": true,
+      "marcador": "1-2",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-21",
+      "rival": "Real Madrid",
+      "en_casa": false,
+      "marcador": "2-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Levante",
+      "en_casa": true,
+      "marcador": "0-0",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 16,
+    "ataque": 1.011,
+    "defensa": 0.928
+   },
+   {
+    "nombre": "Levante",
+    "pj": 16,
+    "g": 2,
+    "e": 7,
+    "p": 7,
+    "gf": 22,
+    "gc": 30,
+    "pts": 13,
+    "gf_media": 1.38,
+    "gc_media": 1.88,
+    "dg": -8,
+    "casa": {
+     "pj": 8,
+     "g": 2,
+     "e": 3,
+     "p": 3,
+     "gf": 18,
+     "gc": 19,
+     "pts": 9,
+     "gf_media": 2.25,
+     "gc_media": 2.38
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 0,
+     "e": 4,
+     "p": 4,
+     "gf": 4,
+     "gc": 11,
+     "pts": 4,
+     "gf_media": 0.5,
+     "gc_media": 1.38
+    },
+    "mas_2_5_pct": 62.5,
+    "ambos_marcan_pct": 68.8,
+    "porteria_cero_pct": 18.8,
+    "sin_marcar_pct": 31.2,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Alavés",
+      "en_casa": true,
+      "marcador": "3-3",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-05",
+      "rival": "Rayo Vallecano",
+      "en_casa": false,
+      "marcador": "2-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-27",
+      "rival": "Racing de Santander",
+      "en_casa": true,
+      "marcador": "1-3",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-23",
+      "rival": "Elche",
+      "en_casa": true,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Celta de Vigo",
+      "en_casa": false,
+      "marcador": "0-0",
+      "resultado": "E"
+     }
+    ],
+    "posicion": 17,
+    "ataque": 1.061,
+    "defensa": 1.265
+   },
+   {
+    "nombre": "Getafe",
+    "pj": 16,
+    "g": 3,
+    "e": 4,
+    "p": 9,
+    "gf": 8,
+    "gc": 26,
+    "pts": 13,
+    "gf_media": 0.5,
+    "gc_media": 1.62,
+    "dg": -18,
+    "casa": {
+     "pj": 8,
+     "g": 3,
+     "e": 3,
+     "p": 2,
+     "gf": 8,
+     "gc": 10,
+     "pts": 12,
+     "gf_media": 1.0,
+     "gc_media": 1.25
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 0,
+     "e": 1,
+     "p": 7,
+     "gf": 0,
+     "gc": 16,
+     "pts": 1,
+     "gf_media": 0.0,
+     "gc_media": 2.0
+    },
+    "mas_2_5_pct": 37.5,
+    "ambos_marcan_pct": 25.0,
+    "porteria_cero_pct": 18.8,
+    "sin_marcar_pct": 62.5,
+    "forma": [
+     {
+      "fecha": "2026-12-13",
+      "rival": "Real Sociedad",
+      "en_casa": false,
+      "marcador": "2-0",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Valencia",
+      "en_casa": true,
+      "marcador": "0-3",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-30",
+      "rival": "Espanyol",
+      "en_casa": false,
+      "marcador": "0-0",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Atlético de Madrid",
+      "en_casa": true,
+      "marcador": "0-3",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Villarreal",
+      "en_casa": false,
+      "marcador": "2-0",
+      "resultado": "D"
+     }
+    ],
+    "posicion": 18,
+    "ataque": 0.604,
+    "defensa": 0.869
+   },
+   {
+    "nombre": "Elche",
+    "pj": 16,
+    "g": 2,
+    "e": 6,
+    "p": 8,
+    "gf": 17,
+    "gc": 26,
+    "pts": 12,
+    "gf_media": 1.06,
+    "gc_media": 1.62,
+    "dg": -9,
+    "casa": {
+     "pj": 8,
+     "g": 0,
+     "e": 2,
+     "p": 6,
+     "gf": 6,
+     "gc": 17,
+     "pts": 2,
+     "gf_media": 0.75,
+     "gc_media": 2.12
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 2,
+     "e": 4,
+     "p": 2,
+     "gf": 11,
+     "gc": 9,
+     "pts": 10,
+     "gf_media": 1.38,
+     "gc_media": 1.12
+    },
+    "mas_2_5_pct": 43.8,
+    "ambos_marcan_pct": 50.0,
+    "porteria_cero_pct": 25.0,
+    "sin_marcar_pct": 43.8,
+    "forma": [
+     {
+      "fecha": "2026-12-11",
+      "rival": "Sevilla",
+      "en_casa": true,
+      "marcador": "0-0",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-12-06",
+      "rival": "Osasuna",
+      "en_casa": false,
+      "marcador": "2-0",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Atlético de Madrid",
+      "en_casa": true,
+      "marcador": "2-3",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-23",
+      "rival": "Levante",
+      "en_casa": false,
+      "marcador": "1-1",
+      "resultado": "E"
+     },
+     {
+      "fecha": "2026-11-08",
+      "rival": "Betis",
+      "en_casa": true,
+      "marcador": "0-2",
+      "resultado": "D"
+     }
+    ],
+    "posicion": 19,
+    "ataque": 1.023,
+    "defensa": 1.136
+   },
+   {
+    "nombre": "Málaga",
+    "pj": 16,
+    "g": 0,
+    "e": 5,
+    "p": 11,
+    "gf": 13,
+    "gc": 40,
+    "pts": 5,
+    "gf_media": 0.81,
+    "gc_media": 2.5,
+    "dg": -27,
+    "casa": {
+     "pj": 8,
+     "g": 0,
+     "e": 3,
+     "p": 5,
+     "gf": 9,
+     "gc": 22,
+     "pts": 3,
+     "gf_media": 1.12,
+     "gc_media": 2.75
+    },
+    "fuera": {
+     "pj": 8,
+     "g": 0,
+     "e": 2,
+     "p": 6,
+     "gf": 4,
+     "gc": 18,
+     "pts": 2,
+     "gf_media": 0.5,
+     "gc_media": 2.25
+    },
+    "mas_2_5_pct": 50.0,
+    "ambos_marcan_pct": 62.5,
+    "porteria_cero_pct": 6.2,
+    "sin_marcar_pct": 37.5,
+    "forma": [
+     {
+      "fecha": "2026-12-12",
+      "rival": "Barcelona",
+      "en_casa": true,
+      "marcador": "0-6",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-12-07",
+      "rival": "Sevilla",
+      "en_casa": false,
+      "marcador": "6-1",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-28",
+      "rival": "Athletic Club",
+      "en_casa": true,
+      "marcador": "3-4",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-22",
+      "rival": "Osasuna",
+      "en_casa": false,
+      "marcador": "1-0",
+      "resultado": "D"
+     },
+     {
+      "fecha": "2026-11-07",
+      "rival": "Racing de Santander",
+      "en_casa": true,
+      "marcador": "1-2",
+      "resultado": "D"
+     }
+    ],
+    "posicion": 20,
+    "ataque": 0.7,
+    "defensa": 1.728
+   }
+  ]
+ }
 }

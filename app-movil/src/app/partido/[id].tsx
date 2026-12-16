@@ -1,17 +1,18 @@
-/** Detalle de un partido: probabilidades según las cuotas, mejores cuotas y el pick si lo hay. */
-import { useLocalSearchParams } from 'expo-router';
+/** Detalle de un partido: probabilidades (modelo y casas), mejores cuotas y el pick si lo hay. */
+import { router, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
-import { Barra, Seccion, T, Tarjeta } from '../../componentes/Base';
+import { Barra, Boton, Seccion, T, Tarjeta } from '../../componentes/Base';
+import { BotonVolver } from '../../componentes/BotonVolver';
 import { Distintivo } from '../../componentes/Equipo';
 import { AvisoResponsable, Cargando, Vacio } from '../../componentes/Estados';
-import { BotonVolver } from '../../componentes/BotonVolver';
 import { Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPick } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
+import { fichaEquipo, prediccionDePartido } from '../../logica/analisis';
 import { cuota, fechaPartido, numero, porcentaje } from '../../logica/formato';
 import { idPartido, pickDePartido, probabilidadesMercado } from '../../logica/picks';
-import { colores, espacio, radio } from '../../tema';
+import { colores, espacio, fuentes, radio } from '../../tema';
 
 export default function DetallePartido() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -20,12 +21,14 @@ export default function DetallePartido() {
   const partido = datos.partidos.find((p) => idPartido(p) === decodeURIComponent(String(id)));
   if (!partido) return <Pantalla><BotonVolver /><Vacio titulo="Partido no encontrado" texto="Puede que ya se haya jugado." /></Pantalla>;
 
-  const prob = probabilidadesMercado(partido);
+  const mercado = probabilidadesMercado(partido);
+  const modelo = prediccionDePartido(datos.analisis, partido);
   const pick = pickDePartido(partido, datos.picks);
-  const filas: [string, string, number, string, number | undefined][] = [
-    ['1', partido.local, partido.mejor_local.cuota, partido.mejor_local.casa, prob?.local],
-    ['X', 'Empate', partido.mejor_empate.cuota, partido.mejor_empate.casa, prob?.empate],
-    ['2', partido.visitante, partido.mejor_visitante.cuota, partido.mejor_visitante.casa, prob?.visitante],
+  const hayFichas = !!fichaEquipo(datos.analisis, partido.local) && !!fichaEquipo(datos.analisis, partido.visitante);
+  const filas: { r: string; nombre: string; c: number; casa: string; casas?: number; nuestro?: number }[] = [
+    { r: '1', nombre: partido.local, c: partido.mejor_local.cuota, casa: partido.mejor_local.casa, casas: mercado?.local, nuestro: modelo?.prob_local },
+    { r: 'X', nombre: 'Empate', c: partido.mejor_empate.cuota, casa: partido.mejor_empate.casa, casas: mercado?.empate, nuestro: modelo?.prob_empate },
+    { r: '2', nombre: partido.visitante, c: partido.mejor_visitante.cuota, casa: partido.mejor_visitante.casa, casas: mercado?.visitante, nuestro: modelo?.prob_visitante },
   ];
 
   return (
@@ -41,37 +44,91 @@ export default function DetallePartido() {
             </View>
           ))}
         </View>
+        {modelo?.goles_local !== undefined && modelo.goles_visitante !== undefined && (
+          <T v="pequeno" style={{ marginTop: espacio.m }}>
+            Goles esperados: {numero(modelo.goles_local, 1)} – {numero(modelo.goles_visitante, 1)}
+          </T>
+        )}
       </Tarjeta>
-
-      <Seccion titulo="Probabilidad según las cuotas">
-        <View style={{ flexDirection: 'row', gap: espacio.s }}>
-          {filas.map(([r, nombre, , , p]) => (
-            <Tarjeta key={r} style={{ flex: 1, padding: espacio.m, alignItems: 'center' }}>
-              <T v="pequeno">{r}</T>
-              <T v="numero" style={{ color: colores.verde, marginVertical: 2 }}>{p === undefined ? '–' : porcentaje(p)}</T>
-              <T v="pequeno" lineas={1}>{nombre}</T>
-              <View style={{ marginTop: espacio.s, width: '100%' }}><Barra porcentaje={p ?? 0} alto={5} /></View>
-            </Tarjeta>
-          ))}
+      {hayFichas && (
+        <View style={{ marginTop: espacio.m }}>
+          <Boton secundario texto="Comparar los dos equipos"
+            alPulsar={() => router.push({ pathname: '/comparar', params: { a: partido.local, b: partido.visitante } })} />
         </View>
-        {prob && (
+      )}
+
+      <Seccion titulo={modelo ? 'Probabilidades' : 'Probabilidad según las cuotas'}>
+        <View style={{ flexDirection: 'row', gap: espacio.s }}>
+          {filas.map((f) => {
+            const principal = modelo ? f.nuestro : f.casas;
+            return (
+              <Tarjeta key={f.r} style={{ flex: 1, padding: espacio.m, alignItems: 'center' }}>
+                <T v="pequeno">{f.r}</T>
+                <T v="numero" style={{ color: colores.verde, marginVertical: 2 }}>{principal === undefined ? '–' : porcentaje(principal)}</T>
+                <T v="pequeno" lineas={1}>{f.nombre}</T>
+                <View style={{ marginTop: espacio.s, width: '100%' }}><Barra porcentaje={principal ?? 0} alto={5} /></View>
+                {modelo && (
+                  <T v="pequeno" style={{ marginTop: espacio.s, fontSize: 12 }}>Casas: {f.casas === undefined ? '–' : porcentaje(f.casas)}</T>
+                )}
+              </Tarjeta>
+            );
+          })}
+        </View>
+        {modelo ? (
+          <>
+            <Tarjeta style={{ marginTop: espacio.m }}>
+              <View style={{ flexDirection: 'row' }}>
+                {[['Más de 2,5 goles', modelo.mas_2_5], ['Marcan los dos', modelo.ambos_marcan]].map(([t, v]) => (
+                  <View key={String(t)} style={{ flex: 1 }}>
+                    <T v="pequeno">{t}</T>
+                    <T v="numero" style={{ fontSize: 20, marginTop: 2 }}>{porcentaje(v as number | undefined)}</T>
+                  </View>
+                ))}
+              </View>
+              {!!modelo.marcadores?.length && (
+                <>
+                  <T v="pequeno" style={{ marginTop: espacio.l }}>Resultados más probables</T>
+                  <View style={{ flexDirection: 'row', gap: espacio.s, marginTop: espacio.s }}>
+                    {modelo.marcadores.map((m) => (
+                      <View key={m.marcador} style={{ flex: 1, backgroundColor: colores.superficie2, borderRadius: radio.m, paddingVertical: espacio.s, alignItems: 'center' }}>
+                        <T style={{ fontFamily: fuentes.negrita, color: colores.texto, fontSize: 17 }}>{m.marcador}</T>
+                        <T v="pequeno">{porcentaje(m.prob)}</T>
+                      </View>
+                    ))}
+                  </View>
+                </>
+              )}
+            </Tarjeta>
+            {modelo.pocos_datos && (
+              <T v="pequeno" style={{ marginTop: espacio.s, color: colores.ambar }}>
+                Uno de los equipos tiene pocos partidos recientes en LaLiga: tómalo con más cautela.
+              </T>
+            )}
+            <T v="pequeno" style={{ marginTop: espacio.s }}>
+              El porcentaje grande es de nuestro modelo (Dixon-Coles), calculado con los partidos de LaLiga de los últimos 18 meses.
+              En nuestra prueba con 922 partidos acertó más que nuestro modelo anterior, pero menos que las casas de apuestas.
+              «Casas» es lo que dicen las mejores cuotas, sin su margen{mercado ? ` (${numero(mercado.margen)} %)` : ''}.
+              Los picks se eligen con otro modelo.
+            </T>
+          </>
+        ) : mercado && (
           <T v="pequeno" style={{ marginTop: espacio.s }}>
-            Calculado con las mejores cuotas, quitando el margen de las casas ({numero(prob.margen)} %).
+            Calculado con las mejores cuotas, quitando el margen de las casas ({numero(mercado.margen)} %).
           </T>
         )}
       </Seccion>
 
       <Seccion titulo="Mejores cuotas">
         <Tarjeta style={{ paddingVertical: espacio.s }}>
-          {filas.map(([r, nombre, c, casa], i) => (
-            <View key={r} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: espacio.m,
+          {filas.map((f, i) => (
+            <View key={f.r} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: espacio.m,
               borderTopWidth: i ? 1 : 0, borderTopColor: colores.borde }}>
               <View style={{ width: 30, height: 30, borderRadius: radio.s, backgroundColor: colores.superficie2, alignItems: 'center', justifyContent: 'center' }}>
-                <T v="pequeno" style={{ color: colores.texto }}>{r}</T>
+                <T v="pequeno" style={{ color: colores.texto }}>{f.r}</T>
               </View>
-              <T style={{ flex: 1, marginLeft: espacio.m, color: colores.texto }} lineas={1}>{nombre}</T>
-              <T v="pequeno" style={{ marginRight: espacio.m }}>{casa}</T>
-              <T v="numero" style={{ fontSize: 20 }}>{c ? cuota(c) : '–'}</T>
+              <T style={{ flex: 1, marginLeft: espacio.m, color: colores.texto }} lineas={1}>{f.nombre}</T>
+              <T v="pequeno" style={{ marginRight: espacio.m }}>{f.casa}</T>
+              <T v="numero" style={{ fontSize: 20 }}>{f.c ? cuota(f.c) : '–'}</T>
             </View>
           ))}
         </Tarjeta>

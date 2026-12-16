@@ -89,11 +89,73 @@ export interface Partido {
   numero_casas: number;
 }
 
+/** analisis.json: probabilidades del modelo Dixon-Coles y fichas de los equipos. */
+export interface PrediccionPartido {
+  fecha: string;
+  local: string;
+  visitante: string;
+  disponible: boolean;
+  pocos_datos?: boolean;
+  prob_local?: number;      // %
+  prob_empate?: number;
+  prob_visitante?: number;
+  goles_local?: number;     // goles esperados
+  goles_visitante?: number;
+  mas_2_5?: number;         // %
+  ambos_marcan?: number;    // %
+  marcadores?: { marcador: string; prob: number }[];
+}
+
+export interface Resumen {
+  pj: number;
+  g: number;
+  e: number;
+  p: number;
+  gf: number;
+  gc: number;
+  pts: number;
+  gf_media: number | null;
+  gc_media: number | null;
+}
+
+export interface PartidoForma {
+  fecha: string;            // AAAA-MM-DD
+  rival: string;
+  en_casa: boolean;
+  marcador: string;         // goles local - goles visitante
+  resultado: 'V' | 'E' | 'D';
+}
+
+export interface FichaEquipo extends Resumen {
+  nombre: string;
+  posicion: number;
+  dg: number;
+  casa: Resumen;
+  fuera: Resumen;
+  mas_2_5_pct: number | null;
+  ambos_marcan_pct: number | null;
+  porteria_cero_pct: number | null;
+  sin_marcar_pct: number | null;
+  forma: PartidoForma[];    // del más reciente al más antiguo
+  ataque: number | null;    // Dixon-Coles: 1 = media, más = marca más
+  defensa: number | null;   // Dixon-Coles: 1 = media, más = encaja más
+}
+
+export interface Analisis {
+  generado: string;
+  modelo: { nombre: string; version: string; partidos_usados: number; listo: boolean };
+  datos_hasta: string;
+  temporada: string;
+  partidos: PrediccionPartido[];
+  equipos: FichaEquipo[];
+}
+
 export interface Datos {
   picks: Pick[];
   estadisticas: Estadisticas;
   porCategoria: EstadisticaCategoria[];
   partidos: Partido[];
+  analisis?: Analisis | null;   // si falta (o es una copia antigua), la app funciona sin él
   actualizado: string | null;   // cuándo se calcularon las cuotas
   demo: boolean;                // true = copia guardada (solo para probar)
 }

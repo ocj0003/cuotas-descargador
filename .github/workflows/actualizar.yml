@@ -3,7 +3,9 @@
 #  1. El descargador de Rust calcula cuotas y picks (cuotas.json).
 #  2. El publicador guarda los picks en el historial inalterable (Supabase)
 #     y apunta los resultados de los partidos ya jugados.
-#  3. Se guarda todo en el repositorio. La app lo lee de aquí.
+#  3. El análisis calcula las probabilidades 1X2 (Dixon-Coles) y las
+#     fichas de los equipos para la app (analisis.json).
+#  4. Se guarda todo en el repositorio. La app lo lee de aquí.
 # =====================================================================
 
 name: Actualizar cuotas
@@ -54,12 +56,20 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: python -m publicador
 
+      # Si el análisis fallara, las cuotas y los picks se guardan igual
+      - name: Calcular probabilidades Dixon-Coles y fichas de equipos
+        continue-on-error: true
+        run: |
+          pip install -r requirements-analisis.txt
+          python -m analisis
+
       - name: Guardar cuotas, picks e historial en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add cuotas.json historial.json mercados_cache.json estadisticas
           if [ -d registro ]; then git add registro; fi
+          if [ -f analisis.json ]; then git add analisis.json; fi
           git commit -m "Actualizar cuotas y picks" || echo "No hay cambios"
           # Por si en GitHub hay cambios más nuevos: los traemos y ponemos los nuestros encima
           git pull --rebase -X theirs origin master
