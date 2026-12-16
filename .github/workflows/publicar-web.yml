@@ -71,10 +71,19 @@ jobs:
                    '<meta name="theme-color" content="#070B16">'
                    '<style>html,body{background-color:#070B16}</style>'
                    '<link rel="apple-touch-icon" href="/cuotas-descargador/apple-touch-icon.png">')
+          # Si el iPhone guardó la página de una versión anterior, pediría archivos que ya no existen
+          # y se quedaría en negro. Esto lo detecta y recarga la versión nueva (como mucho una vez por minuto).
+          guardia = ("<script>(function(){var k='cuotasapp:recarga';"
+                     "addEventListener('error',function(e){var t=e.target;"
+                     "if(!t||t.tagName!=='SCRIPT'||!t.src||t.src.indexOf('/_expo/')<0)return;"
+                     "try{if(Date.now()-(+sessionStorage.getItem(k)||0)<60000)return;sessionStorage.setItem(k,String(Date.now()))}catch(_){}"
+                     "location.replace(location.pathname+'?v='+Date.now())},true)"
+                     "})()</script>")
           ruta = 'dist/index.html'
           html = open(ruta, encoding='utf-8').read()
-          assert '</head>' in html
-          open(ruta, 'w', encoding='utf-8').write(html.replace('</head>', extra + '</head>', 1))
+          assert '<head>' in html and '</head>' in html
+          html = html.replace('<head>', '<head>' + guardia, 1).replace('</head>', extra + '</head>', 1)
+          open(ruta, 'w', encoding='utf-8').write(html)
           PY
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
