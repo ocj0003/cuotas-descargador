@@ -71,10 +71,22 @@ export function abreviatura(nombre: string): string {
   return ABREVIATURAS[nombre] ?? nombre.normalize('NFD').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
 }
 
-/** Color estable para cada equipo (sin usar escudos oficiales) */
-export function colorEquipo(nombre: string): string {
-  const paleta = ['#2E7CF6', '#23D18B', '#F5B544', '#A78BFA', '#F25C5C', '#22B8CF', '#FB923C', '#E879F9', '#94A3B8', '#4ADE80'];
-  let h = 0;
-  for (const c of nombre) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return paleta[h % paleta.length];
+/**
+ * Dos colores de cada club (los de su equipación), para la línea bajo sus letras.
+ * Los muy oscuros se aclaran un poco para que se vean sobre el fondo oscuro de la app.
+ * No usamos escudos oficiales.
+ */
+const COLORES_EQUIPOS: Record<string, [string, string]> = {
+  Barcelona: ['#A50044', '#2F6FD6'], 'Real Madrid': ['#FFFFFF', '#C9A227'], 'Atlético de Madrid': ['#CB3524', '#FFFFFF'],
+  Betis: ['#00954C', '#FFFFFF'], Sevilla: ['#FFFFFF', '#D71920'], 'Real Sociedad': ['#1F7FD1', '#FFFFFF'],
+  'Athletic Club': ['#EE2523', '#FFFFFF'], Villarreal: ['#FFE667', '#2F7BC0'], 'Alavés': ['#2F7FD1', '#FFFFFF'],
+  'Racing de Santander': ['#FFFFFF', '#00A859'], Deportivo: ['#1F7FD1', '#FFFFFF'], Osasuna: ['#D2001F', '#3A6BC4'],
+  Espanyol: ['#1F8FD8', '#FFFFFF'], 'Rayo Vallecano': ['#FFFFFF', '#E53027'], Valencia: ['#FFFFFF', '#F28C28'],
+  'Celta de Vigo': ['#8AC3EE', '#FFFFFF'], Levante: ['#B4053F', '#2F6FC4'], Getafe: ['#2F7FC9', '#FFFFFF'],
+  Elche: ['#FFFFFF', '#1E9E57'], 'Málaga': ['#3FB5E8', '#FFFFFF'], Girona: ['#CD2534', '#FFFFFF'],
+  Mallorca: ['#E20613', '#FFD200'], 'Real Oviedo': ['#2F6FC4', '#FFFFFF'], 'Las Palmas': ['#FFE400', '#2F7BC0'],
+};
+
+export function coloresEquipo(nombre: string): [string, string] {
+  return COLORES_EQUIPOS[nombre] ?? ['#6B7690', '#A3ADC2'];
 }

@@ -81,3 +81,11 @@ describe('partidos', () => {
     expect(idPartido(partido)).toContain('Sevilla');
   });
 });
+
+describe('colores de los equipos', () => {
+  const { coloresEquipo } = require('../src/logica/formato');
+  test('cada equipo tiene sus dos colores y uno desconocido, unos grises', () => {
+    expect(coloresEquipo('Barcelona')).toEqual(['#A50044', '#2F6FD6']);
+    expect(coloresEquipo('Equipo Nuevo')).toEqual(['#6B7690', '#A3ADC2']);
+  });
+});
