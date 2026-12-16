@@ -105,10 +105,10 @@ export default function DetallePartido() {
               </T>
             )}
             <T v="pequeno" style={{ marginTop: espacio.s }}>
-              El porcentaje grande es de nuestro modelo (Dixon-Coles), calculado con los partidos de LaLiga de los últimos 18 meses.
-              En nuestra prueba con 922 partidos acertó más que nuestro modelo anterior, pero menos que las casas de apuestas.
+              El porcentaje grande es de nuestro modelo Dixon-Coles, calculado con los partidos de LaLiga de los últimos 18 meses.
+              En nuestra prueba con 922 partidos acertó el 1X2 mejor que el modelo con el que elegimos los picks, pero peor que las casas de apuestas.
               «Casas» es lo que dicen las mejores cuotas, sin su margen{mercado ? ` (${numero(mercado.margen)} %)` : ''}.
-              Los picks se eligen con otro modelo.
+              Por eso un pick puede no coincidir con estos porcentajes.
             </T>
           </>
         ) : mercado && (
