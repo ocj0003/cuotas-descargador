@@ -23,6 +23,126 @@
     "estado": "pendiente"
   },
   {
+    "id_partido": "id1000000872478794",
+    "fecha": "2026-12-19T20:00:00.000Z",
+    "local": "Barcelona",
+    "visitante": "Real Sociedad",
+    "local_fd": "Barcelona",
+    "visitante_fd": "Sociedad",
+    "texto": "Real Sociedad: más de 0,5 goles",
+    "categoria": "goles",
+    "cuota": 1.56,
+    "casa": "Winamax",
+    "probabilidad": 70.5,
+    "valor": 10.0,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Visitante",
+        "linea": 0.5,
+        "mas": true
+      }
+    },
+    "detalle": {
+      "explicacion": "El modelo espera 1,2 goles del Real Sociedad. La línea es 0,5, así que calcula un 70,5 % de que haya más de 0,5. La cuota 1,56 de Winamax equivale a un 64,1 %: es lo que cree la casa. El modelo le da un 70,5 %, por eso el pick tiene un valor de +10,0 %.",
+      "prob_casa": 64.1,
+      "estadistica": "goles",
+      "esperado_local": 2.82,
+      "esperado_visitante": 1.22,
+      "cuotas": [
+        {
+          "casa": "Winamax",
+          "cuota": 1.56
+        },
+        {
+          "casa": "Betway",
+          "cuota": 1.5
+        }
+      ],
+      "forma_local": "VVVVV",
+      "forma_visitante": "DDDDV",
+      "titulo_local": "Barcelona en casa",
+      "titulo_visitante": "Real Sociedad fuera",
+      "etiqueta_local": "goles encajados",
+      "etiqueta_visitante": "goles marcados",
+      "ultimos_local": [
+        {
+          "fecha": "05/12",
+          "rival": "Celta de Vigo",
+          "marcador": "4-1",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Atlético de Madrid",
+          "marcador": "2-1",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Villarreal",
+          "marcador": "3-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Alavés",
+          "marcador": "6-1",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Real Madrid",
+          "marcador": "1-2",
+          "resultado": "D",
+          "dato": 2.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "05/12",
+          "rival": "Villarreal",
+          "marcador": "3-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Racing de Santander",
+          "marcador": "3-2",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "01/11",
+          "rival": "Athletic Club",
+          "marcador": "2-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "18/10",
+          "rival": "Málaga",
+          "marcador": "2-5",
+          "resultado": "V",
+          "dato": 5.0
+        },
+        {
+          "fecha": "20/09",
+          "rival": "Valencia",
+          "marcador": "2-3",
+          "resultado": "V",
+          "dato": 3.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000000872478798",
     "fecha": "2026-12-19T17:30:00.000Z",
     "local": "CA Osasuna",
