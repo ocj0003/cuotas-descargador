@@ -140,7 +140,9 @@ def test_pick_incompleto(bd):
 @pytest.mark.parametrize("rol", [None, "service_role"])  # ni el administrador ni el programa
 def test_no_se_puede_modificar_ni_borrar(bd, sql, rol):
     ClientePrueba(bd).insertar("picks", {"canonico": pick_canonico(pick())})
-    assert "no se puede modificar ni borrar" in error_al(bd, sql, rol=rol)
+    msg = error_al(bd, sql, rol=rol)
+    # al programa ya le para la falta de permiso; al administrador, la protección (trigger)
+    assert "no se puede modificar ni borrar" in msg or (rol == "service_role" and "permission denied" in msg)
 
 
 @pytest.mark.parametrize("rol", ["anon", "authenticated"])

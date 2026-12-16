@@ -221,3 +221,11 @@ create policy "lectura publica" on public.resultados for select to anon, authent
 revoke insert, update, delete, truncate on public.picks, public.resultados from anon, authenticated;
 grant select on public.picks, public.resultados to anon, authenticated;
 grant select on public.historial, public.estadisticas, public.estadisticas_por_categoria to anon, authenticated;
+
+-- El programa (clave secreta = service_role) solo puede LEER y AÑADIR.
+-- Se da aquí explícitamente para no depender de la opción
+-- "Grant API access to new tables automatically" del proyecto.
+grant usage on schema public to anon, authenticated, service_role;
+grant select, insert on public.picks, public.resultados to service_role;
+revoke update, delete, truncate on public.picks, public.resultados from service_role;
+grant select on public.historial, public.estadisticas, public.estadisticas_por_categoria to service_role;
