@@ -2,7 +2,7 @@
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 export type NombreIcono = 'inicio' | 'partidos' | 'historial' | 'ajustes' | 'flecha' | 'volver' | 'candado' | 'escudo' | 'reloj' | 'check' | 'cruz' | 'info'
-  | 'campana' | 'tendencia' | 'trofeo' | 'estrella';
+  | 'campana' | 'tendencia' | 'trofeo' | 'estrella' | 'usuario' | 'tarjeta' | 'ayuda';
 
 export function Icono({ nombre, color, tam = 22, relleno }: { nombre: NombreIcono; color: string; tam?: number; relleno?: string }) {
   const p = { stroke: color, strokeWidth: 1.8, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -24,6 +24,9 @@ export function Icono({ nombre, color, tam = 22, relleno }: { nombre: NombreIcon
       {nombre === 'tendencia' && (<><Path {...p} d="M3.5 17.5 9 12l3.5 3.5L20 8" /><Path {...p} d="M15 8h5v5" /></>)}
       {nombre === 'trofeo' && (<><Path {...r} d="M8 4h8v5.5a4 4 0 0 1-8 0z" /><Path {...p} d="M8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4M12 13.5V17M8.5 20h7M9.5 17h5v3h-5z" /></>)}
       {nombre === 'estrella' && <Path {...r} d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z" />}
+      {nombre === 'usuario' && (<><Circle {...r} cx="12" cy="8.5" r="3.8" /><Path {...r} d="M4.5 20a7.5 7.5 0 0 1 15 0z" /></>)}
+      {nombre === 'tarjeta' && (<><Rect {...p} x="3.5" y="6" width="17" height="12" rx="2" /><Path {...p} d="M3.5 10h17M7 14.5h3" /></>)}
+      {nombre === 'ayuda' && (<><Circle {...p} cx="12" cy="12" r="8.5" /><Path {...p} d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8h.01" /></>)}
       {nombre === 'info' && (<><Circle {...p} cx="12" cy="12" r="8.5" /><Path {...p} d="M12 11v5M12 8h.01" /></>)}
     </Svg>
   );

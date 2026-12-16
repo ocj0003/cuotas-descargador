@@ -89,3 +89,15 @@ describe('colores de los equipos', () => {
     expect(coloresEquipo('Equipo Nuevo')).toEqual(['#6B7690', '#A3ADC2']);
   });
 });
+
+describe('perfil', () => {
+  const { iniciales, mesAnio } = require('../src/logica/formato');
+  test('iniciales del nombre', () => {
+    expect(iniciales('Oscar Cobos Jaime')).toBe('OC');
+    expect(iniciales('  oscar ')).toBe('O');
+    expect(iniciales('')).toBe('?');
+  });
+  test('mes y año en español', () => {
+    expect(mesAnio('2026-12-16T10:00:00Z')).toMatch(/^dic\.? 2026$/);
+  });
+});

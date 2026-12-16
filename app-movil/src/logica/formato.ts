@@ -100,3 +100,15 @@ const COLORES_EQUIPOS: Record<string, [string, string]> = {
 export function coloresEquipo(nombre: string): [string, string] {
   return COLORES_EQUIPOS[nombre] ?? ['#6B7690', '#A3ADC2'];
 }
+
+/** Iniciales para el avatar: "Oscar Cobos Jaime" -> "OC". */
+export function iniciales(nombre: string): string {
+  const partes = nombre.trim().split(/\s+/).filter(Boolean);
+  if (!partes.length) return '?';
+  return (partes[0][0] + (partes[1]?.[0] ?? '')).toUpperCase();
+}
+
+/** "dic. 2026" (mes y año, en español). */
+export function mesAnio(iso: string): string {
+  return new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, month: 'short', year: 'numeric' }).format(new Date(iso));
+}

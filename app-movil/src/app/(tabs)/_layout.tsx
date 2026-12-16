@@ -9,7 +9,7 @@ const PESTANAS: { nombre: string; titulo: string; icono: NombreIcono }[] = [
   { nombre: 'partidos', titulo: 'Partidos', icono: 'partidos' },
   { nombre: 'alertas', titulo: 'Alertas', icono: 'campana' },
   { nombre: 'historial', titulo: 'Historial', icono: 'historial' },
-  { nombre: 'ajustes', titulo: 'Ajustes', icono: 'ajustes' },
+  { nombre: 'ajustes', titulo: 'Perfil', icono: 'usuario' },
 ];
 
 export default function Pestanas() {
