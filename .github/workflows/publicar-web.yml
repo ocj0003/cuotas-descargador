@@ -67,8 +67,9 @@ jobs:
                    '<meta name="apple-mobile-web-app-capable" content="yes">'
                    '<meta name="mobile-web-app-capable" content="yes">'
                    '<meta name="apple-mobile-web-app-title" content="CuotasApp">'
-                   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
+                   '<meta name="apple-mobile-web-app-status-bar-style" content="black">'
                    '<meta name="theme-color" content="#070B16">'
+                   '<style>html,body{background-color:#070B16}</style>'
                    '<link rel="apple-touch-icon" href="/cuotas-descargador/apple-touch-icon.png">')
           ruta = 'dist/index.html'
           html = open(ruta, encoding='utf-8').read()
