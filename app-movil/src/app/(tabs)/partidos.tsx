@@ -1,0 +1,46 @@
+/** Partidos de LaLiga con las mejores cuotas, agrupados por día. */
+import { useMemo, useState } from 'react';
+import { View } from 'react-native';
+
+import { Segmentado, T } from '../../componentes/Base';
+import { AvisoResponsable, Cargando, ErrorVista, Vacio } from '../../componentes/Estados';
+import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
+import { TarjetaPartido } from '../../componentes/Tarjetas';
+import { useDatos } from '../../datos/DatosContext';
+import { diaMadrid, tituloDia } from '../../logica/formato';
+import { pickDePartido, proximosPartidos } from '../../logica/picks';
+import { espacio } from '../../tema';
+
+export default function Partidos() {
+  const { datos, cargando, error, recargar } = useDatos();
+  const [dia, setDia] = useState('todos');
+  const partidos = useMemo(() => (datos ? proximosPartidos(datos.partidos, new Date()) : []), [datos]);
+  const dias = useMemo(() => [...new Set(partidos.map((p) => diaMadrid(p.fecha)))], [partidos]);
+  if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
+
+  const visibles = dia === 'todos' ? partidos : partidos.filter((p) => diaMadrid(p.fecha) === dia);
+  const grupos = [...new Set(visibles.map((p) => diaMadrid(p.fecha)))];
+  const opciones = [{ clave: 'todos', texto: 'Todos' }, ...dias.map((d) => {
+    const t = tituloDia(`${d}T12:00:00Z`);
+    return { clave: d, texto: t.split(' ').slice(0, 2).join(' ') };
+  })];
+
+  return (
+    <Pantalla>
+      <T v="titulo">Partidos</T>
+      <T v="pequeno" style={{ marginTop: espacio.xs, marginBottom: espacio.l }}>LaLiga · mejor cuota entre bet365, Winamax y Betway</T>
+      <AvisoDatos />
+      <Segmentado opciones={opciones} valor={dia} alCambiar={setDia} />
+      {grupos.length === 0 && <Vacio titulo="Sin partidos" texto="No hay partidos con cuotas publicadas ahora mismo." />}
+      {grupos.map((g) => (
+        <View key={g} style={{ marginTop: espacio.xl }}>
+          <T v="etiqueta" style={{ marginBottom: espacio.m }}>{tituloDia(`${g}T12:00:00Z`).toUpperCase()}</T>
+          {visibles.filter((p) => diaMadrid(p.fecha) === g).map((p) => (
+            <TarjetaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)} />
+          ))}
+        </View>
+      ))}
+      <AvisoResponsable />
+    </Pantalla>
+  );
+}
