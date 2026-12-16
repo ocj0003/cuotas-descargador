@@ -52,6 +52,16 @@ export function diaMadrid(iso: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: ZONA, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
 }
 
+/** "Hoy · 21:00", "Mañana · 14:00" o "sáb 19 dic · 14:00" (hora de Madrid). */
+export function cuando(iso: string, ahora: Date): string {
+  const dia = diaMadrid(iso);
+  const hoy = diaMadrid(ahora.toISOString());
+  const manana = diaMadrid(new Date(ahora.getTime() + 24 * 3600 * 1000).toISOString());
+  if (dia === hoy) return `Hoy · ${hora(iso)}`;
+  if (dia === manana) return `Mañana · ${hora(iso)}`;
+  return fechaPartido(iso);
+}
+
 /** "Sábado 19 de diciembre" */
 export function tituloDia(iso: string): string {
   const t = new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso));

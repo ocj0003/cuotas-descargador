@@ -7,6 +7,7 @@ import { colores, fuentes } from '../../tema';
 const PESTANAS: { nombre: string; titulo: string; icono: NombreIcono }[] = [
   { nombre: 'index', titulo: 'Inicio', icono: 'inicio' },
   { nombre: 'partidos', titulo: 'Partidos', icono: 'partidos' },
+  { nombre: 'alertas', titulo: 'Alertas', icono: 'campana' },
   { nombre: 'historial', titulo: 'Historial', icono: 'historial' },
   { nombre: 'ajustes', titulo: 'Ajustes', icono: 'ajustes' },
 ];
