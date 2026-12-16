@@ -10,6 +10,7 @@ import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPartido } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { diaMadrid, tituloDia } from '../../logica/formato';
+import { movimientoDePartido } from '../../logica/movimientos';
 import { pickDePartido, proximosPartidos } from '../../logica/picks';
 import { colores, espacio } from '../../tema';
 
@@ -47,7 +48,8 @@ export default function Partidos() {
         <View key={g} style={{ marginTop: espacio.xl }}>
           <T v="etiqueta" style={{ marginBottom: espacio.m }}>{tituloDia(`${g}T12:00:00Z`).toUpperCase()}</T>
           {visibles.filter((p) => diaMadrid(p.fecha) === g).map((p) => (
-            <TarjetaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)} />
+            <TarjetaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)}
+              movimiento={movimientoDePartido(datos.analisis, p)} />
           ))}
         </View>
       ))}

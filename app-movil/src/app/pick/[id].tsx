@@ -3,6 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
 import { Barra, Chip, ChipCategoria, Seccion, T, Tarjeta } from '../../componentes/Base';
+import { COLOR_BAJA, COLOR_SUBE, Variacion } from '../../componentes/Cambios';
 import { BotonVolver } from '../../componentes/BotonVolver';
 import { AvisoResponsable, Cargando, Vacio } from '../../componentes/Estados';
 import { Icono } from '../../componentes/Icono';
@@ -11,6 +12,7 @@ import { ESTADOS } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import type { PartidoDetalle } from '../../datos/tipos';
 import { conSigno, cuota, fechaHoraCompleta, fechaPartido, numero, porcentaje } from '../../logica/formato';
+import { cuotaActualPick } from '../../logica/movimientos';
 import { colores, espacio, fuentes, radio } from '../../tema';
 
 function Fila({ izq, der, color }: { izq: string; der: string; color?: string }) {
@@ -63,6 +65,7 @@ export default function DetallePick() {
   const d = pick.detalle;
   const probCasa = d?.prob_casa ?? 100 / pick.cuota;
   const est = ESTADOS[pick.estado];
+  const ahora = cuotaActualPick(datos.analisis, pick);
   const antes = (new Date(pick.fecha_partido).getTime() - new Date(pick.creado_en).getTime()) / 3_600_000;
   const antelacion = antes >= 48 ? `${numero(antes / 24, 0)} días` : `${numero(antes, 0)} horas`;
 
@@ -89,6 +92,33 @@ export default function DetallePick() {
           </T>
         )}
       </Tarjeta>
+
+      {ahora && (
+        <Seccion titulo="Cuota ahora">
+          <Tarjeta>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <View style={{ flex: 1 }}>
+                <T v="pequeno">Al publicar el pick</T>
+                <T v="numero" style={{ fontSize: 20, marginTop: 2 }}>{cuota(pick.cuota)}</T>
+                <T v="pequeno">{pick.casa}</T>
+              </View>
+              <View style={{ flex: 1, alignItems: 'flex-end' }}>
+                <T v="pequeno">Ahora</T>
+                <T v="numero" style={{ fontSize: 20, marginTop: 2, color: ahora.pct < 0 ? COLOR_BAJA : ahora.pct > 0 ? COLOR_SUBE : colores.texto }}>{cuota(ahora.cuota)}</T>
+                <View style={{ flexDirection: 'row', gap: espacio.s }}><T v="pequeno">{ahora.casa}</T><Variacion pct={ahora.pct} /></View>
+              </View>
+            </View>
+            <T v="pequeno" style={{ marginTop: espacio.m }}>
+              {ahora.pct < 0
+                ? 'Ha bajado: las casas ven ahora este pick más probable que cuando lo publicamos.'
+                : ahora.pct > 0
+                  ? 'Ha subido: las casas lo ven ahora algo menos probable que cuando lo publicamos.'
+                  : 'La cuota sigue igual que cuando lo publicamos.'}
+              {' '}El valor y el resultado del pick se calculan siempre con la cuota de publicación.
+            </T>
+          </Tarjeta>
+        </Seccion>
+      )}
 
       <Seccion titulo="Probabilidad">
         <Tarjeta>

@@ -4,13 +4,15 @@ import { View } from 'react-native';
 
 import { Barra, Boton, Seccion, T, Tarjeta } from '../../componentes/Base';
 import { BotonVolver } from '../../componentes/BotonVolver';
+import { Variacion } from '../../componentes/Cambios';
 import { Distintivo } from '../../componentes/Equipo';
 import { AvisoResponsable, Cargando, Vacio } from '../../componentes/Estados';
 import { Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPick } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { fichaEquipo, prediccionDePartido } from '../../logica/analisis';
-import { cuota, fechaPartido, numero, porcentaje } from '../../logica/formato';
+import { cuota, fechaHoraCompleta, fechaPartido, numero, porcentaje } from '../../logica/formato';
+import { movimientoDePartido, RESULTADOS } from '../../logica/movimientos';
 import { idPartido, pickDePartido, probabilidadesMercado } from '../../logica/picks';
 import { colores, espacio, fuentes, radio } from '../../tema';
 
@@ -24,6 +26,7 @@ export default function DetallePartido() {
   const mercado = probabilidadesMercado(partido);
   const modelo = prediccionDePartido(datos.analisis, partido);
   const pick = pickDePartido(partido, datos.picks);
+  const mov = movimientoDePartido(datos.analisis, partido);
   const hayFichas = !!fichaEquipo(datos.analisis, partido.local) && !!fichaEquipo(datos.analisis, partido.visitante);
   const filas: { r: string; nombre: string; c: number; casa: string; casas?: number; nuestro?: number }[] = [
     { r: '1', nombre: partido.local, c: partido.mejor_local.cuota, casa: partido.mejor_local.casa, casas: mercado?.local, nuestro: modelo?.prob_local },
@@ -134,6 +137,32 @@ export default function DetallePartido() {
         </Tarjeta>
         <T v="pequeno" style={{ marginTop: espacio.s }}>Comparando {partido.numero_casas} {partido.numero_casas === 1 ? 'casa' : 'casas'}.</T>
       </Seccion>
+
+      {mov && (
+        <Seccion titulo="Cambios de cuota">
+          <Tarjeta style={{ paddingVertical: espacio.s }}>
+            <View style={{ flexDirection: 'row', paddingVertical: espacio.s }}>
+              <T v="pequeno" style={{ flex: 1 }}> </T>
+              <T v="pequeno" style={{ width: 64, textAlign: 'right' }}>Primera</T>
+              <T v="pequeno" style={{ width: 64, textAlign: 'right' }}>Ahora</T>
+              <T v="pequeno" style={{ width: 72, textAlign: 'right' }}>Cambio</T>
+            </View>
+            {RESULTADOS.map((r, i) => (
+              <View key={r} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: espacio.m, borderTopWidth: 1, borderTopColor: colores.borde }}>
+                <T style={{ flex: 1, color: colores.texto }} lineas={1}>{r === '1' ? partido.local : r === 'X' ? 'Empate' : partido.visitante}</T>
+                <T style={{ width: 64, textAlign: 'right' }}>{cuota(mov.primera[r])}</T>
+                <T style={{ width: 64, textAlign: 'right', color: colores.texto, fontFamily: fuentes.negrita }}>{cuota(mov.actual[r])}</T>
+                <View style={{ width: 72, alignItems: 'flex-end' }}><Variacion pct={mov.cambio_pct[r]} /></View>
+              </View>
+            ))}
+          </Tarjeta>
+          <T v="pequeno" style={{ marginTop: espacio.s }}>
+            Mejor cuota entre las casas. «Primera» es la del {fechaHoraCompleta(mov.primera_t).slice(0, 16)}
+            {mov.cambios ? `; el último cambio fue el ${fechaHoraCompleta(mov.actual_desde).slice(0, 16)}` : '; desde entonces no ha cambiado'}.
+            Si la cuota baja, las casas lo ven más probable. Las cuotas se revisan martes, jueves, viernes y sábado.
+          </T>
+        </Seccion>
+      )}
 
       <Seccion titulo="Nuestro pick">
         {pick ? <TarjetaPick pick={pick} conEstado={pick.estado !== 'pendiente'} />

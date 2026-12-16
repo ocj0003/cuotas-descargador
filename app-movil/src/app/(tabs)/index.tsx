@@ -5,10 +5,12 @@ import { Image, Pressable, View } from 'react-native';
 import { Barra, Boton, ChipCategoria, Seccion, T, Tarjeta } from '../../componentes/Base';
 import { AvisoResponsable, Cargando, ErrorVista, Vacio } from '../../componentes/Estados';
 import { Icono } from '../../componentes/Icono';
+import { FilaCambio } from '../../componentes/Cambios';
 import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPartido, TarjetaPick } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { conSigno, cuota, fechaHoraCompleta, fechaPartido, numero, porcentaje } from '../../logica/formato';
+import { cambiosDestacados, movimientoDePartido } from '../../logica/movimientos';
 import { pickDePartido, pickDestacado, picksDeLaJornada, proximosPartidos } from '../../logica/picks';
 import { colores, espacio, fuentes } from '../../tema';
 
@@ -31,6 +33,7 @@ export default function Inicio() {
   const resto = jornada.filter((p) => p.id !== destacado?.id);
   const proximos = proximosPartidos(datos.partidos, ahora).slice(0, 3);
   const est = datos.estadisticas;
+  const cambios = cambiosDestacados(datos.analisis, datos.partidos, ahora).slice(0, 4);
 
   return (
     <Pantalla>
@@ -80,9 +83,17 @@ export default function Inicio() {
         </Seccion>
       )}
 
+      {cambios.length > 0 && (
+        <Seccion titulo="Cambios de cuota">
+          {cambios.map((c) => <FilaCambio key={`${c.movimiento.fecha}${c.movimiento.local}${c.resultado}`} cambio={c} />)}
+          <T v="pequeno">Desde la primera cuota que vimos. Si baja, las casas lo ven más probable.</T>
+        </Seccion>
+      )}
+
       <Seccion titulo="Próximos partidos" accion={<VerTodo a="/partidos" />}>
         {proximos.length ? proximos.map((p) => (
-          <TarjetaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)} />
+          <TarjetaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)}
+            movimiento={movimientoDePartido(datos.analisis, p)} />
         )) : <T>No hay partidos con cuotas ahora mismo.</T>}
       </Seccion>
 

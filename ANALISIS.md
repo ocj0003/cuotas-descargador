@@ -11,6 +11,13 @@ Se ejecuta en "Actualizar cuotas" después del descargador y del publicador.
 - **Ficha de cada equipo** de la temporada: clasificación, forma (últimos 5),
   casa/fuera, porcentajes de partidos y fuerza de ataque y defensa del modelo.
 
+- **Cambios de cuota**: cómo han cambiado las mejores cuotas 1X2 de cada partido desde
+  la primera vez que las vimos, y la cuota actual de cada pick pendiente.
+  El historial se guarda en `seguimiento_cuotas.json` (solo se apunta algo cuando una
+  cuota cambia; los partidos jugados se borran a los 2 días). Las cuotas se revisan
+  cuando se ejecuta "Actualizar cuotas" (martes, jueves, viernes y sábado), así que
+  no son alertas en tiempo real.
+
 ## Reglas
 
 - Los **picks no salen de aquí**: siguen saliendo del modelo actual (Rust / `motor/`),

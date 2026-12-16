@@ -7,6 +7,7 @@ from motor.datos import leer_csv
 from motor.equipos import NOMBRES_APP, nombre_desde_fd, nombre_football_data
 
 from . import dixon_coles as dc
+from . import movimientos as mov
 from .tabla import fichas, temporada_de
 
 # Temporadas antiguas (fijas, las mismas de la validación) + las que mantiene el descargador
@@ -34,7 +35,7 @@ def _pct(x):
     return round(100 * x, 1)
 
 
-def generar(raiz: Path, hoy: date, ahora: datetime | None = None) -> dict:
+def generar(raiz: Path, hoy: date, ahora: datetime | None = None, seguimiento: dict | None = None) -> dict:
     partidos = cargar_partidos(raiz)
     if not partidos:
         raise SystemExit("No hay partidos jugados en los CSV")
@@ -83,13 +84,29 @@ def generar(raiz: Path, hoy: date, ahora: datetime | None = None) -> dict:
         "temporada": f"{temporada}/{str(temporada + 1)[-2:]}",
         "partidos": salida_partidos,
         "equipos": sorted(equipos.values(), key=lambda e: e["posicion"]),
+        "movimientos": mov.movimientos(seguimiento, cuotas) if seguimiento else None,
     }
+
+
+SEGUIMIENTO = "seguimiento_cuotas.json"
+
+
+def actualizar_seguimiento(raiz: Path) -> dict:
+    """Lee seguimiento_cuotas.json, le añade el cuotas.json actual y lo guarda."""
+    ruta = raiz / SEGUIMIENTO
+    seg = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else mov.vacio()
+    cuotas = json.loads((raiz / "cuotas.json").read_text(encoding="utf-8"))
+    mov.actualizar(seg, cuotas)
+    ruta.write_text(json.dumps(seg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return seg
 
 
 def main(raiz: Path = Path("."), salida: str = "analisis.json"):
     hoy = datetime.now(timezone.utc).date()
-    datos = generar(raiz, hoy)
+    seg = actualizar_seguimiento(raiz)
+    datos = generar(raiz, hoy, seguimiento=seg)
     (raiz / salida).write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     disp = sum(1 for p in datos["partidos"] if p["disponible"])
     print(f"analisis.json: {disp}/{len(datos['partidos'])} partidos con probabilidades, "
-          f"{len(datos['equipos'])} equipos, {datos['modelo']['partidos_usados']} partidos en el modelo")
+          f"{len(datos['equipos'])} equipos, {datos['modelo']['partidos_usados']} partidos en el modelo, "
+          f"{sum(1 for p in datos['movimientos']['partidos'] if p['cambios'])} partidos con cambios de cuota")

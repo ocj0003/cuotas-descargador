@@ -4,9 +4,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { cuota, conSigno, fechaPartido, hora, porcentaje } from '../logica/formato';
 import { idPartido } from '../logica/picks';
-import type { Estado, Partido, Pick } from '../datos/tipos';
+import type { Estado, MovimientoPartido, Partido, Pick } from '../datos/tipos';
 import { colores, espacio, fuentes, radio } from '../tema';
 import { Barra, ChipCategoria, Chip, T, Tarjeta } from './Base';
+import { Variacion } from './Cambios';
 import { Distintivo } from './Equipo';
 import { Icono } from './Icono';
 
@@ -52,8 +53,11 @@ export function TarjetaPick({ pick, conEstado }: { pick: Pick; conEstado?: boole
   );
 }
 
-export function TarjetaPartido({ partido, tienePick }: { partido: Partido; tienePick: boolean }) {
-  const cuotas: [string, number, string][] = [
+/** Por debajo de este cambio (%) no se pone flecha en la tarjeta, para no llenarla de ruido. */
+const CAMBIO_MINIMO_TARJETA = 3;
+
+export function TarjetaPartido({ partido, tienePick, movimiento }: { partido: Partido; tienePick: boolean; movimiento?: MovimientoPartido }) {
+  const cuotas: ['1' | 'X' | '2', number, string][] = [
     ['1', partido.mejor_local.cuota, partido.mejor_local.casa],
     ['X', partido.mejor_empate.cuota, partido.mejor_empate.casa],
     ['2', partido.mejor_visitante.cuota, partido.mejor_visitante.casa],
@@ -83,6 +87,9 @@ export function TarjetaPartido({ partido, tienePick }: { partido: Partido; tiene
             <T v="pequeno">{r}</T>
             <T v="subtitulo" style={{ fontFamily: fuentes.negrita }}>{c ? cuota(c) : '–'}</T>
             <T v="pequeno" style={{ fontSize: 11 }} lineas={1}>{casa}</T>
+            {movimiento && Math.abs(movimiento.cambio_pct[r]) >= CAMBIO_MINIMO_TARJETA && (
+              <Variacion pct={movimiento.cambio_pct[r]} tam={11} />
+            )}
           </View>
         ))}
       </View>

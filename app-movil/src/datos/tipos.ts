@@ -141,6 +141,35 @@ export interface FichaEquipo extends Resumen {
   defensa: number | null;   // Dixon-Coles: 1 = media, más = encaja más
 }
 
+/** Mejores cuotas 1X2 de un partido. */
+export interface Cuotas1X2 {
+  '1': number;
+  X: number;
+  '2': number;
+}
+
+export type Resultado1X2 = keyof Cuotas1X2;
+
+export interface MovimientoPartido {
+  fecha: string;
+  local: string;
+  visitante: string;
+  primera: Cuotas1X2;          // la primera vez que vimos el partido
+  primera_t: string;
+  actual: Cuotas1X2;
+  actual_desde: string;        // desde cuándo están así
+  anterior: Cuotas1X2 | null;  // las de justo antes del último cambio
+  cambio_pct: Cuotas1X2;       // % de cambio de la cuota desde la primera
+  cambios: number;
+}
+
+export interface Movimientos {
+  actualizado: string | null;
+  destacado_pct: number;
+  partidos: MovimientoPartido[];
+  picks: Record<string, { cuota: number; casa: string }>;  // clave: id_partido|texto
+}
+
 export interface Analisis {
   generado: string;
   modelo: { nombre: string; version: string; partidos_usados: number; listo: boolean };
@@ -148,6 +177,7 @@ export interface Analisis {
   temporada: string;
   partidos: PrediccionPartido[];
   equipos: FichaEquipo[];
+  movimientos?: Movimientos | null;
 }
 
 export interface Datos {

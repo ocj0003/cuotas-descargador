@@ -37,7 +37,7 @@ export function probabilidadesMercado(p: Partido): { local: number; empate: numb
 }
 
 /** Identificador de un partido de cuotas.json (no trae id): fecha + equipos. */
-export function idPartido(p: Partido): string {
+export function idPartido(p: { fecha: string; local: string; visitante: string }): string {
   return `${p.fecha}|${p.local}|${p.visitante}`;
 }
 
