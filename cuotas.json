@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-16T14:30:40.378383317+00:00",
+  "actualizado": "2026-12-16T15:39:54.432850551+00:00",
   "picks": [
     {
       "id_partido": "id1000000872478798",
@@ -626,9 +626,9 @@
           "id_jugador": "2202348",
           "minimo": 4,
           "texto": "4+ paradas",
-          "cuota": 1.62,
+          "cuota": 1.64,
           "casa": "Winamax",
-          "probabilidad_cuota": 61.7
+          "probabilidad_cuota": 61.0
         },
         {
           "tipo": "paradas",
@@ -756,9 +756,9 @@
           "id_jugador": "2272663",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.75,
+          "cuota": 3.4,
           "casa": "Winamax",
-          "probabilidad_cuota": 26.7
+          "probabilidad_cuota": 29.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -766,9 +766,9 @@
           "id_jugador": "2272663",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 12.0,
+          "cuota": 11.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 8.3
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -776,9 +776,9 @@
           "id_jugador": "2272663",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 34.0,
+          "cuota": 32.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.9
+          "probabilidad_cuota": 3.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -846,9 +846,9 @@
           "id_jugador": "355072",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.615,
+          "cuota": 1.571,
           "casa": "Betway",
-          "probabilidad_cuota": 61.9
+          "probabilidad_cuota": 63.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -856,9 +856,9 @@
           "id_jugador": "355072",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.2,
+          "cuota": 4.0,
           "casa": "Betway",
-          "probabilidad_cuota": 23.8
+          "probabilidad_cuota": 25.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -866,9 +866,9 @@
           "id_jugador": "355072",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 13.0,
+          "cuota": 11.0,
           "casa": "Betway",
-          "probabilidad_cuota": 7.7
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -886,9 +886,9 @@
           "id_jugador": "1119215",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.52,
+          "cuota": 1.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 65.8
+          "probabilidad_cuota": 66.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -896,9 +896,9 @@
           "id_jugador": "1119215",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.6,
+          "cuota": 3.4,
           "casa": "Betway",
-          "probabilidad_cuota": 27.8
+          "probabilidad_cuota": 29.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -936,9 +936,9 @@
           "id_jugador": "2297025",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 24.0,
+          "cuota": 22.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 4.2
+          "probabilidad_cuota": 4.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1006,9 +1006,9 @@
           "id_jugador": "958476",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 34.0,
+          "cuota": 36.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.9
+          "probabilidad_cuota": 2.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1016,9 +1016,9 @@
           "id_jugador": "1065576",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.775,
+          "cuota": 1.75,
           "casa": "Betway",
-          "probabilidad_cuota": 56.3
+          "probabilidad_cuota": 57.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1026,9 +1026,9 @@
           "id_jugador": "1065576",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 5.0,
+          "cuota": 4.75,
           "casa": "Betway",
-          "probabilidad_cuota": 20.0
+          "probabilidad_cuota": 21.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1116,9 +1116,9 @@
           "id_jugador": "2691080",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.05,
+          "cuota": 2.1,
           "casa": "Betway",
-          "probabilidad_cuota": 48.8
+          "probabilidad_cuota": 47.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1186,9 +1186,9 @@
           "id_jugador": "605674",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.3,
+          "cuota": 2.4,
           "casa": "Betway",
-          "probabilidad_cuota": 43.5
+          "probabilidad_cuota": 41.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1356,9 +1356,9 @@
           "id_jugador": "2843381",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
+          "cuota": 17.0,
           "casa": "Betway",
-          "probabilidad_cuota": 4.8
+          "probabilidad_cuota": 5.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1416,9 +1416,9 @@
           "id_jugador": "2259787",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 13.0,
+          "cuota": 11.0,
           "casa": "Betway",
-          "probabilidad_cuota": 7.7
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1436,9 +1436,9 @@
           "id_jugador": "2277015",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.625,
-          "casa": "Betway",
-          "probabilidad_cuota": 38.1
+          "cuota": 2.5,
+          "casa": "Winamax",
+          "probabilidad_cuota": 40.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1486,9 +1486,9 @@
           "id_jugador": "2423163",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 5.5,
+          "cuota": 5.0,
           "casa": "Betway",
-          "probabilidad_cuota": 18.2
+          "probabilidad_cuota": 20.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1626,9 +1626,9 @@
           "id_jugador": "2730738",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.41,
+          "cuota": 1.42,
           "casa": "Winamax",
-          "probabilidad_cuota": 70.9
+          "probabilidad_cuota": 70.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1636,9 +1636,9 @@
           "id_jugador": "2730738",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.0,
+          "cuota": 2.9,
           "casa": "Betway",
-          "probabilidad_cuota": 33.3
+          "probabilidad_cuota": 34.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1876,9 +1876,9 @@
           "id_jugador": "41560",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.909,
-          "casa": "Betway",
-          "probabilidad_cuota": 52.4
+          "cuota": 1.86,
+          "casa": "Winamax",
+          "probabilidad_cuota": 53.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -1956,9 +1956,9 @@
           "id_jugador": "1567396",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.727,
+          "cuota": 1.75,
           "casa": "Betway",
-          "probabilidad_cuota": 57.9
+          "probabilidad_cuota": 57.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2018,9 +2018,9 @@
           "id_jugador": "2067937",
           "minimo": 2,
           "texto": "2+ paradas",
-          "cuota": 1.16,
-          "casa": "Winamax",
-          "probabilidad_cuota": 86.2
+          "cuota": 1.18,
+          "casa": "bet365",
+          "probabilidad_cuota": 84.7
         },
         {
           "tipo": "paradas",
@@ -2038,9 +2038,9 @@
           "id_jugador": "2067937",
           "minimo": 4,
           "texto": "4+ paradas",
-          "cuota": 2.35,
-          "casa": "Winamax",
-          "probabilidad_cuota": 42.6
+          "cuota": 2.5,
+          "casa": "bet365",
+          "probabilidad_cuota": 40.0
         },
         {
           "tipo": "paradas",
@@ -2048,9 +2048,19 @@
           "id_jugador": "2067937",
           "minimo": 5,
           "texto": "5+ paradas",
-          "cuota": 4.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 25.0
+          "cuota": 4.33,
+          "casa": "bet365",
+          "probabilidad_cuota": 23.1
+        },
+        {
+          "tipo": "paradas",
+          "jugador": "Angel Fortuno",
+          "id_jugador": "2067937",
+          "minimo": 6,
+          "texto": "6+ paradas",
+          "cuota": 9.0,
+          "casa": "bet365",
+          "probabilidad_cuota": 11.1
         },
         {
           "tipo": "paradas",
@@ -2158,9 +2168,9 @@
           "id_jugador": "97951",
           "minimo": 1,
           "texto": "1+ paradas",
-          "cuota": 1.02,
-          "casa": "Winamax",
-          "probabilidad_cuota": 98.0
+          "cuota": 1.05,
+          "casa": "bet365",
+          "probabilidad_cuota": 95.2
         },
         {
           "tipo": "paradas",
@@ -2168,9 +2178,9 @@
           "id_jugador": "97951",
           "minimo": 2,
           "texto": "2+ paradas",
-          "cuota": 1.27,
-          "casa": "Winamax",
-          "probabilidad_cuota": 78.7
+          "cuota": 1.28,
+          "casa": "bet365",
+          "probabilidad_cuota": 78.1
         },
         {
           "tipo": "paradas",
@@ -2188,9 +2198,9 @@
           "id_jugador": "97951",
           "minimo": 4,
           "texto": "4+ paradas",
-          "cuota": 3.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 33.3
+          "cuota": 3.4,
+          "casa": "bet365",
+          "probabilidad_cuota": 29.4
         },
         {
           "tipo": "paradas",
@@ -2198,9 +2208,9 @@
           "id_jugador": "97951",
           "minimo": 5,
           "texto": "5+ paradas",
-          "cuota": 6.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 16.7
+          "cuota": 6.5,
+          "casa": "bet365",
+          "probabilidad_cuota": 15.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2288,9 +2298,9 @@
           "id_jugador": "353238",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
+          "cuota": 26.0,
           "casa": "Betway",
-          "probabilidad_cuota": 4.8
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2338,9 +2348,9 @@
           "id_jugador": "2112576",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.9,
-          "casa": "bet365",
-          "probabilidad_cuota": 52.6
+          "cuota": 1.909,
+          "casa": "Betway",
+          "probabilidad_cuota": 52.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2448,9 +2458,9 @@
           "id_jugador": "1108877",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.0,
+          "cuota": 4.333,
           "casa": "Betway",
-          "probabilidad_cuota": 25.0
+          "probabilidad_cuota": 23.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2498,9 +2508,9 @@
           "id_jugador": "151138",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.2,
+          "cuota": 4.0,
           "casa": "Betway",
-          "probabilidad_cuota": 23.8
+          "probabilidad_cuota": 25.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2518,9 +2528,9 @@
           "id_jugador": "1120845",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.625,
-          "casa": "Betway",
-          "probabilidad_cuota": 38.1
+          "cuota": 2.6,
+          "casa": "Winamax",
+          "probabilidad_cuota": 38.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2738,9 +2748,9 @@
           "id_jugador": "2287743",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.15,
+          "cuota": 2.2,
           "casa": "Betway",
-          "probabilidad_cuota": 46.5
+          "probabilidad_cuota": 45.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2808,9 +2818,9 @@
           "id_jugador": "2067939",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.1,
-          "casa": "bet365",
-          "probabilidad_cuota": 47.6
+          "cuota": 2.15,
+          "casa": "Betway",
+          "probabilidad_cuota": 46.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -2918,9 +2928,9 @@
           "id_jugador": "1115925",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 17.0,
+          "cuota": 21.0,
           "casa": "Betway",
-          "probabilidad_cuota": 5.9
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3068,9 +3078,9 @@
           "id_jugador": "820984",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.5,
-          "casa": "Betway",
-          "probabilidad_cuota": 28.6
+          "cuota": 3.4,
+          "casa": "bet365",
+          "probabilidad_cuota": 29.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3118,9 +3128,9 @@
           "id_jugador": "2719008",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 9.0,
+          "cuota": 8.0,
           "casa": "Betway",
-          "probabilidad_cuota": 11.1
+          "probabilidad_cuota": 12.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3128,9 +3138,9 @@
           "id_jugador": "2719008",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 34.0,
+          "cuota": 26.0,
           "casa": "Betway",
-          "probabilidad_cuota": 2.9
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3278,9 +3288,9 @@
           "id_jugador": "2411801",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 18.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 5.6
+          "cuota": 21.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3338,9 +3348,9 @@
           "id_jugador": "2153016",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.0,
+          "cuota": 3.75,
           "casa": "Betway",
-          "probabilidad_cuota": 25.0
+          "probabilidad_cuota": 26.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3940,9 +3950,9 @@
           "id_jugador": "2776913",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.625,
-          "casa": "Betway",
-          "probabilidad_cuota": 38.1
+          "cuota": 2.75,
+          "casa": "Winamax",
+          "probabilidad_cuota": 36.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -3971,7 +3981,7 @@
           "minimo": 1,
           "texto": "1+ tiros a puerta",
           "cuota": 1.45,
-          "casa": "Winamax",
+          "casa": "Betway",
           "probabilidad_cuota": 69.0
         },
         {
@@ -4040,9 +4050,9 @@
           "id_jugador": "2415451",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.35,
+          "cuota": 3.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 29.9
+          "probabilidad_cuota": 28.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -4061,7 +4071,7 @@
           "minimo": 3,
           "texto": "3+ tiros a puerta",
           "cuota": 34.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 2.9
         },
         {
@@ -4150,9 +4160,9 @@
           "id_jugador": "146866",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.49,
-          "casa": "Winamax",
-          "probabilidad_cuota": 67.1
+          "cuota": 1.5,
+          "casa": "Betway",
+          "probabilidad_cuota": 66.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -4420,9 +4430,9 @@
           "id_jugador": "591132",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.0,
+          "cuota": 1.95,
           "casa": "Betway",
-          "probabilidad_cuota": 50.0
+          "probabilidad_cuota": 51.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -4830,9 +4840,9 @@
           "id_jugador": "1008335",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.7,
-          "casa": "Winamax",
-          "probabilidad_cuota": 27.0
+          "cuota": 3.5,
+          "casa": "bet365",
+          "probabilidad_cuota": 28.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -4890,9 +4900,9 @@
           "id_jugador": "1609374",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 25.0
+          "cuota": 4.4,
+          "casa": "Winamax",
+          "probabilidad_cuota": 22.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -5172,9 +5182,9 @@
           "id_jugador": "1948530",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
+          "cuota": 3.65,
           "casa": "Winamax",
-          "probabilidad_cuota": 30.8
+          "probabilidad_cuota": 27.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -5193,7 +5203,7 @@
           "minimo": 3,
           "texto": "3+ tiros a puerta",
           "cuota": 34.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 2.9
         },
         {
@@ -5542,9 +5552,9 @@
           "id_jugador": "2203428",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 13.0,
+          "cuota": 11.0,
           "casa": "bet365",
-          "probabilidad_cuota": 7.7
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -5612,9 +5622,9 @@
           "id_jugador": "280979",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 5.0,
+          "cuota": 6.0,
           "casa": "Betway",
-          "probabilidad_cuota": 20.0
+          "probabilidad_cuota": 16.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -5692,9 +5702,9 @@
           "id_jugador": "138892",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.2,
-          "casa": "bet365",
-          "probabilidad_cuota": 45.5
+          "cuota": 2.25,
+          "casa": "Betway",
+          "probabilidad_cuota": 44.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -5902,9 +5912,9 @@
           "id_jugador": "1581178",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.25,
-          "casa": "bet365",
-          "probabilidad_cuota": 44.4
+          "cuota": 2.3,
+          "casa": "Betway",
+          "probabilidad_cuota": 43.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6002,9 +6012,9 @@
           "id_jugador": "2698884",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 44.0,
+          "cuota": 42.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.3
+          "probabilidad_cuota": 2.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6022,9 +6032,9 @@
           "id_jugador": "924002",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 25.0
+          "cuota": 4.333,
+          "casa": "Betway",
+          "probabilidad_cuota": 23.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6052,9 +6062,9 @@
           "id_jugador": "1748491",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.61,
-          "casa": "bet365",
-          "probabilidad_cuota": 62.1
+          "cuota": 1.615,
+          "casa": "Betway",
+          "probabilidad_cuota": 61.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6062,9 +6072,9 @@
           "id_jugador": "1748491",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 25.0
+          "cuota": 4.2,
+          "casa": "Betway",
+          "probabilidad_cuota": 23.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6102,9 +6112,9 @@
           "id_jugador": "2214090",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 10.0,
+          "cuota": 13.0,
           "casa": "Betway",
-          "probabilidad_cuota": 10.0
+          "probabilidad_cuota": 7.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6232,9 +6242,9 @@
           "id_jugador": "844073",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.7,
-          "casa": "Winamax",
-          "probabilidad_cuota": 37.0
+          "cuota": 2.875,
+          "casa": "Betway",
+          "probabilidad_cuota": 34.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6242,9 +6252,9 @@
           "id_jugador": "844073",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 8.5,
-          "casa": "Winamax",
-          "probabilidad_cuota": 11.8
+          "cuota": 11.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6282,9 +6292,9 @@
           "id_jugador": "1133625",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.6,
-          "casa": "Winamax",
-          "probabilidad_cuota": 38.5
+          "cuota": 2.7,
+          "casa": "Betway",
+          "probabilidad_cuota": 37.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6352,9 +6362,9 @@
           "id_jugador": "984649",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 16.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 6.3
+          "cuota": 17.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 5.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6654,9 +6664,9 @@
           "id_jugador": "1725596",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.0,
+          "cuota": 3.1,
           "casa": "Winamax",
-          "probabilidad_cuota": 33.3
+          "probabilidad_cuota": 32.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6744,9 +6754,9 @@
           "id_jugador": "2842937",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 66.7
+          "cuota": 1.52,
+          "casa": "Winamax",
+          "probabilidad_cuota": 65.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6804,9 +6814,9 @@
           "id_jugador": "1957667",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.1,
-          "casa": "Winamax",
-          "probabilidad_cuota": 47.6
+          "cuota": 2.15,
+          "casa": "Betway",
+          "probabilidad_cuota": 46.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -6885,7 +6895,7 @@
           "minimo": 4,
           "texto": "4+ tiros a puerta",
           "cuota": 34.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 2.9
         },
         {
@@ -7064,9 +7074,9 @@
           "id_jugador": "2611399",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 19.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 5.3
+          "cuota": 21.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7144,9 +7154,9 @@
           "id_jugador": "1793402",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 2.7,
+          "cuota": 2.625,
           "casa": "Betway",
-          "probabilidad_cuota": 37.0
+          "probabilidad_cuota": 38.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7204,9 +7214,9 @@
           "id_jugador": "2158386",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 9.5,
+          "cuota": 8.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 10.5
+          "probabilidad_cuota": 11.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7214,9 +7224,9 @@
           "id_jugador": "2158386",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 34.0,
+          "cuota": 26.0,
           "casa": "Betway",
-          "probabilidad_cuota": 2.9
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7504,9 +7514,9 @@
           "id_jugador": "2543231",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.5,
+          "cuota": 2.45,
           "casa": "Winamax",
-          "probabilidad_cuota": 40.0
+          "probabilidad_cuota": 40.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7624,9 +7634,9 @@
           "id_jugador": "1297802",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 2.1,
+          "cuota": 2.05,
           "casa": "Betway",
-          "probabilidad_cuota": 47.6
+          "probabilidad_cuota": 48.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7846,9 +7856,9 @@
           "id_jugador": "2691938",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
+          "cuota": 14.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 7.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7856,9 +7866,9 @@
           "id_jugador": "2691938",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 42.0,
+          "cuota": 38.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.4
+          "probabilidad_cuota": 2.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -7956,9 +7966,9 @@
           "id_jugador": "177177",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.2,
+          "cuota": 2.1,
           "casa": "Winamax",
-          "probabilidad_cuota": 45.5
+          "probabilidad_cuota": 47.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8079,26 +8089,6 @@
           "cuota": 40.0,
           "casa": "Winamax",
           "probabilidad_cuota": 2.5
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Angel Arcos",
-          "id_jugador": "3084160",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 4.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 25.0
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Angel Arcos",
-          "id_jugador": "3084160",
-          "minimo": 2,
-          "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8386,9 +8376,9 @@
           "id_jugador": "2244215",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 20.0,
+          "cuota": 21.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 5.0
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8626,9 +8616,9 @@
           "id_jugador": "1660625",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 32.0,
+          "cuota": 34.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.1
+          "probabilidad_cuota": 2.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8709,26 +8699,6 @@
           "cuota": 19.0,
           "casa": "bet365",
           "probabilidad_cuota": 5.3
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Jorge Dominguez",
-          "id_jugador": "3152760",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 3.75,
-          "casa": "bet365",
-          "probabilidad_cuota": 26.7
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Jorge Dominguez",
-          "id_jugador": "3152760",
-          "minimo": 2,
-          "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8836,9 +8806,9 @@
           "id_jugador": "1493461",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 26.0,
+          "cuota": 25.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.8
+          "probabilidad_cuota": 4.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8916,9 +8886,9 @@
           "id_jugador": "353138",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 30.0,
+          "cuota": 32.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.3
+          "probabilidad_cuota": 3.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8956,9 +8926,9 @@
           "id_jugador": "1058215",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.4,
+          "cuota": 4.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 22.7
+          "probabilidad_cuota": 22.2
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8986,9 +8956,9 @@
           "id_jugador": "2187596",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 25.0
+          "cuota": 3.1,
+          "casa": "Winamax",
+          "probabilidad_cuota": 32.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -8996,9 +8966,9 @@
           "id_jugador": "2187596",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
+          "cuota": 10.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 10.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9006,9 +8976,9 @@
           "id_jugador": "2187596",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 28.0,
+          "cuota": 30.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.6
+          "probabilidad_cuota": 3.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9036,9 +9006,9 @@
           "id_jugador": "2259755",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 28.0,
+          "cuota": 29.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.6
+          "probabilidad_cuota": 3.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9076,9 +9046,9 @@
           "id_jugador": "2461423",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 17.0,
+          "cuota": 18.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 5.9
+          "probabilidad_cuota": 5.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9152,26 +9122,6 @@
         },
         {
           "tipo": "tiros_a_puerta",
-          "jugador": "Romeo Hueso",
-          "id_jugador": "2862815",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 4.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 22.2
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Romeo Hueso",
-          "id_jugador": "2862815",
-          "minimo": 2,
-          "texto": "2+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
-        },
-        {
-          "tipo": "tiros_a_puerta",
           "jugador": "Sebastian Caceres",
           "id_jugador": "1406565",
           "minimo": 1,
@@ -9206,9 +9156,9 @@
           "id_jugador": "1743259",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 38.0,
+          "cuota": 40.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.6
+          "probabilidad_cuota": 2.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9266,9 +9216,9 @@
           "id_jugador": "2806839",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 30.0,
+          "cuota": 28.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.3
+          "probabilidad_cuota": 3.6
         }
       ]
     },
@@ -9478,9 +9428,9 @@
           "id_jugador": "2313599",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 22.2
+          "cuota": 4.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 25.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9488,9 +9438,9 @@
           "id_jugador": "2313599",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 11.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9508,9 +9458,9 @@
           "id_jugador": "2757635",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.52,
+          "cuota": 1.54,
           "casa": "Winamax",
-          "probabilidad_cuota": 65.8
+          "probabilidad_cuota": 64.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9558,9 +9508,9 @@
           "id_jugador": "2732194",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 10.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 10.0
+          "cuota": 7.75,
+          "casa": "Winamax",
+          "probabilidad_cuota": 12.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9571,26 +9521,6 @@
           "cuota": 23.0,
           "casa": "Winamax",
           "probabilidad_cuota": 4.3
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Alvaro Padilla",
-          "id_jugador": "3242442",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 2.37,
-          "casa": "bet365",
-          "probabilidad_cuota": 42.2
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Alvaro Padilla",
-          "id_jugador": "3242442",
-          "minimo": 2,
-          "texto": "2+ tiros a puerta",
-          "cuota": 10.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 10.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9658,9 +9588,9 @@
           "id_jugador": "2733402",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 40.0,
+          "cuota": 38.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "probabilidad_cuota": 2.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9668,9 +9598,9 @@
           "id_jugador": "1047499",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
+          "cuota": 3.1,
           "casa": "Winamax",
-          "probabilidad_cuota": 30.8
+          "probabilidad_cuota": 32.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9688,9 +9618,9 @@
           "id_jugador": "1047499",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 32.0,
+          "cuota": 30.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.1
+          "probabilidad_cuota": 3.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9698,9 +9628,9 @@
           "id_jugador": "1033569",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 8.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 12.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9728,9 +9658,9 @@
           "id_jugador": "2729942",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 16.0,
+          "cuota": 17.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 6.3
+          "probabilidad_cuota": 5.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9808,9 +9738,9 @@
           "id_jugador": "356444",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.1,
-          "casa": "bet365",
-          "probabilidad_cuota": 47.6
+          "cuota": 1.76,
+          "casa": "Winamax",
+          "probabilidad_cuota": 56.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9818,9 +9748,9 @@
           "id_jugador": "356444",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 7.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 14.3
+          "cuota": 4.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 25.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9828,9 +9758,9 @@
           "id_jugador": "356444",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
+          "cuota": 11.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9919,7 +9849,7 @@
           "minimo": 1,
           "texto": "1+ tiros a puerta",
           "cuota": 1.66,
-          "casa": "bet365",
+          "casa": "Winamax",
           "probabilidad_cuota": 60.2
         },
         {
@@ -9928,9 +9858,9 @@
           "id_jugador": "1835400",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 22.2
+          "cuota": 3.6,
+          "casa": "Winamax",
+          "probabilidad_cuota": 27.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9938,9 +9868,9 @@
           "id_jugador": "1835400",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 9.5,
+          "casa": "Winamax",
+          "probabilidad_cuota": 10.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9958,9 +9888,9 @@
           "id_jugador": "1340428",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
-          "casa": "bet365",
-          "probabilidad_cuota": 30.8
+          "cuota": 2.95,
+          "casa": "Winamax",
+          "probabilidad_cuota": 33.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -9968,9 +9898,9 @@
           "id_jugador": "1340428",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 9.5,
+          "casa": "Winamax",
+          "probabilidad_cuota": 10.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10018,9 +9948,9 @@
           "id_jugador": "1029455",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.62,
-          "casa": "bet365",
-          "probabilidad_cuota": 38.2
+          "cuota": 2.6,
+          "casa": "Winamax",
+          "probabilidad_cuota": 38.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10028,9 +9958,9 @@
           "id_jugador": "1029455",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 11.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 9.1
+          "cuota": 8.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 12.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10068,9 +9998,9 @@
           "id_jugador": "3177844",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 5.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 18.2
+          "cuota": 4.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 25.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10118,9 +10048,9 @@
           "id_jugador": "348952",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
+          "cuota": 3.1,
           "casa": "Winamax",
-          "probabilidad_cuota": 30.8
+          "probabilidad_cuota": 32.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10138,9 +10068,9 @@
           "id_jugador": "348952",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 32.0,
+          "cuota": 30.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.1
+          "probabilidad_cuota": 3.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10148,9 +10078,9 @@
           "id_jugador": "1957415",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 7.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 14.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10209,7 +10139,7 @@
           "minimo": 1,
           "texto": "1+ tiros a puerta",
           "cuota": 1.8,
-          "casa": "bet365",
+          "casa": "Winamax",
           "probabilidad_cuota": 55.6
         },
         {
@@ -10218,9 +10148,9 @@
           "id_jugador": "2191916",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 5.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 20.0
+          "cuota": 4.2,
+          "casa": "Winamax",
+          "probabilidad_cuota": 23.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10228,9 +10158,9 @@
           "id_jugador": "2191916",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 17.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 5.9
+          "cuota": 11.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10348,9 +10278,9 @@
           "id_jugador": "2843417",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 7.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 14.3
+          "cuota": 5.7,
+          "casa": "Winamax",
+          "probabilidad_cuota": 17.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10401,36 +10331,6 @@
           "cuota": 20.0,
           "casa": "Winamax",
           "probabilidad_cuota": 5.0
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Mikel Rodriguez",
-          "id_jugador": "2901011",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 1.66,
-          "casa": "bet365",
-          "probabilidad_cuota": 60.2
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Mikel Rodriguez",
-          "id_jugador": "2901011",
-          "minimo": 2,
-          "texto": "2+ tiros a puerta",
-          "cuota": 4.33,
-          "casa": "bet365",
-          "probabilidad_cuota": 23.1
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Mikel Rodriguez",
-          "id_jugador": "2901011",
-          "minimo": 3,
-          "texto": "3+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10508,9 +10408,9 @@
           "id_jugador": "141832",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 17.0,
+          "cuota": 18.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 5.9
+          "probabilidad_cuota": 5.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10568,9 +10468,9 @@
           "id_jugador": "2662879",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
-          "casa": "bet365",
-          "probabilidad_cuota": 30.8
+          "cuota": 2.6,
+          "casa": "Winamax",
+          "probabilidad_cuota": 38.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10578,9 +10478,9 @@
           "id_jugador": "2662879",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 8.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 12.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10588,9 +10488,9 @@
           "id_jugador": "2662879",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 26.0,
+          "cuota": 24.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.8
+          "probabilidad_cuota": 4.2
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10598,9 +10498,9 @@
           "id_jugador": "605374",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.45,
+          "cuota": 2.35,
           "casa": "Winamax",
-          "probabilidad_cuota": 40.8
+          "probabilidad_cuota": 42.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10608,9 +10508,9 @@
           "id_jugador": "605374",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 10.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 10.0
+          "cuota": 7.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 14.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10618,29 +10518,9 @@
           "id_jugador": "605374",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 22.0,
+          "cuota": 21.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 4.5
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Thomas Lemar",
-          "id_jugador": "191182",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 2.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 40.0
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Thomas Lemar",
-          "id_jugador": "191182",
-          "minimo": 2,
-          "texto": "2+ tiros a puerta",
-          "cuota": 10.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 10.0
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10728,19 +10608,9 @@
           "id_jugador": "1047475",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 23.0,
+          "cuota": 20.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 4.3
-        },
-        {
-          "tipo": "tiros_a_puerta",
-          "jugador": "Xanet Olaiz Ibarzabal",
-          "id_jugador": "3111472",
-          "minimo": 1,
-          "texto": "1+ tiros a puerta",
-          "cuota": 7.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 14.3
+          "probabilidad_cuota": 5.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -10781,7 +10651,7 @@
       "visitante": "Levante",
       "mejor_local": {
         "cuota": 2.35,
-        "casa": "Winamax"
+        "casa": "bet365"
       },
       "mejor_empate": {
         "cuota": 3.2,
@@ -10990,9 +10860,9 @@
           "id_jugador": "2529211",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 29.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 3.4
+          "cuota": 34.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11000,9 +10870,9 @@
           "id_jugador": "604954",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.52,
+          "cuota": 1.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 65.8
+          "probabilidad_cuota": 66.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11010,9 +10880,9 @@
           "id_jugador": "604954",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.1,
-          "casa": "Winamax",
-          "probabilidad_cuota": 32.3
+          "cuota": 3.6,
+          "casa": "Betway",
+          "probabilidad_cuota": 27.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11020,9 +10890,9 @@
           "id_jugador": "604954",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 7.75,
-          "casa": "Winamax",
-          "probabilidad_cuota": 12.9
+          "cuota": 10.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 10.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11030,9 +10900,9 @@
           "id_jugador": "604954",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 4.8
+          "cuota": 26.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11070,9 +10940,9 @@
           "id_jugador": "1343596",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 30.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 3.3
+          "cuota": 34.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11200,9 +11070,9 @@
           "id_jugador": "336655",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.25,
-          "casa": "Winamax",
-          "probabilidad_cuota": 30.8
+          "cuota": 3.8,
+          "casa": "Betway",
+          "probabilidad_cuota": 26.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11210,9 +11080,9 @@
           "id_jugador": "336655",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 8.5,
-          "casa": "Winamax",
-          "probabilidad_cuota": 11.8
+          "cuota": 11.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11220,9 +11090,9 @@
           "id_jugador": "336655",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 23.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 4.3
+          "cuota": 26.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11250,9 +11120,9 @@
           "id_jugador": "1947772",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 25.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 4.0
+          "cuota": 34.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11290,9 +11160,9 @@
           "id_jugador": "2156400",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
-          "casa": "bet365",
-          "probabilidad_cuota": 30.8
+          "cuota": 3.8,
+          "casa": "Betway",
+          "probabilidad_cuota": 26.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11300,9 +11170,19 @@
           "id_jugador": "2156400",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 6.7
+          "cuota": 17.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 5.9
+        },
+        {
+          "tipo": "tiros_a_puerta",
+          "jugador": "Hugo Sotelo",
+          "id_jugador": "2156400",
+          "minimo": 3,
+          "texto": "3+ tiros a puerta",
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11350,9 +11230,19 @@
           "id_jugador": "3024964",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 19.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 5.3
+          "cuota": 21.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 4.8
+        },
+        {
+          "tipo": "tiros_a_puerta",
+          "jugador": "Ifeanyi Ndukwe",
+          "id_jugador": "3024964",
+          "minimo": 3,
+          "texto": "3+ tiros a puerta",
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11410,9 +11300,9 @@
           "id_jugador": "2105788",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.75,
-          "casa": "bet365",
-          "probabilidad_cuota": 26.7
+          "cuota": 4.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 25.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11440,9 +11330,9 @@
           "id_jugador": "2887539",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.33,
-          "casa": "bet365",
-          "probabilidad_cuota": 23.1
+          "cuota": 5.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 20.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11500,9 +11390,9 @@
           "id_jugador": "344847",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 16.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 6.3
+          "cuota": 17.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 5.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11510,9 +11400,9 @@
           "id_jugador": "344847",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 40.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11540,9 +11430,9 @@
           "id_jugador": "2144858",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 29.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 3.4
+          "cuota": 34.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11560,9 +11450,9 @@
           "id_jugador": "2772743",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 25.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 4.0
+          "cuota": 26.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11600,9 +11490,9 @@
           "id_jugador": "2418935",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 19.0,
+          "cuota": 20.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 5.3
+          "probabilidad_cuota": 5.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11630,9 +11520,9 @@
           "id_jugador": "53739",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 38.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 2.6
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11660,9 +11550,9 @@
           "id_jugador": "2266509",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.25,
+          "cuota": 2.2,
           "casa": "Winamax",
-          "probabilidad_cuota": 44.4
+          "probabilidad_cuota": 45.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11670,9 +11560,9 @@
           "id_jugador": "2266509",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 6.25,
-          "casa": "Winamax",
-          "probabilidad_cuota": 16.0
+          "cuota": 7.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 14.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11680,9 +11570,9 @@
           "id_jugador": "2266509",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 19.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 5.3
+          "cuota": 21.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11690,9 +11580,9 @@
           "id_jugador": "1706519",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.53,
-          "casa": "bet365",
-          "probabilidad_cuota": 65.4
+          "cuota": 1.56,
+          "casa": "Winamax",
+          "probabilidad_cuota": 64.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11700,9 +11590,9 @@
           "id_jugador": "1706519",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.5,
-          "casa": "bet365",
-          "probabilidad_cuota": 28.6
+          "cuota": 3.8,
+          "casa": "Betway",
+          "probabilidad_cuota": 26.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11720,9 +11610,9 @@
           "id_jugador": "1706519",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 21.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 4.8
+          "cuota": 26.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 3.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11740,9 +11630,9 @@
           "id_jugador": "3044709",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 15.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 6.7
+          "cuota": 17.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 5.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11750,9 +11640,9 @@
           "id_jugador": "3044709",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 40.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11850,9 +11740,9 @@
           "id_jugador": "2809871",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 40.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11870,9 +11760,9 @@
           "id_jugador": "2123778",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.5,
-          "casa": "Winamax",
-          "probabilidad_cuota": 28.6
+          "cuota": 4.2,
+          "casa": "Betway",
+          "probabilidad_cuota": 23.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11880,9 +11770,9 @@
           "id_jugador": "2123778",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 10.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 10.0
+          "cuota": 11.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -11946,6 +11836,16 @@
         },
         {
           "tipo": "tiros_a_puerta",
+          "jugador": "Saba Sazonov",
+          "id_jugador": "2130110",
+          "minimo": 3,
+          "texto": "3+ tiros a puerta",
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
+        },
+        {
+          "tipo": "tiros_a_puerta",
           "jugador": "Sebastian Boselli",
           "id_jugador": "2287817",
           "minimo": 1,
@@ -11970,9 +11870,9 @@
           "id_jugador": "2287817",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 40.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12020,9 +11920,9 @@
           "id_jugador": "1595892",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.2,
-          "casa": "Winamax",
-          "probabilidad_cuota": 45.5
+          "cuota": 2.15,
+          "casa": "Betway",
+          "probabilidad_cuota": 46.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12030,9 +11930,9 @@
           "id_jugador": "1595892",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 6.25,
-          "casa": "Winamax",
-          "probabilidad_cuota": 16.0
+          "cuota": 7.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 14.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12040,9 +11940,9 @@
           "id_jugador": "1595892",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 19.0,
-          "casa": "bet365",
-          "probabilidad_cuota": 5.3
+          "cuota": 21.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12050,9 +11950,9 @@
           "id_jugador": "2907571",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.66,
-          "casa": "bet365",
-          "probabilidad_cuota": 60.2
+          "cuota": 1.7,
+          "casa": "Betway",
+          "probabilidad_cuota": 58.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12060,9 +11960,9 @@
           "id_jugador": "2907571",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 4.33,
-          "casa": "bet365",
-          "probabilidad_cuota": 23.1
+          "cuota": 4.5,
+          "casa": "Betway",
+          "probabilidad_cuota": 22.2
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12073,6 +11973,16 @@
           "cuota": 13.0,
           "casa": "bet365",
           "probabilidad_cuota": 7.7
+        },
+        {
+          "tipo": "tiros_a_puerta",
+          "jugador": "Yanis Musuayi",
+          "id_jugador": "2907571",
+          "minimo": 4,
+          "texto": "4+ tiros a puerta",
+          "cuota": 34.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12100,9 +12010,9 @@
           "id_jugador": "1982097",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 38.0,
-          "casa": "Winamax",
-          "probabilidad_cuota": 2.6
+          "cuota": 51.0,
+          "casa": "Betway",
+          "probabilidad_cuota": 2.0
         }
       ]
     },
@@ -12112,19 +12022,19 @@
       "local": "Deportivo",
       "visitante": "Real Madrid",
       "mejor_local": {
-        "cuota": 9.0,
+        "cuota": 9.5,
         "casa": "bet365"
       },
       "mejor_empate": {
-        "cuota": 6.5,
+        "cuota": 7.0,
         "casa": "bet365"
       },
       "mejor_visitante": {
-        "cuota": 1.26,
+        "cuota": 1.25,
         "casa": "Winamax"
       },
       "numero_casas": 3,
-      "suma_probabilidades": 1.059,
+      "suma_probabilidades": 1.048,
       "jugadores": [
         {
           "tipo": "paradas",
@@ -12132,9 +12042,9 @@
           "id_jugador": "2055565",
           "minimo": 3,
           "texto": "3+ paradas",
-          "cuota": 1.08,
+          "cuota": 1.07,
           "casa": "Winamax",
-          "probabilidad_cuota": 92.6
+          "probabilidad_cuota": 93.5
         },
         {
           "tipo": "paradas",
@@ -12152,9 +12062,9 @@
           "id_jugador": "2055565",
           "minimo": 5,
           "texto": "5+ paradas",
-          "cuota": 1.66,
+          "cuota": 1.64,
           "casa": "Winamax",
-          "probabilidad_cuota": 60.2
+          "probabilidad_cuota": 61.0
         },
         {
           "tipo": "paradas",
@@ -12172,9 +12082,9 @@
           "id_jugador": "70988",
           "minimo": 2,
           "texto": "2+ paradas",
-          "cuota": 1.35,
+          "cuota": 1.36,
           "casa": "Winamax",
-          "probabilidad_cuota": 74.1
+          "probabilidad_cuota": 73.5
         },
         {
           "tipo": "paradas",
@@ -12182,9 +12092,9 @@
           "id_jugador": "70988",
           "minimo": 3,
           "texto": "3+ paradas",
-          "cuota": 2.0,
+          "cuota": 2.1,
           "casa": "Winamax",
-          "probabilidad_cuota": 50.0
+          "probabilidad_cuota": 47.6
         },
         {
           "tipo": "paradas",
@@ -12192,9 +12102,9 @@
           "id_jugador": "70988",
           "minimo": 4,
           "texto": "4+ paradas",
-          "cuota": 3.65,
+          "cuota": 3.75,
           "casa": "Winamax",
-          "probabilidad_cuota": 27.4
+          "probabilidad_cuota": 26.7
         },
         {
           "tipo": "paradas",
@@ -12202,9 +12112,9 @@
           "id_jugador": "70988",
           "minimo": 5,
           "texto": "5+ paradas",
-          "cuota": 7.5,
+          "cuota": 7.75,
           "casa": "Winamax",
-          "probabilidad_cuota": 13.3
+          "probabilidad_cuota": 12.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12272,9 +12182,9 @@
           "id_jugador": "2230174",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 12.5,
+          "cuota": 11.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 8.0
+          "probabilidad_cuota": 9.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12282,9 +12192,9 @@
           "id_jugador": "2230174",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 36.0,
+          "cuota": 32.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.8
+          "probabilidad_cuota": 3.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12432,9 +12342,9 @@
           "id_jugador": "331209",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 23.0,
+          "cuota": 22.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 4.3
+          "probabilidad_cuota": 4.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12473,7 +12383,7 @@
           "minimo": 4,
           "texto": "4+ tiros a puerta",
           "cuota": 26.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 3.8
         },
         {
@@ -12482,9 +12392,9 @@
           "id_jugador": "937374",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.7,
+          "cuota": 1.68,
           "casa": "Winamax",
-          "probabilidad_cuota": 58.8
+          "probabilidad_cuota": 59.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12512,9 +12422,9 @@
           "id_jugador": "937374",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 30.0,
+          "cuota": 29.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.3
+          "probabilidad_cuota": 3.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12532,9 +12442,9 @@
           "id_jugador": "2766565",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.11,
-          "casa": "Winamax",
-          "probabilidad_cuota": 90.1
+          "cuota": 1.1,
+          "casa": "bet365",
+          "probabilidad_cuota": 90.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12542,9 +12452,9 @@
           "id_jugador": "2766565",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 1.58,
-          "casa": "Winamax",
-          "probabilidad_cuota": 63.3
+          "cuota": 1.53,
+          "casa": "bet365",
+          "probabilidad_cuota": 65.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12593,7 +12503,7 @@
           "minimo": 3,
           "texto": "3+ tiros a puerta",
           "cuota": 21.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 4.8
         },
         {
@@ -12632,9 +12542,9 @@
           "id_jugador": "759520",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.5,
+          "cuota": 2.45,
           "casa": "Winamax",
-          "probabilidad_cuota": 40.0
+          "probabilidad_cuota": 40.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12712,9 +12622,9 @@
           "id_jugador": "1692931",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 3.25,
+          "cuota": 3.2,
           "casa": "Winamax",
-          "probabilidad_cuota": 30.8
+          "probabilidad_cuota": 31.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12812,9 +12722,9 @@
           "id_jugador": "1860484",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.2,
+          "cuota": 4.4,
           "casa": "Winamax",
-          "probabilidad_cuota": 23.8
+          "probabilidad_cuota": 22.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12932,9 +12842,9 @@
           "id_jugador": "1848612",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.39,
+          "cuota": 1.38,
           "casa": "Winamax",
-          "probabilidad_cuota": 71.9
+          "probabilidad_cuota": 72.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -12952,9 +12862,9 @@
           "id_jugador": "1848612",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 7.0,
-          "casa": "Betway",
-          "probabilidad_cuota": 14.3
+          "cuota": 6.5,
+          "casa": "bet365",
+          "probabilidad_cuota": 15.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13002,9 +12912,9 @@
           "id_jugador": "796046",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.063,
+          "cuota": 1.05,
           "casa": "Betway",
-          "probabilidad_cuota": 94.1
+          "probabilidad_cuota": 95.2
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13012,9 +12922,9 @@
           "id_jugador": "796046",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 1.35,
+          "cuota": 1.333,
           "casa": "Betway",
-          "probabilidad_cuota": 74.1
+          "probabilidad_cuota": 75.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13022,9 +12932,9 @@
           "id_jugador": "796046",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 2.1,
+          "cuota": 2.05,
           "casa": "Betway",
-          "probabilidad_cuota": 47.6
+          "probabilidad_cuota": 48.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13032,9 +12942,9 @@
           "id_jugador": "796046",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 4.0,
+          "cuota": 3.8,
           "casa": "Betway",
-          "probabilidad_cuota": 25.0
+          "probabilidad_cuota": 26.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13042,9 +12952,9 @@
           "id_jugador": "2533603",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 4.5,
+          "cuota": 4.7,
           "casa": "Winamax",
-          "probabilidad_cuota": 22.2
+          "probabilidad_cuota": 21.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13072,9 +12982,9 @@
           "id_jugador": "2290835",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 7.75,
+          "cuota": 7.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 12.9
+          "probabilidad_cuota": 13.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13113,7 +13023,7 @@
           "minimo": 3,
           "texto": "3+ tiros a puerta",
           "cuota": 26.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 3.8
         },
         {
@@ -13162,9 +13072,9 @@
           "id_jugador": "769505",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 40.0,
+          "cuota": 38.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "probabilidad_cuota": 2.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13333,7 +13243,7 @@
           "minimo": 4,
           "texto": "4+ tiros a puerta",
           "cuota": 17.0,
-          "casa": "Betway",
+          "casa": "Winamax",
           "probabilidad_cuota": 5.9
         },
         {
@@ -13472,9 +13382,9 @@
           "id_jugador": "1110445",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 4.75,
+          "cuota": 4.5,
           "casa": "Betway",
-          "probabilidad_cuota": 21.1
+          "probabilidad_cuota": 22.2
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13512,9 +13422,9 @@
           "id_jugador": "2962951",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.56,
+          "cuota": 1.54,
           "casa": "Winamax",
-          "probabilidad_cuota": 64.1
+          "probabilidad_cuota": 64.9
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13522,9 +13432,9 @@
           "id_jugador": "2962951",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.5,
+          "cuota": 3.4,
           "casa": "Betway",
-          "probabilidad_cuota": 28.6
+          "probabilidad_cuota": 29.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13542,9 +13452,9 @@
           "id_jugador": "2962951",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 26.0,
-          "casa": "Betway",
-          "probabilidad_cuota": 3.8
+          "cuota": 21.0,
+          "casa": "Winamax",
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13572,9 +13482,9 @@
           "id_jugador": "2115762",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.72,
-          "casa": "bet365",
-          "probabilidad_cuota": 58.1
+          "cuota": 1.76,
+          "casa": "Winamax",
+          "probabilidad_cuota": 56.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13602,9 +13512,9 @@
           "id_jugador": "2115762",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 30.0,
+          "cuota": 32.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.3
+          "probabilidad_cuota": 3.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -13994,9 +13904,9 @@
           "id_jugador": "2891611",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 14.0,
+          "cuota": 13.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 7.1
+          "probabilidad_cuota": 7.7
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14004,9 +13914,9 @@
           "id_jugador": "2891611",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 38.0,
+          "cuota": 36.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.6
+          "probabilidad_cuota": 2.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14244,9 +14154,9 @@
           "id_jugador": "1347730",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 15.0,
+          "cuota": 14.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 6.7
+          "probabilidad_cuota": 7.1
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14254,9 +14164,9 @@
           "id_jugador": "1347730",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 40.0,
+          "cuota": 38.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 2.5
+          "probabilidad_cuota": 2.6
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14604,9 +14514,9 @@
           "id_jugador": "103417",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 27.0,
+          "cuota": 29.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.7
+          "probabilidad_cuota": 3.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14764,9 +14674,9 @@
           "id_jugador": "2822021",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 1.64,
+          "cuota": 1.6,
           "casa": "Winamax",
-          "probabilidad_cuota": 61.0
+          "probabilidad_cuota": 62.5
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14774,9 +14684,9 @@
           "id_jugador": "2822021",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 3.5,
+          "cuota": 3.4,
           "casa": "Winamax",
-          "probabilidad_cuota": 28.6
+          "probabilidad_cuota": 29.4
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14784,9 +14694,9 @@
           "id_jugador": "2822021",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 9.0,
+          "cuota": 8.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 11.1
+          "probabilidad_cuota": 11.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14794,9 +14704,9 @@
           "id_jugador": "2822021",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 27.0,
+          "cuota": 25.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 3.7
+          "probabilidad_cuota": 4.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14804,9 +14714,9 @@
           "id_jugador": "2615711",
           "minimo": 1,
           "texto": "1+ tiros a puerta",
-          "cuota": 2.45,
+          "cuota": 2.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 40.8
+          "probabilidad_cuota": 40.0
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14824,9 +14734,9 @@
           "id_jugador": "2615711",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 22.0,
+          "cuota": 23.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 4.5
+          "probabilidad_cuota": 4.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -14944,9 +14854,9 @@
           "id_jugador": "2112956",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 20.0,
+          "cuota": 21.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 5.0
+          "probabilidad_cuota": 4.8
         },
         {
           "tipo": "tiros_a_puerta",
@@ -15024,9 +14934,9 @@
           "id_jugador": "2836849",
           "minimo": 2,
           "texto": "2+ tiros a puerta",
-          "cuota": 5.9,
+          "cuota": 5.5,
           "casa": "Winamax",
-          "probabilidad_cuota": 16.9
+          "probabilidad_cuota": 18.2
         },
         {
           "tipo": "tiros_a_puerta",
@@ -15034,9 +14944,9 @@
           "id_jugador": "2836849",
           "minimo": 3,
           "texto": "3+ tiros a puerta",
-          "cuota": 17.0,
+          "cuota": 16.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 5.9
+          "probabilidad_cuota": 6.3
         },
         {
           "tipo": "tiros_a_puerta",
@@ -15154,9 +15064,9 @@
           "id_jugador": "1336444",
           "minimo": 4,
           "texto": "4+ tiros a puerta",
-          "cuota": 23.0,
+          "cuota": 22.0,
           "casa": "Winamax",
-          "probabilidad_cuota": 4.3
+          "probabilidad_cuota": 4.5
         },
         {
           "tipo": "tiros_a_puerta",
