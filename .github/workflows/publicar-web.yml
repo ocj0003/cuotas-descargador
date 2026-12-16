@@ -1,0 +1,84 @@
+# Publica la versión web de la app en GitHub Pages:
+#   https://ocj0003.github.io/cuotas-descargador/
+# Se ejecuta al subir cambios de app-movil o a mano desde Actions.
+# Los datos (picks y cuotas) se leen en vivo, así que no hace falta
+# volver a publicar cuando se actualizan las cuotas.
+name: Publicar web
+
+on:
+  push:
+    branches: [master]
+    paths: ['app-movil/**', '.github/workflows/publicar-web.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app-movil
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app-movil/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar (TypeScript y pruebas)
+        run: npm run comprobar
+
+      - name: Exportar la web
+        env:
+          EXPO_BASE_URL: /cuotas-descargador
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          # Clave pública (solo lectura). Nunca la secreta.
+          EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          EXPO_PUBLIC_MODO_DEMO: '0'
+        run: |
+          if [ -z "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "Falta el secreto SUPABASE_PUBLISHABLE_KEY"; exit 1
+          fi
+          case "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" in
+            sb_publishable_*) ;;
+            *) echo "SUPABASE_PUBLISHABLE_KEY no es una clave pública (sb_publishable_...)"; exit 1 ;;
+          esac
+          npx expo export --platform web
+
+      - name: Preparar para GitHub Pages
+        run: |
+          cp assets/icon.png dist/apple-touch-icon.png
+          EXTRA='<meta name="robots" content="noindex, nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CuotasApp"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#070B16"><link rel="apple-touch-icon" href="/cuotas-descargador/apple-touch-icon.png">'
+          sed -i "s#</head>#${EXTRA}</head>#" dist/index.html
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+          printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
+          # Seguridad: la clave secreta nunca puede acabar en la web.
+          if grep -rq "sb_secret_" dist; then echo "¡Clave secreta en la web!"; exit 1; fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app-movil/dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
