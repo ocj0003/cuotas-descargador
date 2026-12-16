@@ -1,0 +1,26 @@
+name: Pruebas del motor
+
+# Se ejecuta solo cada vez que subes cambios (git push) y también a mano
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar pytest
+        run: pip install -r requirements-dev.txt
+
+      - name: Pruebas del motor de Python (incluye la paridad con Rust)
+        run: python -m pytest -v
+
+      - name: Comprobar que el programa de Rust compila
+        run: cargo build --release

@@ -723,8 +723,13 @@ pub fn mejor_apuesta(
     }
 
     // 2. De las que están en el rango de cuota, la de más valor
+    // Recorremos las apuestas siempre en el mismo orden (el HashMap no tiene orden fijo)
+    let mut lista: Vec<(String, (f64, String, Apuesta))> = mejores.into_iter().collect();
+    lista.sort_by(|a, b| a.0.cmp(&b.0));
+
     let mut mejor: Option<(Pick, String)> = None;
-    for (clave, (cuota, casa, apuesta)) in mejores.into_iter() {
+    let mut mejor_valor = f64::NEG_INFINITY; // valor sin redondear de la mejor apuesta
+    for (clave, (cuota, casa, apuesta)) in lista {
         if !(CUOTA_MIN..=CUOTA_MAX).contains(&cuota) {
             continue;
         }
@@ -751,7 +756,8 @@ pub fn mejor_apuesta(
                 continue;
             }
         }
-        if mejor.as_ref().map_or(true, |m| valor * 100.0 > m.0.valor) {
+        if valor > mejor_valor {
+            mejor_valor = valor;
             let categoria = match &apuesta {
                 Apuesta::MasMenos { est, .. } => est.nombre().to_string(),
                 Apuesta::AmbosMarcan(_) => "ambos marcan".to_string(),
