@@ -6,14 +6,13 @@ import { Barra, Chip, ChipCategoria, Seccion, T, Tarjeta } from '../../component
 import { COLOR_BAJA, COLOR_SUBE, Variacion } from '../../componentes/Cambios';
 import { BotonVolver } from '../../componentes/BotonVolver';
 import { AvisoResponsable, Cargando, Vacio } from '../../componentes/Estados';
-import { Icono } from '../../componentes/Icono';
 import { Pantalla } from '../../componentes/Pantalla';
 import { ESTADOS } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import type { PartidoDetalle } from '../../datos/tipos';
-import { conSigno, cuota, fechaHoraCompleta, fechaPartido, numero, porcentaje } from '../../logica/formato';
+import { conSigno, cuota, fechaPartido, numero, porcentaje } from '../../logica/formato';
 import { cuotaActualPick } from '../../logica/movimientos';
-import { colores, espacio, fuentes, radio } from '../../tema';
+import { colores, espacio, fuentes } from '../../tema';
 
 function Fila({ izq, der, color }: { izq: string; der: string; color?: string }) {
   return (
@@ -66,8 +65,6 @@ export default function DetallePick() {
   const probCasa = d?.prob_casa ?? 100 / pick.cuota;
   const est = ESTADOS[pick.estado];
   const ahora = cuotaActualPick(datos.analisis, pick);
-  const antes = (new Date(pick.fecha_partido).getTime() - new Date(pick.creado_en).getTime()) / 3_600_000;
-  const antelacion = antes >= 48 ? `${numero(antes / 24, 0)} días` : `${numero(antes, 0)} horas`;
 
   return (
     <Pantalla>
@@ -168,18 +165,6 @@ export default function DetallePick() {
         <Seccion titulo="Explicación"><Tarjeta><T>Este pick no tiene datos de detalle.</T></Tarjeta></Seccion>
       )}
 
-      <Seccion titulo="Registro inalterable">
-        <Tarjeta>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Icono nombre="candado" color={colores.verde} />
-            <T style={{ marginLeft: espacio.s, color: colores.texto, flex: 1 }}>Publicado {antelacion} antes del partido</T>
-          </View>
-          <T v="pequeno" style={{ marginTop: espacio.s }}>Guardado el {fechaHoraCompleta(pick.creado_en)} (hora de España). Desde entonces no se puede cambiar ni borrar.</T>
-          <View style={{ marginTop: espacio.m, backgroundColor: colores.fondo, borderRadius: radio.s, padding: espacio.s }}>
-            <T v="pequeno" style={{ fontFamily: 'monospace' }} lineas={1}>Huella: {pick.hash.slice(0, 32)}…</T>
-          </View>
-        </Tarjeta>
-      </Seccion>
       <AvisoResponsable />
     </Pantalla>
   );

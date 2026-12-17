@@ -132,9 +132,6 @@ export default function Perfil() {
           <T>Para cada partido, un modelo estadístico calcula lo que se espera de cada equipo (goles, córners, tarjetas, paradas) según cómo juega en casa y fuera y su forma reciente.</T>
           <T>Con eso calcula la probabilidad de cada apuesta y la compara con la mejor cuota de bet365, Winamax y Betway. Un pick es la apuesta en la que el modelo ve más probabilidad de la que paga la casa ("valor"), con cuota entre 1,55 y 1,90.</T>
           <T>Los modelos se han probado con tres temporadas de LaLiga. Ninguno adivina mejor que las casas de apuestas, y el beneficio de los picks todavía no está demostrado: tómalos como información, nunca como algo seguro.</T>
-          <T style={{ marginTop: espacio.s, color: colores.texto, fontFamily: fuentes.media }}>Historial verificable</T>
-          <T>Cada pick se guarda antes de que empiece su partido, con la hora del servidor y una huella digital (SHA-256) encadenada con el pick anterior. Nadie puede cambiar ni borrar un pick después, tampoco nosotros.</T>
-          <Enlace texto="Ver el registro público en GitHub" url="https://github.com/ocj0003/cuotas-descargador/tree/master/registro" />
         </Opcion>
       </Tarjeta>
 

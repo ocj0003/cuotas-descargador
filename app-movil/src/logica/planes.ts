@@ -27,7 +27,7 @@ export const VENTAJAS_PRO = [
   'Todos los picks de la jornada',
   'Probabilidades y valor de cada apuesta',
   'Comparador de equipos y estadísticas',
-  'Historial completo y verificable',
+  'Historial completo de picks',
   'Alertas de cambios de cuota',
 ];
 

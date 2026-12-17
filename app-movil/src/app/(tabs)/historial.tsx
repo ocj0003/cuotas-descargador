@@ -1,4 +1,4 @@
-/** Historial de picks (inalterable) y estadísticas: yield, acierto, beneficio. */
+/** Historial de picks y estadísticas: yield, acierto, beneficio. */
 import { useState } from 'react';
 import { View } from 'react-native';
 
