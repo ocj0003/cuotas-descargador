@@ -12,7 +12,7 @@ const PESTANAS: { nombre: string; titulo: string; icono: NombreIcono }[] = [
   { nombre: 'ajustes', titulo: 'Perfil', icono: 'usuario' },
 ];
 
-/** Barra de abajo grande: iconos de 30 y textos de 13, fáciles de pulsar con el dedo. */
+/** Barra de abajo grande: iconos de 27 y textos de 12, fáciles de pulsar con el dedo. */
 export default function Pestanas() {
   // En el iPhone, la raya de abajo (zona segura) se suma a la altura para que no tape nada
   const { bottom } = useSafeAreaInsets();
@@ -22,15 +22,15 @@ export default function Pestanas() {
         headerShown: false,
         tabBarActiveTintColor: colores.azul,
         tabBarInactiveTintColor: colores.texto3,
-        tabBarStyle: { backgroundColor: colores.superficie, borderTopColor: colores.borde, height: 86 + bottom, paddingTop: 6, paddingBottom: 8 + bottom },
-        tabBarItemStyle: { paddingVertical: 4 },
-        tabBarIconStyle: { width: 32, height: 32 },
-        tabBarLabelStyle: { fontFamily: fuentes.media, fontSize: 13, lineHeight: 18, marginTop: 4 },
+        tabBarStyle: { backgroundColor: colores.superficie, borderTopColor: colores.borde, height: 74 + bottom, paddingTop: 6, paddingBottom: 6 + bottom },
+        tabBarItemStyle: { paddingVertical: 2 },
+        tabBarIconStyle: { width: 28, height: 28 },
+        tabBarLabelStyle: { fontFamily: fuentes.media, fontSize: 12, lineHeight: 16, marginTop: 3 },
         sceneStyle: { backgroundColor: colores.fondo },
       }}>
       {PESTANAS.map((p) => (
         <Tabs.Screen key={p.nombre} name={p.nombre}
-          options={{ title: p.titulo, tabBarIcon: ({ color }) => <Icono nombre={p.icono} color={String(color ?? colores.texto3)} tam={30} /> }} />
+          options={{ title: p.titulo, tabBarIcon: ({ color }) => <Icono nombre={p.icono} color={String(color ?? colores.texto3)} tam={27} /> }} />
       ))}
     </Tabs>
   );
