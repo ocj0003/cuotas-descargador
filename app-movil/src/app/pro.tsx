@@ -1,8 +1,7 @@
 /** CuotasApp PRO: los planes y tu plan actual. Durante el lanzamiento todo es gratis y no se cobra nada. */
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Linking, Pressable, View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import { Image, Linking, Pressable, View } from 'react-native';
 
 import { T } from '../componentes/Base';
 import { BotonVolver } from '../componentes/BotonVolver';
@@ -17,19 +16,14 @@ import {
 } from '../logica/planes';
 import { colores, espacio, fuentes, radio } from '../tema';
 
-function Corona() {
+/** El logo de CuotasApp con un halo verde suave detrás. */
+function Logo() {
   return (
-    <Svg width={150} height={110} viewBox="0 0 150 110" accessibilityLabel="Corona">
-      <Circle cx="75" cy="62" r="52" fill={colores.verde} opacity={0.12} />
-      <Path d="M28 82 20 34l30 22 25-36 25 36 30-22-8 48z" fill="#E7B53C" stroke="#A97B16" strokeWidth={3} strokeLinejoin="round" />
-      <Path d="M28 82h94v12H28z" fill="#D9A22C" stroke="#A97B16" strokeWidth={3} strokeLinejoin="round" />
-      <Circle cx="20" cy="32" r="6" fill="#E7B53C" stroke="#A97B16" strokeWidth={2.5} />
-      <Circle cx="75" cy="18" r="7" fill="#E7B53C" stroke="#A97B16" strokeWidth={2.5} />
-      <Circle cx="130" cy="32" r="6" fill="#E7B53C" stroke="#A97B16" strokeWidth={2.5} />
-      <Circle cx="75" cy="66" r="7" fill={colores.verde} />
-      <Circle cx="48" cy="70" r="5" fill={colores.verde} />
-      <Circle cx="102" cy="70" r="5" fill={colores.verde} />
-    </Svg>
+    <View style={{ width: 150, height: 130, alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ position: 'absolute', width: 130, height: 130, borderRadius: 65, backgroundColor: colores.verde, opacity: 0.12 }} />
+      <Image source={require('../../assets/icon.png')} accessibilityLabel="Logo de CuotasApp"
+        style={{ width: 96, height: 96, borderRadius: 22, borderWidth: 1, borderColor: colores.borde }} accessibilityIgnoresInvertColors />
+    </View>
   );
 }
 
@@ -63,8 +57,8 @@ function TarjetaPlan({ plan, activo, alPulsar, etiqueta, nota }: { plan: Plan; a
         </View>
       )}
       <T v="subtitulo" style={{ fontSize: 15, color: pro ? colores.verde : colores.texto }}>{plan.nombre}</T>
-      <T style={{ fontFamily: fuentes.negrita, fontSize: 24, color: pro ? colores.verde : colores.texto, marginTop: 4 }}>
-        {numero(plan.precio, plan.precio ? 2 : 0)} €
+      <T style={{ fontFamily: fuentes.negrita, fontSize: plan.precio >= 10 ? 20 : 24, color: pro ? colores.verde : colores.texto, marginTop: 4 }}>
+        {numero(plan.precio, plan.precio ? 2 : 0)} €
       </T>
       <T v="pequeno">/{plan.periodo}</T>
       {nota && <T v="pequeno" style={{ marginTop: 2, fontSize: 11, textAlign: 'center' }}>{nota}</T>}
@@ -98,7 +92,7 @@ export default function Pro() {
     <Pantalla conRecarga={false}>
       <BotonVolver />
       <View style={{ alignItems: 'center' }}>
-        <Corona />
+        <Logo />
         <T v="titulo" style={{ marginTop: espacio.m, textAlign: 'center' }}>CuotasApp PRO</T>
         <T style={{ marginTop: espacio.xs, textAlign: 'center' }}>Lleva tu análisis al siguiente nivel</T>
       </View>
