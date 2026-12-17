@@ -1,5 +1,6 @@
 /** Estado de la cuenta compartido por todas las pantallas: quién ha entrado y qué plan tiene. */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AppState, Platform } from 'react-native';
 
 import { planActivo, type ClavePlan, type Sesion, type Suscripcion } from '../logica/cuenta';
 import { cerrarSesion, leerSuscripcion, pedirCodigo, sesionActual, verificarCodigo } from './cuenta';
@@ -46,6 +47,23 @@ export function CuentaProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     actualizar();
+  }, [actualizar]);
+
+  // Al volver a la app (por ejemplo, después de pagar) miramos otra vez el plan, como mucho cada 10 s
+  const ultima = useRef(0);
+  useEffect(() => {
+    const alVolver = () => {
+      if (Date.now() - ultima.current < 10_000) return;
+      ultima.current = Date.now();
+      actualizar().catch(() => undefined);
+    };
+    if (Platform.OS === 'web' && typeof document !== 'undefined') {
+      const f = () => { if (document.visibilityState === 'visible') alVolver(); };
+      document.addEventListener('visibilitychange', f);
+      return () => document.removeEventListener('visibilitychange', f);
+    }
+    const sub = AppState.addEventListener('change', (e) => { if (e === 'active') alVolver(); });
+    return () => sub.remove();
   }, [actualizar]);
 
   const pedir = useCallback(async (email: string) => {

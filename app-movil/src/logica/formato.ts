@@ -112,3 +112,8 @@ export function iniciales(nombre: string): string {
 export function mesAnio(iso: string): string {
   return new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, month: 'short', year: 'numeric' }).format(new Date(iso));
 }
+
+/** "17 de enero de 2027" (hora de Madrid) */
+export function fecha(iso: string): string {
+  return new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+}

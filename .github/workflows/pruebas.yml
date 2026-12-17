@@ -62,3 +62,7 @@ jobs:
 
       - name: TypeScript y pruebas de la app
         run: npm run comprobar
+
+      - name: Pruebas del webhook de Stripe (Supabase Edge Function)
+        working-directory: .
+        run: node --test supabase/funciones/stripe-webhook/index.test.ts

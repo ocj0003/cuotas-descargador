@@ -1,7 +1,7 @@
 /** CuotasApp PRO: los planes y tu plan actual. Durante el lanzamiento todo es gratis y no se cobra nada. */
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Pressable, View } from 'react-native';
+import { Linking, Pressable, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { T } from '../componentes/Base';
@@ -11,7 +11,10 @@ import { Pantalla } from '../componentes/Pantalla';
 import { useCuenta } from '../datos/CuentaContext';
 import { nombrePlan } from '../logica/cuenta';
 import { numero } from '../logica/formato';
-import { ahorroAnual, PLANES, precioMensual, VENTAJAS_PRO, type Plan } from '../logica/planes';
+import { fecha } from '../logica/formato';
+import {
+  ahorroAnual, enlacePagoValido, enlacePortalValido, esPrueba, PLANES, precioMensual, urlPago, urlPortal, VENTAJAS_PRO, type Plan,
+} from '../logica/planes';
 import { colores, espacio, fuentes, radio } from '../tema';
 
 function Corona() {
@@ -27,6 +30,24 @@ function Corona() {
       <Circle cx="48" cy="70" r="5" fill={colores.verde} />
       <Circle cx="102" cy="70" r="5" fill={colores.verde} />
     </Svg>
+  );
+}
+
+const PAGOS_REALES = process.env.EXPO_PUBLIC_PAGOS_REALES === '1';
+const ENLACES = {
+  mensual: process.env.EXPO_PUBLIC_STRIPE_MENSUAL ?? '',
+  anual: process.env.EXPO_PUBLIC_STRIPE_ANUAL ?? '',
+  portal: process.env.EXPO_PUBLIC_STRIPE_PORTAL ?? '',
+};
+
+function BotonGrande({ texto, alPulsar, tipo = 'principal', desactivado }: { texto: string; alPulsar?: () => void; tipo?: 'principal' | 'secundario'; desactivado?: boolean }) {
+  const principal = tipo === 'principal' && !desactivado;
+  return (
+    <Pressable onPress={alPulsar} disabled={desactivado || !alPulsar} accessibilityRole="button" accessibilityState={{ disabled: !!desactivado }}
+      style={({ pressed }) => [{ marginTop: espacio.m, minHeight: 52, borderRadius: radio.pill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacio.l,
+        backgroundColor: principal ? colores.verde : colores.superficie2, borderWidth: principal ? 0 : 1, borderColor: colores.borde }, pressed && { opacity: 0.85 }]}>
+      <T style={{ fontFamily: fuentes.media, fontSize: 16, textAlign: 'center', color: principal ? '#04140D' : desactivado ? colores.texto3 : colores.texto }}>{texto}</T>
+    </Pressable>
   );
 }
 
@@ -56,6 +77,22 @@ export default function Pro() {
   const cuenta = useCuenta();
   const [elegido, setElegido] = useState<Plan['clave']>(cuenta.plan === 'free' ? 'mensual' : cuenta.plan);
   const tienePro = cuenta.plan !== 'free';
+  const [esperando, setEsperando] = useState(false);
+  const [comprobando, setComprobando] = useState(false);
+  const email = cuenta.sesion?.usuario.email ?? '';
+  const planElegido = elegido === 'anual' ? anual : mensual;
+  const enlace = elegido !== 'free' && enlacePagoValido(ENLACES[elegido], PAGOS_REALES) ? ENLACES[elegido] : null;
+  const portal = enlacePortalValido(ENLACES.portal, PAGOS_REALES);
+  const modoPrueba = [ENLACES.mensual, ENLACES.anual].some((u) => enlacePagoValido(u, PAGOS_REALES) && esPrueba(u));
+
+  const abrir = (url: string) => {
+    Linking.openURL(url).catch(() => undefined);
+  };
+  const comprobar = async () => {
+    setComprobando(true);
+    await cuenta.actualizar().catch(() => undefined);
+    setComprobando(false);
+  };
 
   return (
     <Pantalla conRecarga={false}>
@@ -84,29 +121,57 @@ export default function Pro() {
         ))}
       </View>
 
-      {tienePro ? (
-        <View style={{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.verdeSuave, borderWidth: 1, borderColor: colores.verde,
-          alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacio.l }}>
-          <T style={{ fontFamily: fuentes.media, fontSize: 16, color: colores.verde, textAlign: 'center' }}>
-            Tienes {nombrePlan(cuenta.plan)}{cuenta.suscripcion?.modo === 'prueba' ? ' (prueba)' : ''}
-          </T>
-        </View>
-      ) : cuenta.estado === 'fuera' ? (
-        <Pressable onPress={() => router.push('/entrar')} accessibilityRole="button"
-          style={({ pressed }) => [{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.verde,
-            alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacio.l }, pressed && { opacity: 0.85 }]}>
-          <T style={{ fontFamily: fuentes.media, fontSize: 16, color: '#04140D', textAlign: 'center' }}>Entra con tu email para suscribirte</T>
-        </Pressable>
-      ) : (
-        <View accessibilityRole="button" accessibilityState={{ disabled: true }}
-          style={{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.superficie2, borderWidth: 1, borderColor: colores.borde,
-            alignItems: 'center', justifyContent: 'center' }}>
-          <T style={{ fontFamily: fuentes.media, fontSize: 16, color: colores.texto2 }}>Suscripciones disponibles próximamente</T>
+      {modoPrueba && (
+        <View style={{ marginTop: espacio.xl, padding: espacio.m, borderRadius: radio.m, backgroundColor: colores.ambarSuave, borderWidth: 1, borderColor: colores.ambar }}>
+          <T style={{ color: colores.ambar, fontFamily: fuentes.media }}>MODO PRUEBA · no se cobra dinero</T>
+          <T style={{ marginTop: 4, color: colores.texto2 }}>Para probar, paga con la tarjeta 4242 4242 4242 4242, cualquier fecha futura y cualquier CVC.</T>
         </View>
       )}
-      <T v="pequeno" style={{ marginTop: espacio.m, textAlign: 'center' }}>
-        Durante el lanzamiento tienes todo gratis y no se te cobra nada. Los precios son los previstos y podrían cambiar;
-        te avisaremos antes de que haya que pagar.
+
+      <View style={{ marginTop: modoPrueba ? espacio.s : espacio.xl }}>
+        {tienePro ? (
+          <>
+            <View style={{ minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.verdeSuave, borderWidth: 1, borderColor: colores.verde,
+              alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacio.l, marginTop: espacio.m }}>
+              <T style={{ fontFamily: fuentes.media, fontSize: 16, color: colores.verde, textAlign: 'center' }}>
+                Tienes {nombrePlan(cuenta.plan)}{cuenta.suscripcion?.modo === 'prueba' ? ' (prueba)' : ''}
+              </T>
+            </View>
+            {cuenta.suscripcion?.hasta && (
+              <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>
+                {cuenta.suscripcion.estado === 'cancelada' ? 'Cancelada: tienes PRO hasta el ' : 'Se renueva el '}{fecha(cuenta.suscripcion.hasta)}
+              </T>
+            )}
+            {portal && <BotonGrande tipo="secundario" texto="Gestionar o cancelar la suscripción" alPulsar={() => abrir(urlPortal(ENLACES.portal, email))} />}
+          </>
+        ) : cuenta.estado === 'fuera' ? (
+          <BotonGrande texto="Entra con tu email para suscribirte" alPulsar={() => router.push('/entrar')} />
+        ) : elegido === 'free' ? (
+          <BotonGrande desactivado texto="Ya tienes el plan gratis" />
+        ) : enlace && cuenta.sesion ? (
+          <>
+            <BotonGrande texto={`Suscribirme · ${numero(planElegido.precio, 2)} €/${planElegido.periodo}`}
+              alPulsar={() => { setEsperando(true); abrir(urlPago(enlace, cuenta.sesion!.usuario.id, email)); }} />
+            {esperando && (
+              <>
+                <BotonGrande tipo="secundario" texto={comprobando ? 'Comprobando…' : 'Ya he pagado · comprobar'} desactivado={comprobando} alPulsar={comprobar} />
+                <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>
+                  Al terminar el pago, vuelve a la app. Tu plan PRO aparece en unos segundos.
+                </T>
+              </>
+            )}
+          </>
+        ) : (
+          <BotonGrande desactivado texto="Suscripciones disponibles próximamente" />
+        )}
+        {cuenta.errorPlan && <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center', color: colores.ambar }}>{cuenta.errorPlan}</T>}
+      </View>
+
+      <T v="pequeno" style={{ marginTop: espacio.l, textAlign: 'center' }}>
+        {modoPrueba
+          ? 'Durante el lanzamiento tienes todo gratis. Los pagos están en modo prueba: no se cobra dinero real.'
+          : 'Durante el lanzamiento tienes todo gratis y no se te cobra nada. Los precios son los previstos y podrían cambiar; te avisaremos antes de que haya que pagar.'}
+        {' '}La suscripción se renueva sola y puedes cancelarla cuando quieras.
       </T>
     </Pantalla>
   );

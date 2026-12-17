@@ -50,6 +50,10 @@ jobs:
           EXPO_PUBLIC_MODO_DEMO: '0'
           # Clave PÚBLICA de los avisos (VAPID). La privada solo la usa "Actualizar cuotas".
           EXPO_PUBLIC_VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          # Enlaces de pago de Stripe (públicos). Mientras sean de prueba (test_...) no se cobra dinero.
+          EXPO_PUBLIC_STRIPE_MENSUAL: ${{ secrets.STRIPE_LINK_MENSUAL }}
+          EXPO_PUBLIC_STRIPE_ANUAL: ${{ secrets.STRIPE_LINK_ANUAL }}
+          EXPO_PUBLIC_STRIPE_PORTAL: ${{ secrets.STRIPE_PORTAL }}
         run: |
           if [ -z "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
             echo "Falta el secreto SUPABASE_PUBLISHABLE_KEY"; exit 1
