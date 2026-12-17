@@ -1,5 +1,6 @@
 /** Reglas de la app: qué picks son de la jornada, cuál es el destacado, filtros y probabilidades de mercado. */
 import type { Estado, Partido, Pick } from '../datos/tipos';
+import { diaCorto, diaLargo, diaMadrid } from './formato';
 
 const TRES_HORAS = 3 * 60 * 60 * 1000;
 
@@ -50,4 +51,26 @@ export function pickDePartido(p: Partido, picks: Pick[]): Pick | undefined {
 /** Partidos que aún no han empezado, ordenados por fecha. */
 export function proximosPartidos(partidos: Partido[], ahora: Date): Partido[] {
   return partidos.filter((p) => new Date(p.fecha).getTime() > ahora.getTime()).sort((a, b) => a.fecha.localeCompare(b.fecha));
+}
+
+export interface DiaPartidos {
+  clave: string;      // "2026-12-19" (día en Madrid)
+  corto: string;      // "Sáb 19"
+  largo: string;      // "Sábado 19"
+  partidos: Partido[];
+}
+
+/** Los partidos agrupados por día (hora de Madrid), en orden. */
+export function partidosPorDia(partidos: Partido[]): DiaPartidos[] {
+  const dias: DiaPartidos[] = [];
+  for (const p of [...partidos].sort((a, b) => a.fecha.localeCompare(b.fecha))) {
+    const clave = diaMadrid(p.fecha);
+    let d = dias.find((x) => x.clave === clave);
+    if (!d) {
+      d = { clave, corto: diaCorto(p.fecha), largo: diaLargo(p.fecha), partidos: [] };
+      dias.push(d);
+    }
+    d.partidos.push(p);
+  }
+  return dias;
 }

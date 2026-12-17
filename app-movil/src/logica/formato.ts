@@ -117,3 +117,19 @@ export function mesAnio(iso: string): string {
 export function fecha(iso: string): string {
   return new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 }
+
+/** "Sáb 19" (pestaña de día, hora de Madrid). */
+export function diaCorto(iso: string): string {
+  const p = new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, weekday: 'short', day: 'numeric' }).formatToParts(new Date(iso));
+  const dia = (p.find((x) => x.type === 'weekday')?.value ?? '').replace('.', '');
+  const num = p.find((x) => x.type === 'day')?.value ?? '';
+  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} ${num}`;
+}
+
+/** "Sábado 19" (cabecera de un día en la lista de partidos). */
+export function diaLargo(iso: string): string {
+  const p = new Intl.DateTimeFormat('es-ES', { timeZone: ZONA, weekday: 'long', day: 'numeric' }).formatToParts(new Date(iso));
+  const dia = p.find((x) => x.type === 'weekday')?.value ?? '';
+  const num = p.find((x) => x.type === 'day')?.value ?? '';
+  return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} ${num}`;
+}
