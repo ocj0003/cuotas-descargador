@@ -24,11 +24,11 @@ function Enlace({ texto, url }: { texto: string; url: string }) {
 }
 
 /** Fila del menú: o lleva a otra pantalla (a) o se despliega y enseña su contenido. */
-function Opcion({ icono, titulo, a, primera, children }: { icono: NombreIcono; titulo: string; a?: '/historial' | '/alertas' | '/pro'; primera?: boolean; children?: ReactNode }) {
+function Opcion({ icono, titulo, a, primera, children }: { icono: NombreIcono; titulo: string; a?: '/estadisticas' | '/alertas' | '/pro'; primera?: boolean; children?: ReactNode }) {
   const [abierto, setAbierto] = useState(false);
   return (
     <View style={{ borderTopWidth: primera ? 0 : 1, borderTopColor: colores.borde }}>
-      <Pressable onPress={() => (a ? (a === '/pro' ? router.push(a) : router.navigate(a)) : setAbierto(!abierto))} accessibilityRole="button"
+      <Pressable onPress={() => (a ? (a === '/alertas' ? router.navigate(a) : router.push(a)) : setAbierto(!abierto))} accessibilityRole="button"
         accessibilityState={a ? undefined : { expanded: abierto }}
         style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingHorizontal: espacio.l }, pressed && { opacity: 0.7 }]}>
         <Icono nombre={icono} color={colores.texto2} tam={22} />
@@ -114,7 +114,7 @@ export default function Perfil() {
       )}
 
       <Tarjeta style={{ padding: 0 }}>
-        <Opcion primera icono="historial" titulo="Estadísticas de los picks" a="/historial" />
+        <Opcion primera icono="historial" titulo="Estadísticas de los picks" a="/estadisticas" />
         <Opcion icono="tarjeta" titulo="Planes y CuotasApp PRO" a="/pro" />
         <Opcion icono="campana" titulo="Notificaciones" a="/alertas" />
         <Opcion icono="escudo" titulo="Privacidad y datos">

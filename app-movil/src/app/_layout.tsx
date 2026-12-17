@@ -34,6 +34,7 @@ export default function Raiz() {
             <Stack.Screen name="comparar" />
             <Stack.Screen name="pro" />
             <Stack.Screen name="entrar" />
+            <Stack.Screen name="estadisticas" />
           </Stack>
         </Aviso18>
       </CuentaProvider>
