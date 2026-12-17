@@ -1,11 +1,11 @@
-/** Perfil local: tu nombre y desde cuándo usas la app. Se guarda solo en el móvil (no hay cuentas todavía). */
+/** Perfil local: tu nombre y desde cuándo usas la app. Se guarda solo en el móvil (la cuenta, si entras con email, va aparte). */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useState } from 'react';
 
 const CLAVE = 'cuotasapp:perfil:v1';
 
 /** Todo lo que la app guarda en el móvil (para poder borrarlo). */
-export const CLAVES_LOCALES = ['cuotasapp:perfil:v1', 'cuotasapp:alertas:v1', 'cuotasapp:mayor18', 'cuotasapp:datos:v1'];
+export const CLAVES_LOCALES = ['cuotasapp:perfil:v1', 'cuotasapp:alertas:v1', 'cuotasapp:mayor18', 'cuotasapp:datos:v1', 'cuotasapp:sesion:v1'];
 
 export interface Perfil {
   nombre: string;

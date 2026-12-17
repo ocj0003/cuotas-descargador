@@ -1,5 +1,6 @@
-/** CuotasApp PRO: los planes previstos. Durante el lanzamiento todo es gratis y no se cobra nada. */
+/** CuotasApp PRO: los planes y tu plan actual. Durante el lanzamiento todo es gratis y no se cobra nada. */
 import { useState } from 'react';
+import { router } from 'expo-router';
 import { Pressable, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -7,6 +8,8 @@ import { T } from '../componentes/Base';
 import { BotonVolver } from '../componentes/BotonVolver';
 import { Icono } from '../componentes/Icono';
 import { Pantalla } from '../componentes/Pantalla';
+import { useCuenta } from '../datos/CuentaContext';
+import { nombrePlan } from '../logica/cuenta';
 import { numero } from '../logica/formato';
 import { ahorroAnual, PLANES, precioMensual, VENTAJAS_PRO, type Plan } from '../logica/planes';
 import { colores, espacio, fuentes, radio } from '../tema';
@@ -50,7 +53,9 @@ function TarjetaPlan({ plan, activo, alPulsar, etiqueta, nota }: { plan: Plan; a
 
 export default function Pro() {
   const [free, mensual, anual] = PLANES;
-  const [elegido, setElegido] = useState<Plan['clave']>('mensual');
+  const cuenta = useCuenta();
+  const [elegido, setElegido] = useState<Plan['clave']>(cuenta.plan === 'free' ? 'mensual' : cuenta.plan);
+  const tienePro = cuenta.plan !== 'free';
 
   return (
     <Pantalla conRecarga={false}>
@@ -79,11 +84,26 @@ export default function Pro() {
         ))}
       </View>
 
-      <View accessibilityRole="button" accessibilityState={{ disabled: true }}
-        style={{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.superficie2, borderWidth: 1, borderColor: colores.borde,
-          alignItems: 'center', justifyContent: 'center' }}>
-        <T style={{ fontFamily: fuentes.media, fontSize: 16, color: colores.texto2 }}>Suscripciones disponibles próximamente</T>
-      </View>
+      {tienePro ? (
+        <View style={{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.verdeSuave, borderWidth: 1, borderColor: colores.verde,
+          alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacio.l }}>
+          <T style={{ fontFamily: fuentes.media, fontSize: 16, color: colores.verde, textAlign: 'center' }}>
+            Tienes {nombrePlan(cuenta.plan)}{cuenta.suscripcion?.modo === 'prueba' ? ' (prueba)' : ''}
+          </T>
+        </View>
+      ) : cuenta.estado === 'fuera' ? (
+        <Pressable onPress={() => router.push('/entrar')} accessibilityRole="button"
+          style={({ pressed }) => [{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.verde,
+            alignItems: 'center', justifyContent: 'center', paddingHorizontal: espacio.l }, pressed && { opacity: 0.85 }]}>
+          <T style={{ fontFamily: fuentes.media, fontSize: 16, color: '#04140D', textAlign: 'center' }}>Entra con tu email para suscribirte</T>
+        </Pressable>
+      ) : (
+        <View accessibilityRole="button" accessibilityState={{ disabled: true }}
+          style={{ marginTop: espacio.xl, minHeight: 52, borderRadius: radio.pill, backgroundColor: colores.superficie2, borderWidth: 1, borderColor: colores.borde,
+            alignItems: 'center', justifyContent: 'center' }}>
+          <T style={{ fontFamily: fuentes.media, fontSize: 16, color: colores.texto2 }}>Suscripciones disponibles próximamente</T>
+        </View>
+      )}
       <T v="pequeno" style={{ marginTop: espacio.m, textAlign: 'center' }}>
         Durante el lanzamiento tienes todo gratis y no se te cobra nada. Los precios son los previstos y podrían cambiar;
         te avisaremos antes de que haya que pagar.

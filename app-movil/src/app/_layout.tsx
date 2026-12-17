@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { Aviso18 } from '../componentes/Aviso18';
+import { CuentaProvider } from '../datos/CuentaContext';
 import { DatosProvider } from '../datos/DatosContext';
 import { colores } from '../tema';
 
@@ -23,16 +24,19 @@ export default function Raiz() {
 
   return (
     <DatosProvider>
-      <StatusBar style="light" />
-      <Aviso18>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="pick/[id]" />
-          <Stack.Screen name="partido/[id]" />
-          <Stack.Screen name="comparar" />
-          <Stack.Screen name="pro" />
-        </Stack>
-      </Aviso18>
+      <CuentaProvider>
+        <StatusBar style="light" />
+        <Aviso18>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colores.fondo } }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="pick/[id]" />
+            <Stack.Screen name="partido/[id]" />
+            <Stack.Screen name="comparar" />
+            <Stack.Screen name="pro" />
+            <Stack.Screen name="entrar" />
+          </Stack>
+        </Aviso18>
+      </CuentaProvider>
     </DatosProvider>
   );
 }

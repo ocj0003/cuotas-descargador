@@ -8,8 +8,10 @@ import { Chip, T, Tarjeta } from '../../componentes/Base';
 import { Icono, type NombreIcono } from '../../componentes/Icono';
 import { Pantalla } from '../../componentes/Pantalla';
 import { desactivarAvisos } from '../../datos/avisos';
+import { useCuenta } from '../../datos/CuentaContext';
 import { CONFIG } from '../../datos/DatosContext';
 import { borrarDatosLocales, usePerfil } from '../../datos/perfil';
+import { nombrePlan } from '../../logica/cuenta';
 import { iniciales, mesAnio } from '../../logica/formato';
 import { colores, espacio, fuentes, radio } from '../../tema';
 
@@ -40,6 +42,8 @@ function Opcion({ icono, titulo, a, primera, children }: { icono: NombreIcono; t
 
 export default function Perfil() {
   const [perfil, cambiarNombre] = usePerfil();
+  const cuenta = useCuenta();
+  const pro = cuenta.plan !== 'free';
   const [editando, setEditando] = useState(false);
   const [borrar, setBorrar] = useState<'no' | 'confirmar' | 'hecho'>('no');
   const nombre = perfil.nombre || 'Tu nombre';
@@ -47,6 +51,7 @@ export default function Perfil() {
   const borrarTodo = async () => {
     if (borrar !== 'confirmar') return setBorrar('confirmar');
     if (CONFIG) await desactivarAvisos(CONFIG).catch(() => undefined);
+    await cuenta.salir().catch(() => undefined);
     await borrarDatosLocales().catch(() => undefined);
     setBorrar('hecho');
     if (Platform.OS === 'web' && typeof window !== 'undefined') window.location.reload();
@@ -74,19 +79,48 @@ export default function Perfil() {
           )}
           {perfil.desde && <T v="pequeno" style={{ marginTop: 2 }}>Usuario desde {mesAnio(perfil.desde)}</T>}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: espacio.s, marginTop: espacio.s }}>
-            <Chip texto="GRATIS" fondo={colores.verdeSuave} color={colores.verde} />
-            <T v="pequeno">Acceso completo</T>
+            <Chip texto={nombrePlan(cuenta.plan).toUpperCase()} fondo={pro ? colores.verdeSuave : colores.azulSuave} color={pro ? colores.verde : '#7FB0FF'} />
+            <T v="pequeno">{pro ? 'Gracias por apoyar CuotasApp' : 'Acceso completo durante el lanzamiento'}</T>
           </View>
         </View>
       </View>
+
+      {cuenta.estado !== 'no-disponible' && (
+        <Tarjeta style={{ marginBottom: espacio.l }}>
+          {cuenta.estado === 'dentro' ? (
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Icono nombre="correo" color={colores.verde} tam={22} />
+              <View style={{ flex: 1, marginLeft: espacio.m }}>
+                <T v="pequeno">Has entrado como</T>
+                <T style={{ color: colores.texto }} lineas={1}>{cuenta.sesion?.usuario.email}</T>
+              </View>
+              <Pressable onPress={() => cuenta.salir()} accessibilityRole="button" hitSlop={10}>
+                <T style={{ color: colores.azul }}>Salir</T>
+              </Pressable>
+            </View>
+          ) : (
+            <Pressable onPress={() => router.push('/entrar')} accessibilityRole="button" disabled={cuenta.estado === 'cargando'}
+              style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center' }, pressed && { opacity: 0.7 }]}>
+              <Icono nombre="correo" color={colores.azul} tam={22} />
+              <View style={{ flex: 1, marginLeft: espacio.m }}>
+                <T style={{ color: colores.texto, fontFamily: fuentes.media }}>Entrar con tu email</T>
+                <T v="pequeno">Para guardar tu plan PRO aunque cambies de móvil</T>
+              </View>
+              <Icono nombre="flecha" color={colores.texto3} tam={20} />
+            </Pressable>
+          )}
+          {cuenta.errorPlan && <T v="pequeno" style={{ marginTop: espacio.s, color: colores.ambar }}>{cuenta.errorPlan}</T>}
+        </Tarjeta>
+      )}
 
       <Tarjeta style={{ padding: 0 }}>
         <Opcion primera icono="historial" titulo="Estadísticas de los picks" a="/historial" />
         <Opcion icono="tarjeta" titulo="Planes y CuotasApp PRO" a="/pro" />
         <Opcion icono="campana" titulo="Notificaciones" a="/alertas" />
         <Opcion icono="escudo" titulo="Privacidad y datos">
-          <T>CuotasApp no te pide cuenta. En tu móvil guarda tu nombre (si lo pones), tus preferencias de alertas, que confirmaste ser mayor de edad y la última copia de los datos, para usarla sin conexión.</T>
+          <T>No necesitas cuenta para usar CuotasApp. En tu móvil guarda tu nombre (si lo pones), tus preferencias de alertas, que confirmaste ser mayor de edad y la última copia de los datos, para usarla sin conexión.</T>
           <T>Solo si activas las notificaciones, guardamos en nuestro servidor (Supabase, en la UE) la dirección de avisos de este móvil y tus preferencias de alertas, para saber qué avisarte. No incluye tu nombre ni tu teléfono. Al desactivarlas o borrar tus datos, se borran.</T>
+          <T>Si entras con tu email, guardamos en nuestro servidor tu email y tu plan (gratis o PRO), solo para tu cuenta. Puedes salir cuando quieras.</T>
           <T>La app no permite apostar ni enlaza a casas de apuestas.</T>
         </Opcion>
         <Opcion icono="ayuda" titulo="Ayuda y juego responsable">
@@ -112,7 +146,7 @@ export default function Perfil() {
         </T>
       </Pressable>
       {borrar === 'confirmar' && (
-        <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>Se borran tu nombre, tus alertas, la copia guardada y, si las tenías, las notificaciones. Los picks no se tocan.</T>
+        <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>Se borran tu nombre, tus alertas, la copia guardada, la sesión de tu cuenta y, si las tenías, las notificaciones. Los picks no se tocan.</T>
       )}
 
       <T v="pequeno" style={{ marginTop: espacio.l, textAlign: 'center' }}>CuotasApp {Constants.expoConfig?.version ?? ''} · +18</T>
