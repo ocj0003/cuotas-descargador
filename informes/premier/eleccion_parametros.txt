@@ -1,0 +1,15 @@
+=== VALIDACIÓN 2023/24 (elección de parámetros) ===
+Dixon-Coles xi=0.0003: log-loss 1X2 0.9434 | O/U 0.6771
+Dixon-Coles xi=0.0006: log-loss 1X2 0.9432 | O/U 0.6762
+Dixon-Coles xi=0.001: log-loss 1X2 0.9430 | O/U 0.6751
+Dixon-Coles xi=0.002: log-loss 1X2 0.9429 | O/U 0.6729
+Dixon-Coles xi=0.003: log-loss 1X2 0.9433 | O/U 0.6714
+Elo K=1: log-loss 1X2 0.9486 | Combinado 1X2 0.9448 | Combinado O/U 0.6718
+Elo K=2: log-loss 1X2 0.9559 | Combinado 1X2 0.9447 | Combinado O/U 0.6718
+Elo K=3: log-loss 1X2 0.9556 | Combinado 1X2 0.9453 | Combinado O/U 0.6718
+Elo K=5: log-loss 1X2 0.9517 | Combinado 1X2 0.9449 | Combinado O/U 0.6718
+Elo K=10: log-loss 1X2 0.9440 | Combinado 1X2 0.9436 | Combinado O/U 0.6718
+Actual: log-loss 1X2 0.9675 | O/U 0.6556
+Mercado bet365: 1X2 0.9092 | O/U 0.6480
+
+Elegidos: Dixon-Coles xi=0.002 · Elo K=10

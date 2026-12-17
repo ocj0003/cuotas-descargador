@@ -1,0 +1,33 @@
+                        modelo  partidos  logloss_1x2  brier_1x2  ece_1x2  partidos_ou  logloss_ou  ece_ou
+      Actual (Poisson + forma)       910       1.0264     0.6149   0.0248        910.0      0.6845  0.0294
+                   Dixon-Coles       910       1.0082     0.6038   0.0233        910.0      0.6943  0.0449
+                           Elo       910       1.0559     0.6342   0.0775          NaN         NaN     NaN
+Regresión logística (Elo + DC)       910       1.0238     0.6136   0.0353        910.0      0.6886  0.0422
+               Mercado: bet365       910       1.0023     0.6003   0.0237        910.0      0.6839  0.0332
+      Mercado: Pinnacle cierre       590       0.9739     0.5808   0.0211        587.0      0.6795  0.0170
+
+                        modelo       mercado     dif  ic_bajo  ic_alto
+                   Dixon-Coles           1X2 -0.0182  -0.0320  -0.0040
+                   Dixon-Coles Más/menos 2,5  0.0099  -0.0009   0.0211
+                           Elo           1X2  0.0295   0.0009   0.0586
+Regresión logística (Elo + DC)           1X2 -0.0026  -0.0217   0.0165
+Regresión logística (Elo + DC) Más/menos 2,5  0.0041  -0.0021   0.0106
+
+Actual (Poisson + forma)         picks 109  acierto 56.9%  prob media 62.4%  beneficio -0.77u  ROI -0.7% (IC95 -16.7 a +15.4)
+       {'1': {'picks': 2, 'acierto': np.float64(100.0), 'beneficio': 1.7}, '2': {'picks': 1, 'acierto': np.float64(100.0), 'beneficio': 0.9}, 'Menos 2,5': {'picks': 15, 'acierto': np.float64(73.3), 'beneficio': 5.08}, 'Más 2,5': {'picks': 91, 'acierto': np.float64(52.7), 'beneficio': -8.45}}
+Dixon-Coles                      picks 173  acierto 51.4%  prob media 64.1%  beneficio -19.97u  ROI -11.5% (IC95 -24.2 a +1.6)
+       {'1': {'picks': 22, 'acierto': np.float64(54.5), 'beneficio': -1.42}, '2': {'picks': 15, 'acierto': np.float64(40.0), 'beneficio': -5.14}, 'Menos 2,5': {'picks': 40, 'acierto': np.float64(45.0), 'beneficio': -8.13}, 'Más 2,5': {'picks': 96, 'acierto': np.float64(55.2), 'beneficio': -5.28}}
+Elo                              picks 112  acierto 44.6%  prob media 67.6%  beneficio -28.95u  ROI -25.8% (IC95 -41.2 a -10.3)
+       {'1': {'picks': 70, 'acierto': np.float64(42.9), 'beneficio': -19.94}, '2': {'picks': 42, 'acierto': np.float64(47.6), 'beneficio': -9.01}}
+Regresión logística (Elo + DC)   picks 173  acierto 48.0%  prob media 64.2%  beneficio -31.93u  ROI -18.5% (IC95 -31.1 a -6.4)
+       {'1': {'picks': 27, 'acierto': np.float64(40.7), 'beneficio': -8.93}, '2': {'picks': 23, 'acierto': np.float64(47.8), 'beneficio': -4.76}, 'Menos 2,5': {'picks': 4, 'acierto': np.float64(50.0), 'beneficio': -0.27}, 'Más 2,5': {'picks': 119, 'acierto': np.float64(49.6), 'beneficio': -17.97}}
+Sin modelo: {'apuestas': 924, 'roi': -10.532467532467532}
+
+temporada                       2024/25  2025/26  2026/27
+modelo                                                   
+Actual (Poisson + forma)         1.0032   1.0357   1.0617
+Dixon-Coles                      0.9755   1.0315   1.0323
+Elo                              1.0540   1.0592   1.0524
+Mercado: Pinnacle cierre         0.9664   0.9875      NaN
+Mercado: bet365                  0.9708   1.0185   1.0411
+Regresión logística (Elo + DC)   1.0119   1.0323   1.0326
