@@ -30,3 +30,19 @@ test('el enlace de pago lleva quién paga', () => {
     .toBe('https://buy.stripe.com/test_abc123?client_reference_id=11111111-2222-3333-4444-555555555555&prefilled_email=o%2Bx%40gmail.com');
   expect(urlPortal('https://billing.stripe.com/p/login/test_abc123', 'a@b.com')).toBe('https://billing.stripe.com/p/login/test_abc123?prefilled_email=a%40b.com');
 });
+
+import { ventajasDelPlan } from '../src/logica/planes';
+
+test('cada plan enseña lo suyo', () => {
+  const free = ventajasDelPlan('free');
+  const mensual = ventajasDelPlan('mensual');
+  const anual = ventajasDelPlan('anual');
+  expect(free.some((v) => !v.incluido)).toBe(true);               // Free tiene cosas que no incluye
+  expect(mensual.every((v) => v.incluido)).toBe(true);            // PRO lo incluye todo
+  expect(anual.every((v) => v.incluido)).toBe(true);
+  expect(free.map((v) => v.texto)).not.toEqual(mensual.map((v) => v.texto));
+  expect(mensual.map((v) => v.texto)).not.toEqual(anual.map((v) => v.texto));
+  expect(anual.some((v) => v.texto === 'Ahorras 29,89 € al año (−25 %)')).toBe(true); // 119,88 − 89,99
+  // lo que Free no tiene, PRO sí
+  for (const v of free.filter((x) => !x.incluido)) expect(mensual.some((m) => m.texto === v.texto)).toBe(true);
+});

@@ -12,7 +12,7 @@ import { nombrePlan } from '../logica/cuenta';
 import { numero } from '../logica/formato';
 import { fecha } from '../logica/formato';
 import {
-  ahorroAnual, enlacePagoValido, enlacePortalValido, esPrueba, PLANES, precioMensual, urlPago, urlPortal, VENTAJAS_PRO, type Plan,
+  ahorroAnual, enlacePagoValido, enlacePortalValido, esPrueba, PLANES, precioMensual, urlPago, urlPortal, ventajasDelPlan, type Plan,
 } from '../logica/planes';
 import { colores, espacio, fuentes, radio } from '../tema';
 
@@ -105,12 +105,16 @@ export default function Pro() {
       </View>
 
       <View style={{ marginTop: espacio.xl, gap: espacio.m }}>
-        {VENTAJAS_PRO.map((v) => (
-          <View key={v} style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: colores.verde, alignItems: 'center', justifyContent: 'center' }}>
-              <Icono nombre="check" color="#04140D" tam={16} />
+        <T v="etiqueta" style={{ color: colores.texto2 }}>{elegido === 'free' ? 'INCLUIDO EN FREE' : elegido === 'anual' ? 'INCLUIDO EN PRO ANUAL' : 'INCLUIDO EN PRO MENSUAL'}</T>
+        {ventajasDelPlan(elegido).map((v) => (
+          <View key={v.texto} style={{ flexDirection: 'row', alignItems: 'center' }}
+            accessible accessibilityLabel={`${v.incluido ? 'Incluido' : 'No incluido'}: ${v.texto}`}>
+            <View style={{ width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
+              backgroundColor: v.incluido ? colores.verde : colores.superficie2, borderWidth: v.incluido ? 0 : 1, borderColor: colores.borde }}>
+              <Icono nombre={v.incluido ? 'check' : 'cruz'} color={v.incluido ? '#04140D' : colores.texto3} tam={14} />
             </View>
-            <T style={{ marginLeft: espacio.m, color: colores.texto, fontSize: 16 }}>{v}</T>
+            <T style={{ flex: 1, marginLeft: espacio.m, fontSize: 16, color: v.incluido ? colores.texto : colores.texto3,
+              textDecorationLine: v.incluido ? 'none' : 'line-through' }}>{v.texto}</T>
           </View>
         ))}
       </View>

@@ -22,14 +22,44 @@ export function ahorroAnual(mensual: Plan, anual: Plan): number {
   return Math.round((1 - anual.precio / (mensual.precio * 12)) * 100);
 }
 
-/** Qué incluirá PRO (lo que hoy ya es gratis para todos durante el lanzamiento). */
-export const VENTAJAS_PRO = [
-  'Todos los picks de la jornada',
-  'Probabilidades y valor de cada apuesta',
-  'Comparador de equipos y estadísticas',
-  'Historial completo de picks',
-  'Alertas de cambios de cuota',
-];
+/** Una línea de la lista de un plan: lo que incluye (✓) o lo que no (✗). */
+export interface Ventaja {
+  texto: string;
+  incluido: boolean;
+}
+
+/** Lo que tiene cada plan. Free deja ver lo básico; PRO lo desbloquea todo. */
+export function ventajasDelPlan(clave: Plan['clave']): Ventaja[] {
+  const pro: Ventaja[] = [
+    { texto: 'Todos los picks de la jornada', incluido: true },
+    { texto: 'Probabilidades y valor de cada apuesta', incluido: true },
+    { texto: 'Comparador de equipos y estadísticas', incluido: true },
+    { texto: 'Alertas de cambios de cuota', incluido: true },
+    { texto: 'Historial completo de picks', incluido: true },
+  ];
+  if (clave === 'free') {
+    return [
+      { texto: '1 pick destacado por jornada', incluido: true },
+      { texto: 'Mejores cuotas de LaLiga (bet365, Winamax y Betway)', incluido: true },
+      { texto: 'Resultados de los picks', incluido: true },
+      { texto: 'Todos los picks de la jornada', incluido: false },
+      { texto: 'Probabilidades y valor de cada apuesta', incluido: false },
+      { texto: 'Comparador de equipos y estadísticas', incluido: false },
+      { texto: 'Alertas de cambios de cuota', incluido: false },
+    ];
+  }
+  const mensual = PLANES.find((p) => p.clave === 'mensual')!;
+  const anual = PLANES.find((p) => p.clave === 'anual')!;
+  if (clave === 'anual') {
+    const ahorro = Math.round((mensual.precio * 12 - anual.precio) * 100) / 100;
+    return [
+      ...pro,
+      { texto: `Ahorras ${ahorro.toFixed(2).replace('.', ',')} € al año (−${ahorroAnual(mensual, anual)} %)`, incluido: true },
+      { texto: 'Un solo pago al año', incluido: true },
+    ];
+  }
+  return [...pro, { texto: 'Pago mes a mes, cancela cuando quieras', incluido: true }];
+}
 
 /**
  * Pagos con Stripe (enlaces de pago, sin servidor propio).
