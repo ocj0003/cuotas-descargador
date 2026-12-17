@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 from evaluar import por_temporada, VALIDACION, PRUEBA, XIS, KS
 
-from evaluar import AQUI
-d = pd.read_pickle(AQUI / "predicciones.pkl").reset_index(drop=True)
+from evaluar import AQUI, SUFIJO
+d = pd.read_pickle(AQUI / f"predicciones{SUFIJO}.pkl").reset_index(drop=True)
 EPS = 1e-12
 
 

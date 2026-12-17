@@ -7,6 +7,7 @@ Cada predicción usa solo partidos jugados antes de ese partido (o de su jornada
 """
 import json
 import math
+import os
 import sys
 from datetime import date, timedelta
 
@@ -27,7 +28,13 @@ ARCHIVOS = {"2022/23": "2223.csv", "2023/24": "2324.csv", "2024/25": "2425.csv",
             "2025/26": "2526.csv", "2026/27": "2627.csv"}
 VALIDACION = ["2023/24"]
 PRUEBA = ["2024/25", "2025/26", "2026/27"]
-CARPETA = AQUI / "datos"
+# Liga que se prueba: LIGA=premier usa los CSV de la Premier (validacion/datos_premier).
+# Sin LIGA se prueba LaLiga, como siempre. Los parámetros de los modelos NO cambian.
+LIGA = os.environ.get("LIGA", "laliga")
+if LIGA not in ("laliga", "premier"):
+    raise SystemExit(f"LIGA desconocida: {LIGA}")
+SUFIJO = "" if LIGA == "laliga" else f"_{LIGA}"
+CARPETA = AQUI / ("datos" if LIGA == "laliga" else f"datos_{LIGA}")
 
 # ---------------------------------------------------------------------
 #  Datos
@@ -161,5 +168,5 @@ def por_temporada(d, columnas_x, nombre, multinomial=True):
 
 if __name__ == "__main__":
     d = predecir(XIS, KS)
-    d.to_pickle(AQUI / "predicciones.pkl")
+    d.to_pickle(AQUI / f"predicciones{SUFIJO}.pkl")
     print(len(d), "partidos con predicción;", d.groupby("temporada").size().to_dict())

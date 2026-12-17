@@ -145,8 +145,9 @@ for r in t.itertuples():
             todo.append(c - 1 if gana(r) else -1.0)
 res["sin_modelo"] = {"apuestas": len(todo), "roi": float(np.mean(todo) * 100)}
 
-from evaluar import AQUI
-json.dump(res, open(AQUI / "resultados.json", "w"), ensure_ascii=False, indent=1, default=float)
+from evaluar import AQUI, LIGA, SUFIJO
+res["liga"] = LIGA
+json.dump(res, open(AQUI / f"resultados{SUFIJO}.json", "w"), ensure_ascii=False, indent=1, default=float)
 pd.set_option("display.width", 200)
 print(pd.DataFrame(res["precision"]).round(4).to_string(index=False))
 print()
