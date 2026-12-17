@@ -1,4 +1,4 @@
-/** Identidad visual de CuotasApp: oscuro premium, azul eléctrico para navegar y verde para lo positivo. */
+/** Identidad visual de CuotaClara: oscuro premium, azul eléctrico para navegar y verde para lo positivo. */
 export const colores = {
   fondo: '#070B16',
   superficie: '#0F1626',

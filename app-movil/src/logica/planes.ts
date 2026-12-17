@@ -1,4 +1,4 @@
-/** Planes de CuotasApp. Los precios son los previstos; todavía no se cobra nada. */
+/** Planes de CuotaClara. Los precios son los previstos; todavía no se cobra nada. */
 export interface Plan {
   clave: 'free' | 'mensual' | 'anual';
   nombre: string;

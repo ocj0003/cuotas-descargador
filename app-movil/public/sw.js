@@ -1,4 +1,4 @@
-/* CuotasApp: recibe los avisos (Web Push) y los enseña. No guarda nada en caché. */
+/* CuotaClara: recibe los avisos (Web Push) y los enseña. No guarda nada en caché. */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 
@@ -6,7 +6,7 @@ self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
   var base = self.registration.scope;
-  e.waitUntil(self.registration.showNotification(d.title || 'CuotasApp', {
+  e.waitUntil(self.registration.showNotification(d.title || 'CuotaClara', {
     body: d.body || '',
     icon: base + 'apple-touch-icon.png',
     tag: 'cuotasapp',

@@ -1,4 +1,4 @@
-"""Publicador del historial inalterable de CuotasApp (Supabase).
+"""Publicador del historial inalterable de CuotaClara (Supabase).
 
 Después de que el programa de Rust calcule los picks (cuotas.json):
   1. guarda los picks nuevos en Supabase, antes de que empiecen sus partidos;

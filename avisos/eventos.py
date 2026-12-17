@@ -121,4 +121,4 @@ def mensaje(eventos, base_url: str) -> dict:
         e = eventos[0]
         return {"title": e["titulo"], "body": e["cuerpo"], "url": base_url + e["url"]}
     lineas = [e["titulo"] for e in eventos[:3]] + ([f"y {len(eventos) - 3} más"] if len(eventos) > 3 else [])
-    return {"title": f"CuotasApp: {len(eventos)} alertas nuevas", "body": "\n".join(lineas), "url": base_url + "/alertas"}
+    return {"title": f"CuotaClara: {len(eventos)} alertas nuevas", "body": "\n".join(lineas), "url": base_url + "/alertas"}

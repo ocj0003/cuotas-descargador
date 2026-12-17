@@ -20,7 +20,7 @@ const ORO = '#F5C542';
 const TEXTO_AVISOS: Record<EstadoAvisos, string> = {
   activo: 'Te avisaremos al móvil de lo que elijas abajo.',
   apagado: 'Actívalas para recibir avisos en el móvil.',
-  denegado: 'Las has bloqueado. Actívalas en Ajustes del iPhone → Notificaciones → CuotasApp.',
+  denegado: 'Las has bloqueado. Actívalas en Ajustes del iPhone → Notificaciones → CuotaClara.',
   instalar: 'Para recibir avisos, añade la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde el icono.',
   'no-soportado': 'Este navegador no permite avisos. En el iPhone, usa la app desde el icono de la pantalla de inicio.',
   'sin-configurar': 'Los avisos todavía no están configurados en el servidor.',

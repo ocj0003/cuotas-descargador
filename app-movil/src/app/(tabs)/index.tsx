@@ -202,7 +202,7 @@ export default function Inicio() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
         <Image source={require('../../../assets/icon.png')} style={{ width: 34, height: 34, borderRadius: 9 }} accessibilityIgnoresInvertColors />
         <View style={{ flex: 1 }}>
-          <T style={{ fontFamily: fuentes.negrita, fontSize: 19, color: colores.texto }}>CuotasApp</T>
+          <T style={{ fontFamily: fuentes.negrita, fontSize: 19, color: colores.texto }}>CuotaClara</T>
           {datos.actualizado && <T v="pequeno" style={{ fontSize: 11 }} lineas={1}>Cuotas actualizadas {fechaHoraCompleta(datos.actualizado).slice(0, 5)} · {fechaHoraCompleta(datos.actualizado).slice(11, 16)}</T>}
         </View>
         <Pressable onPress={() => router.navigate('/alertas')} accessibilityRole="button" accessibilityLabel="Alertas"

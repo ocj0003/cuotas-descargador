@@ -73,7 +73,7 @@ def test_mensaje_uno_o_resumen():
     e = {"titulo": "T", "cuerpo": "C", "url": "/pick/1"}
     assert ev.mensaje([e], "https://x") == {"title": "T", "body": "C", "url": "https://x/pick/1"}
     m = ev.mensaje([{**e, "titulo": f"T{i}"} for i in range(5)], "https://x")
-    assert m["title"] == "CuotasApp: 5 alertas nuevas" and m["body"].endswith("y 2 más") and m["url"] == "https://x/alertas"
+    assert m["title"] == "CuotaClara: 5 alertas nuevas" and m["body"].endswith("y 2 más") and m["url"] == "https://x/alertas"
 
 
 def test_solo_servicios_de_avisos_conocidos():

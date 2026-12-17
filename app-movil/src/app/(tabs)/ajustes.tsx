@@ -80,7 +80,7 @@ export default function Perfil() {
           {perfil.desde && <T v="pequeno" style={{ marginTop: 2 }}>Usuario desde {mesAnio(perfil.desde)}</T>}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: espacio.s, marginTop: espacio.s }}>
             <Chip texto={nombrePlan(cuenta.plan).toUpperCase()} fondo={pro ? colores.verdeSuave : colores.azulSuave} color={pro ? colores.verde : '#7FB0FF'} />
-            <T v="pequeno">{pro ? 'Gracias por apoyar CuotasApp' : 'Acceso completo durante el lanzamiento'}</T>
+            <T v="pequeno">{pro ? 'Gracias por apoyar CuotaClara' : 'Acceso completo durante el lanzamiento'}</T>
           </View>
         </View>
       </View>
@@ -115,10 +115,10 @@ export default function Perfil() {
 
       <Tarjeta style={{ padding: 0 }}>
         <Opcion primera icono="historial" titulo="Estadísticas de los picks" a="/estadisticas" />
-        <Opcion icono="tarjeta" titulo="Planes y CuotasApp PRO" a="/pro" />
+        <Opcion icono="tarjeta" titulo="Planes y CuotaClara PRO" a="/pro" />
         <Opcion icono="campana" titulo="Notificaciones" a="/alertas" />
         <Opcion icono="escudo" titulo="Privacidad y datos">
-          <T>No necesitas cuenta para usar CuotasApp. En tu móvil guarda tu nombre (si lo pones), tus preferencias de alertas, que confirmaste ser mayor de edad y la última copia de los datos, para usarla sin conexión.</T>
+          <T>No necesitas cuenta para usar CuotaClara. En tu móvil guarda tu nombre (si lo pones), tus preferencias de alertas, que confirmaste ser mayor de edad y la última copia de los datos, para usarla sin conexión.</T>
           <T>Solo si activas las notificaciones, guardamos en nuestro servidor (Supabase, en la UE) la dirección de avisos de este móvil y tus preferencias de alertas, para saber qué avisarte. No incluye tu nombre ni tu teléfono. Al desactivarlas o borrar tus datos, se borran.</T>
           <T>Si entras con tu email, guardamos en nuestro servidor tu email y tu plan (gratis o PRO), solo para tu cuenta. Puedes salir cuando quieras.</T>
           <T>La app no permite apostar ni enlaza a casas de apuestas.</T>
@@ -128,7 +128,7 @@ export default function Perfil() {
           <T>Si el juego te preocupa a ti o a alguien cercano, busca ayuda.</T>
           <Enlace texto="jugarbien.es · Dirección General de Ordenación del Juego" url="https://www.jugarbien.es" />
         </Opcion>
-        <Opcion icono="info" titulo="Sobre CuotasApp">
+        <Opcion icono="info" titulo="Sobre CuotaClara">
           <T>Para cada partido, un modelo estadístico calcula lo que se espera de cada equipo (goles, córners, tarjetas, paradas) según cómo juega en casa y fuera y su forma reciente.</T>
           <T>Con eso calcula la probabilidad de cada apuesta y la compara con la mejor cuota de bet365, Winamax y Betway. Un pick es la apuesta en la que el modelo ve más probabilidad de la que paga la casa ("valor"), con cuota entre 1,55 y 1,90.</T>
           <T>Los modelos se han probado con tres temporadas de LaLiga. Ninguno adivina mejor que las casas de apuestas, y el beneficio de los picks todavía no está demostrado: tómalos como información, nunca como algo seguro.</T>
@@ -146,7 +146,7 @@ export default function Perfil() {
         <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>Se borran tu nombre, tus alertas, la copia guardada, la sesión de tu cuenta y, si las tenías, las notificaciones. Los picks no se tocan.</T>
       )}
 
-      <T v="pequeno" style={{ marginTop: espacio.l, textAlign: 'center' }}>CuotasApp {Constants.expoConfig?.version ?? ''} · +18</T>
+      <T v="pequeno" style={{ marginTop: espacio.l, textAlign: 'center' }}>CuotaClara {Constants.expoConfig?.version ?? ''} · +18</T>
     </Pantalla>
   );
 }

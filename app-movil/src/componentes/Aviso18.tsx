@@ -28,7 +28,7 @@ export function Aviso18({ children }: { children: ReactNode }) {
         {estado === 'preguntar' ? (
           <>
             <T style={{ marginTop: espacio.m }}>
-              CuotasApp muestra análisis estadísticos y cuotas de apuestas deportivas con fines informativos. No permite apostar.
+              CuotaClara muestra análisis estadísticos y cuotas de apuestas deportivas con fines informativos. No permite apostar.
             </T>
             <View style={{ marginTop: espacio.xl, gap: espacio.m }}>
               <Boton texto="Soy mayor de 18 años" alPulsar={() => { setEstado('si'); AsyncStorage.setItem(CLAVE, '1').catch(() => {}); }} />

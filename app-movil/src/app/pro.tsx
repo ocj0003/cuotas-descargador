@@ -1,4 +1,4 @@
-/** CuotasApp PRO: los planes y tu plan actual. Durante el lanzamiento todo es gratis y no se cobra nada. */
+/** CuotaClara PRO: los planes y tu plan actual. Durante el lanzamiento todo es gratis y no se cobra nada. */
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { Image, Linking, Pressable, View } from 'react-native';
@@ -16,12 +16,12 @@ import {
 } from '../logica/planes';
 import { colores, espacio, fuentes, radio } from '../tema';
 
-/** El logo de CuotasApp con un halo verde suave detrás. */
+/** El logo de CuotaClara con un halo verde suave detrás. */
 function Logo() {
   return (
     <View style={{ width: 150, height: 130, alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ position: 'absolute', width: 130, height: 130, borderRadius: 65, backgroundColor: colores.verde, opacity: 0.12 }} />
-      <Image source={require('../../assets/icon.png')} accessibilityLabel="Logo de CuotasApp"
+      <Image source={require('../../assets/icon.png')} accessibilityLabel="Logo de CuotaClara"
         style={{ width: 96, height: 96, borderRadius: 22, borderWidth: 1, borderColor: colores.borde }} accessibilityIgnoresInvertColors />
     </View>
   );
@@ -93,7 +93,7 @@ export default function Pro() {
       <BotonVolver />
       <View style={{ alignItems: 'center' }}>
         <Logo />
-        <T v="titulo" style={{ marginTop: espacio.m, textAlign: 'center' }}>CuotasApp PRO</T>
+        <T v="titulo" style={{ marginTop: espacio.m, textAlign: 'center' }}>CuotaClara PRO</T>
         <T style={{ marginTop: espacio.xs, textAlign: 'center' }}>Lleva tu análisis al siguiente nivel</T>
       </View>
 

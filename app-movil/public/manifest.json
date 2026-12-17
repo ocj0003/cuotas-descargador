@@ -1,6 +1,6 @@
 {
-  "name": "CuotasApp",
-  "short_name": "CuotasApp",
+  "name": "CuotaClara",
+  "short_name": "CuotaClara",
   "description": "Análisis de cuotas y picks de LaLiga. +18.",
   "lang": "es",
   "start_url": "/cuotas-descargador/",
