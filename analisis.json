@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T14:27:41+00:00",
+ "generado": "2026-12-17T19:56:04+00:00",
  "modelo": {
   "nombre": "Dixon-Coles",
   "version": "dc-v1",
@@ -11,6 +11,12 @@
  "datos_hasta": "2026-12-14",
  "temporada": "2026/27",
  "partidos": [
+  {
+   "fecha": "2026-12-19T12:30:00.000Z",
+   "local": "Brentford",
+   "visitante": "Newcastle United",
+   "disponible": false
+  },
   {
    "fecha": "2026-12-19T13:00:00.000Z",
    "local": "Sevilla",
@@ -38,6 +44,24 @@
      "prob": 7.3
     }
    ]
+  },
+  {
+   "fecha": "2026-12-19T15:00:00.000Z",
+   "local": "Bournemouth",
+   "visitante": "Coventry City",
+   "disponible": false
+  },
+  {
+   "fecha": "2026-12-19T15:00:00.000Z",
+   "local": "Leeds United",
+   "visitante": "Fulham",
+   "disponible": false
+  },
+  {
+   "fecha": "2026-12-19T15:00:00.000Z",
+   "local": "Manchester City",
+   "visitante": "Hull City",
+   "disponible": false
   },
   {
    "fecha": "2026-12-19T15:15:00.000Z",
@@ -96,6 +120,12 @@
    ]
   },
   {
+   "fecha": "2026-12-19T17:30:00.000Z",
+   "local": "Liverpool",
+   "visitante": "Tottenham Hotspur",
+   "disponible": false
+  },
+  {
    "fecha": "2026-12-19T20:00:00.000Z",
    "local": "Barcelona",
    "visitante": "Real Sociedad",
@@ -152,6 +182,24 @@
    ]
   },
   {
+   "fecha": "2026-12-20T14:00:00.000Z",
+   "local": "Brighton & Hove Albion",
+   "visitante": "Ipswich Town",
+   "disponible": false
+  },
+  {
+   "fecha": "2026-12-20T14:00:00.000Z",
+   "local": "Nottingham Forest",
+   "visitante": "Everton",
+   "disponible": false
+  },
+  {
+   "fecha": "2026-12-20T14:00:00.000Z",
+   "local": "Sunderland",
+   "visitante": "Crystal Palace",
+   "disponible": false
+  },
+  {
    "fecha": "2026-12-20T15:15:00.000Z",
    "local": "Celta de Vigo",
    "visitante": "Atlético de Madrid",
@@ -178,6 +226,12 @@
      "prob": 8.6
     }
    ]
+  },
+  {
+   "fecha": "2026-12-20T16:30:00.000Z",
+   "local": "Arsenal",
+   "visitante": "Manchester United",
+   "disponible": false
   },
   {
    "fecha": "2026-12-20T17:30:00.000Z",
@@ -290,6 +344,12 @@
      "prob": 8.3
     }
    ]
+  },
+  {
+   "fecha": "2026-12-21T20:00:00.000Z",
+   "local": "Chelsea",
+   "visitante": "Aston Villa",
+   "disponible": false
   }
  ],
  "equipos": [
@@ -1875,9 +1935,33 @@
   }
  ],
  "movimientos": {
-  "actualizado": "2026-12-17T14:27:30+00:00",
+  "actualizado": "2026-12-17T19:55:49+00:00",
   "destacado_pct": 5.0,
   "partidos": [
+   {
+    "fecha": "2026-12-19T12:30:00.000Z",
+    "local": "Brentford",
+    "visitante": "Newcastle United",
+    "primera": {
+     "1": 1.91,
+     "X": 3.8,
+     "2": 3.6
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.91,
+     "X": 3.8,
+     "2": 3.6
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
    {
     "fecha": "2026-12-19T13:00:00.000Z",
     "local": "Sevilla",
@@ -1889,22 +1973,94 @@
     },
     "primera_t": "2026-12-15T14:33:57+00:00",
     "actual": {
+     "1": 1.55,
+     "X": 4.7,
+     "2": 5.25
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": {
      "1": 1.5,
      "X": 4.75,
      "2": 5.5
     },
-    "actual_desde": "2026-12-16T14:30:40+00:00",
-    "anterior": {
-     "1": 1.5,
-     "X": 4.7,
-     "2": 5.75
+    "cambio_pct": {
+     "1": 3.3,
+     "X": 0.0,
+     "2": -8.7
     },
+    "cambios": 2
+   },
+   {
+    "fecha": "2026-12-19T15:00:00.000Z",
+    "local": "Bournemouth",
+    "visitante": "Coventry City",
+    "primera": {
+     "1": 1.375,
+     "X": 5.0,
+     "2": 7.5
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.375,
+     "X": 5.0,
+     "2": 7.5
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 1.1,
-     "2": -4.3
+     "X": 0.0,
+     "2": 0.0
     },
-    "cambios": 1
+    "cambios": 0
+   },
+   {
+    "fecha": "2026-12-19T15:00:00.000Z",
+    "local": "Leeds United",
+    "visitante": "Fulham",
+    "primera": {
+     "1": 1.8,
+     "X": 3.7,
+     "2": 4.33
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.8,
+     "X": 3.7,
+     "2": 4.33
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
+    "fecha": "2026-12-19T15:00:00.000Z",
+    "local": "Manchester City",
+    "visitante": "Hull City",
+    "primera": {
+     "1": 1.24,
+     "X": 7.0,
+     "2": 9.0
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.24,
+     "X": 7.0,
+     "2": 9.0
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
    },
    {
     "fecha": "2026-12-19T15:15:00.000Z",
@@ -1917,22 +2073,22 @@
     },
     "primera_t": "2026-12-15T14:33:57+00:00",
     "actual": {
+     "1": 2.15,
+     "X": 3.3,
+     "2": 3.5
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": {
      "1": 2.1,
      "X": 3.3,
      "2": 3.5
     },
-    "actual_desde": "2026-12-16T14:30:40+00:00",
-    "anterior": {
-     "1": 2.1,
-     "X": 3.4,
-     "2": 3.3
-    },
     "cambio_pct": {
-     "1": 0.0,
+     "1": 2.4,
      "X": -2.9,
      "2": 6.1
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2026-12-19T17:30:00.000Z",
@@ -1945,22 +2101,46 @@
     },
     "primera_t": "2026-12-15T14:33:57+00:00",
     "actual": {
+     "1": 3.2,
+     "X": 3.6,
+     "2": 2.15
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": {
      "1": 3.1,
      "X": 3.6,
      "2": 2.2
     },
-    "actual_desde": "2026-12-16T14:30:40+00:00",
-    "anterior": {
-     "1": 3.0,
-     "X": 3.55,
-     "2": 2.2
-    },
     "cambio_pct": {
-     "1": 3.3,
+     "1": 6.7,
      "X": 1.4,
+     "2": -2.3
+    },
+    "cambios": 2
+   },
+   {
+    "fecha": "2026-12-19T17:30:00.000Z",
+    "local": "Liverpool",
+    "visitante": "Tottenham Hotspur",
+    "primera": {
+     "1": 1.833,
+     "X": 3.9,
+     "2": 4.1
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.833,
+     "X": 3.9,
+     "2": 4.1
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
      "2": 0.0
     },
-    "cambios": 1
+    "cambios": 0
    },
    {
     "fecha": "2026-12-19T20:00:00.000Z",
@@ -2019,6 +2199,78 @@
     "cambios": 4
    },
    {
+    "fecha": "2026-12-20T14:00:00.000Z",
+    "local": "Brighton & Hove Albion",
+    "visitante": "Ipswich Town",
+    "primera": {
+     "1": 1.29,
+     "X": 5.75,
+     "2": 9.0
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.29,
+     "X": 5.75,
+     "2": 9.0
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
+    "fecha": "2026-12-20T14:00:00.000Z",
+    "local": "Nottingham Forest",
+    "visitante": "Everton",
+    "primera": {
+     "1": 2.1,
+     "X": 3.3,
+     "2": 3.5
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 2.1,
+     "X": 3.3,
+     "2": 3.5
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
+    "fecha": "2026-12-20T14:00:00.000Z",
+    "local": "Sunderland",
+    "visitante": "Crystal Palace",
+    "primera": {
+     "1": 2.3,
+     "X": 3.3,
+     "2": 3.25
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 2.3,
+     "X": 3.3,
+     "2": 3.25
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
     "fecha": "2026-12-20T15:15:00.000Z",
     "local": "Celta de Vigo",
     "visitante": "Atlético de Madrid",
@@ -2047,6 +2299,30 @@
     "cambios": 2
    },
    {
+    "fecha": "2026-12-20T16:30:00.000Z",
+    "local": "Arsenal",
+    "visitante": "Manchester United",
+    "primera": {
+     "1": 1.35,
+     "X": 5.5,
+     "2": 7.0
+    },
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.35,
+     "X": 5.5,
+     "2": 7.0
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
     "fecha": "2026-12-20T17:30:00.000Z",
     "local": "Alavés",
     "visitante": "Elche",
@@ -2057,22 +2333,22 @@
     },
     "primera_t": "2026-12-15T14:33:57+00:00",
     "actual": {
+     "1": 1.775,
+     "X": 3.7,
+     "2": 4.5
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": {
      "1": 1.8,
      "X": 3.7,
      "2": 4.5
     },
-    "actual_desde": "2026-12-17T14:27:30+00:00",
-    "anterior": {
-     "1": 1.75,
-     "X": 3.75,
-     "2": 4.75
-    },
     "cambio_pct": {
-     "1": 2.9,
+     "1": 1.4,
      "X": 2.8,
      "2": 0.0
     },
-    "cambios": 2
+    "cambios": 3
    },
    {
     "fecha": "2026-12-20T17:30:00.000Z",
@@ -2113,22 +2389,22 @@
     },
     "primera_t": "2026-12-15T14:33:57+00:00",
     "actual": {
+     "1": 10.0,
+     "X": 7.0,
+     "2": 1.23
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": {
      "1": 11.0,
      "X": 7.0,
      "2": 1.23
     },
-    "actual_desde": "2026-12-17T14:27:30+00:00",
-    "anterior": {
-     "1": 9.5,
-     "X": 7.0,
-     "2": 1.25
-    },
     "cambio_pct": {
-     "1": 29.4,
+     "1": 17.6,
      "X": 12.0,
      "2": -3.1
     },
-    "cambios": 3
+    "cambios": 4
    },
    {
     "fecha": "2026-12-21T20:00:00.000Z",
@@ -2141,22 +2417,46 @@
     },
     "primera_t": "2026-12-15T14:33:57+00:00",
     "actual": {
+     "1": 1.9,
+     "X": 3.8,
+     "2": 3.7
+    },
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": {
      "1": 1.95,
      "X": 3.8,
      "2": 3.6
     },
-    "actual_desde": "2026-12-16T14:30:40+00:00",
-    "anterior": {
+    "cambio_pct": {
+     "1": -3.1,
+     "X": 4.1,
+     "2": 8.8
+    },
+    "cambios": 2
+   },
+   {
+    "fecha": "2026-12-21T20:00:00.000Z",
+    "local": "Chelsea",
+    "visitante": "Aston Villa",
+    "primera": {
      "1": 1.96,
-     "X": 3.65,
+     "X": 3.8,
      "2": 3.4
     },
-    "cambio_pct": {
-     "1": -0.5,
-     "X": 4.1,
-     "2": 5.9
+    "primera_t": "2026-12-17T19:55:49+00:00",
+    "actual": {
+     "1": 1.96,
+     "X": 3.8,
+     "2": 3.4
     },
-    "cambios": 1
+    "actual_desde": "2026-12-17T19:55:49+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
    }
   ],
   "picks": {
@@ -2165,7 +2465,7 @@
     "casa": "Betway"
    },
    "id1000000872478798|Osasuna o empate": {
-    "cuota": 1.65,
+    "cuota": 1.7,
     "casa": "Betway"
    },
    "id1000000872478802|Sevilla: menos de 2,5 goles": {
