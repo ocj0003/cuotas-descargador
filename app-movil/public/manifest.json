@@ -1,0 +1,12 @@
+{
+  "name": "CuotasApp",
+  "short_name": "CuotasApp",
+  "description": "Análisis de cuotas y picks de LaLiga. +18.",
+  "lang": "es",
+  "start_url": "/cuotas-descargador/",
+  "scope": "/cuotas-descargador/",
+  "display": "standalone",
+  "background_color": "#070B16",
+  "theme_color": "#070B16",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }]
+}

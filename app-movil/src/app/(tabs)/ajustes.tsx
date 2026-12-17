@@ -7,6 +7,8 @@ import { Linking, Platform, Pressable, TextInput, View } from 'react-native';
 import { Chip, T, Tarjeta } from '../../componentes/Base';
 import { Icono, type NombreIcono } from '../../componentes/Icono';
 import { Pantalla } from '../../componentes/Pantalla';
+import { desactivarAvisos } from '../../datos/avisos';
+import { CONFIG } from '../../datos/DatosContext';
 import { borrarDatosLocales, usePerfil } from '../../datos/perfil';
 import { iniciales, mesAnio } from '../../logica/formato';
 import { colores, espacio, fuentes, radio } from '../../tema';
@@ -44,6 +46,7 @@ export default function Perfil() {
 
   const borrarTodo = async () => {
     if (borrar !== 'confirmar') return setBorrar('confirmar');
+    if (CONFIG) await desactivarAvisos(CONFIG).catch(() => undefined);
     await borrarDatosLocales().catch(() => undefined);
     setBorrar('hecho');
     if (Platform.OS === 'web' && typeof window !== 'undefined') window.location.reload();
@@ -82,7 +85,8 @@ export default function Perfil() {
         <Opcion icono="tarjeta" titulo="Planes y CuotasApp PRO" a="/pro" />
         <Opcion icono="campana" titulo="Notificaciones" a="/alertas" />
         <Opcion icono="escudo" titulo="Privacidad y datos">
-          <T>CuotasApp no te pide cuenta ni envía tus datos a ningún sitio. En tu móvil solo guarda tu nombre (si lo pones), tus preferencias de alertas, que confirmaste ser mayor de edad y la última copia de los datos, para usarla sin conexión.</T>
+          <T>CuotasApp no te pide cuenta. En tu móvil guarda tu nombre (si lo pones), tus preferencias de alertas, que confirmaste ser mayor de edad y la última copia de los datos, para usarla sin conexión.</T>
+          <T>Solo si activas las notificaciones, guardamos en nuestro servidor (Supabase, en la UE) la dirección de avisos de este móvil y tus preferencias de alertas, para saber qué avisarte. No incluye tu nombre ni tu teléfono. Al desactivarlas o borrar tus datos, se borran.</T>
           <T>La app no permite apostar ni enlaza a casas de apuestas.</T>
         </Opcion>
         <Opcion icono="ayuda" titulo="Ayuda y juego responsable">
@@ -108,7 +112,7 @@ export default function Perfil() {
         </T>
       </Pressable>
       {borrar === 'confirmar' && (
-        <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>Se borran tu nombre, tus alertas y la copia guardada. Los picks no se tocan.</T>
+        <T v="pequeno" style={{ marginTop: espacio.s, textAlign: 'center' }}>Se borran tu nombre, tus alertas, la copia guardada y, si las tenías, las notificaciones. Los picks no se tocan.</T>
       )}
 
       <T v="pequeno" style={{ marginTop: espacio.l, textAlign: 'center' }}>CuotasApp {Constants.expoConfig?.version ?? ''} · +18</T>

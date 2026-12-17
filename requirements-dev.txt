@@ -1,6 +1,8 @@
 # El motor y el publicador no necesitan librerías externas (solo Python 3.11 o más nuevo).
 # El análisis (Dixon-Coles) necesita numpy y scipy: requirements-analisis.txt
+# Los avisos en el móvil necesitan pywebpush: requirements-avisos.txt
 # Para ejecutar las pruebas:
 -r requirements-analisis.txt
+-r requirements-avisos.txt
 pytest==8.3.4
 psycopg[binary]==3.3.10

@@ -8,7 +8,7 @@ import type { Datos } from './tipos';
 const CLAVE_CACHE = 'cuotasapp:datos:v1';
 
 export const MODO_DEMO = process.env.EXPO_PUBLIC_MODO_DEMO === '1';
-const CONFIG: Config | null =
+export const CONFIG: Config | null =
   process.env.EXPO_PUBLIC_SUPABASE_URL && process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
     ? { supabaseUrl: process.env.EXPO_PUBLIC_SUPABASE_URL, clavePublica: process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }
     : null;

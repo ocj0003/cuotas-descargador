@@ -1,20 +1,30 @@
 /** Alertas: qué quieres que te avisemos y las alertas que hay ahora mismo. */
 import { router } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, Switch, View } from 'react-native';
 
-import { Chip, Segmentado, T, Tarjeta } from '../../componentes/Base';
+import { Segmentado, T, Tarjeta } from '../../componentes/Base';
 import { Distintivo } from '../../componentes/Equipo';
 import { Cargando, ErrorVista } from '../../componentes/Estados';
 import { Icono, type NombreIcono } from '../../componentes/Icono';
 import { Pantalla } from '../../componentes/Pantalla';
-import { useDatos } from '../../datos/DatosContext';
+import { activarAvisos, desactivarAvisos, estadoAvisos, sincronizarAvisos, type EstadoAvisos } from '../../datos/avisos';
+import { CONFIG, useDatos } from '../../datos/DatosContext';
 import { usePrefsAlertas } from '../../datos/preferencias';
 import { calcularAlertas, UMBRALES } from '../../logica/alertas';
 import { cuando } from '../../logica/formato';
 import { colores, espacio, fuentes, radio } from '../../tema';
 
 const ORO = '#F5C542';
+
+const TEXTO_AVISOS: Record<EstadoAvisos, string> = {
+  activo: 'Te avisaremos al móvil de lo que elijas abajo.',
+  apagado: 'Actívalas para recibir avisos en el móvil.',
+  denegado: 'Las has bloqueado. Actívalas en Ajustes del iPhone → Notificaciones → CuotasApp.',
+  instalar: 'Para recibir avisos, añade la app a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrela desde el icono.',
+  'no-soportado': 'Este navegador no permite avisos. En el iPhone, usa la app desde el icono de la pantalla de inicio.',
+  'sin-configurar': 'Los avisos todavía no están configurados en el servidor.',
+};
 
 function Interruptor({ valor, alCambiar, etiqueta }: { valor: boolean; alCambiar: (v: boolean) => void; etiqueta: string }) {
   return (
@@ -50,6 +60,24 @@ export default function Alertas() {
   const { datos, cargando, error, recargar } = useDatos();
   const [prefs, cambiar] = usePrefsAlertas();
   const [eligiendo, setEligiendo] = useState(false);
+  const [avisos, setAvisos] = useState<EstadoAvisos | null>(null);
+  const [ocupado, setOcupado] = useState(false);
+  const [errorAvisos, setErrorAvisos] = useState<string | null>(null);
+  useEffect(() => { estadoAvisos(CONFIG).then(setAvisos).catch(() => setAvisos('no-soportado')); }, []);
+  // Con los avisos activos, cada cambio de preferencias se guarda para que lleguen solo los que quieres
+  useEffect(() => {
+    if (avisos === 'activo' && CONFIG) sincronizarAvisos(CONFIG, prefs).catch(() => undefined);
+  }, [avisos, prefs]);
+  const alternarAvisos = (encender: boolean) => {
+    if (!CONFIG || ocupado) return;
+    setOcupado(true);
+    setErrorAvisos(null);
+    // activarAvisos pide el permiso enseguida: tiene que ser dentro del toque
+    (encender ? activarAvisos(CONFIG, prefs) : desactivarAvisos(CONFIG))
+      .then(setAvisos)
+      .catch(() => setErrorAvisos('No se han podido cambiar los avisos. Comprueba tu conexión y vuelve a intentarlo.'))
+      .finally(() => setOcupado(false));
+  };
   const alertas = useMemo(() => (datos ? calcularAlertas(datos, prefs, new Date()) : []), [datos, prefs]);
   if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
 
@@ -66,11 +94,14 @@ export default function Alertas() {
       <Tarjeta style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: espacio.l }}>
         <View style={{ width: 44, alignItems: 'center' }}><Icono nombre="campana" color={colores.azul} relleno={colores.azul} tam={34} /></View>
         <View style={{ flex: 1, marginLeft: espacio.m, marginRight: espacio.s }}>
-          <T v="subtitulo" style={{ fontSize: 16 }}>Avisos en el móvil</T>
-          <T v="pequeno" style={{ marginTop: 2, color: colores.texto2 }}>Muy pronto. De momento, tus alertas salen aquí abajo.</T>
+          <T v="subtitulo" style={{ fontSize: 16 }}>{avisos === 'activo' ? 'Notificaciones activas' : 'Notificaciones'}</T>
+          <T v="pequeno" style={{ marginTop: 2, color: colores.texto2 }}>{avisos ? TEXTO_AVISOS[avisos] : 'Comprobando…'}</T>
         </View>
-        <Chip texto="PRONTO" fondo={colores.azulSuave} color="#7FB0FF" />
+        {(avisos === 'activo' || avisos === 'apagado') && (
+          <Interruptor valor={avisos === 'activo'} alCambiar={alternarAvisos} etiqueta="Notificaciones en el móvil" />
+        )}
       </Tarjeta>
+      {errorAvisos && <T v="pequeno" style={{ marginTop: espacio.s, color: colores.rojo }}>{errorAvisos}</T>}
 
       <T v="subtitulo" style={{ marginTop: espacio.xl, marginBottom: espacio.m }}>Mis alertas</T>
       <Tarjeta style={{ paddingVertical: 0 }}>
@@ -133,7 +164,8 @@ export default function Alertas() {
         </Tarjeta>
       ))}
       <T v="pequeno" style={{ marginTop: espacio.s }}>
-        Tus preferencias se guardan solo en este móvil. Las cuotas se revisan martes, jueves, viernes y sábado.
+        Las cuotas se revisan martes, jueves, viernes y sábado por la mañana: es cuando llegan los avisos.
+        Si activas las notificaciones, tus preferencias se guardan también en nuestro servidor para saber qué avisarte.
       </T>
     </Pantalla>
   );

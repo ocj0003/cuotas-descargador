@@ -48,6 +48,8 @@ jobs:
           # Clave pública (solo lectura). Nunca la secreta.
           EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
           EXPO_PUBLIC_MODO_DEMO: '0'
+          # Clave PÚBLICA de los avisos (VAPID). La privada solo la usa "Actualizar cuotas".
+          EXPO_PUBLIC_VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
         run: |
           if [ -z "$EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY" ]; then
             echo "Falta el secreto SUPABASE_PUBLISHABLE_KEY"; exit 1
@@ -70,7 +72,8 @@ jobs:
                    '<meta name="apple-mobile-web-app-status-bar-style" content="black">'
                    '<meta name="theme-color" content="#070B16">'
                    '<style>html,body{background-color:#070B16}</style>'
-                   '<link rel="apple-touch-icon" href="/cuotas-descargador/apple-touch-icon.png">')
+                   '<link rel="apple-touch-icon" href="/cuotas-descargador/apple-touch-icon.png">'
+                   '<link rel="manifest" href="/cuotas-descargador/manifest.json">')
           # Si el iPhone guardó la página de una versión anterior, pediría archivos que ya no existen
           # y se quedaría en negro. Esto lo detecta y recarga la versión nueva (como mucho una vez por minuto).
           guardia = ("<script>(function(){var k='cuotasapp:recarga';"
@@ -90,6 +93,7 @@ jobs:
           printf 'User-agent: *\nDisallow: /\n' > dist/robots.txt
           # Seguridad: la clave secreta nunca puede acabar en la web.
           if grep -rq "sb_secret_" dist; then echo "¡Clave secreta en la web!"; exit 1; fi
+          test -f dist/sw.js && test -f dist/manifest.json || { echo "Faltan sw.js o manifest.json"; exit 1; }
 
       - uses: actions/upload-pages-artifact@v3
         with:

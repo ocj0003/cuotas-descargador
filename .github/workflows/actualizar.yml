@@ -6,7 +6,8 @@
 #  3. El análisis calcula las probabilidades 1X2 (Dixon-Coles), las
 #     fichas de los equipos y los cambios de cuota para la app
 #     (analisis.json y seguimiento_cuotas.json).
-#  4. Se guarda todo en el repositorio. La app lo lee de aquí.
+#  4. Se avisa al móvil de quien haya activado las notificaciones.
+#  5. Se guarda todo en el repositorio. La app lo lee de aquí.
 # =====================================================================
 
 name: Actualizar cuotas
@@ -64,6 +65,17 @@ jobs:
           pip install -r requirements-analisis.txt
           python -m analisis
 
+      # Avisos al móvil de quien los haya activado (si falla, lo demás se guarda igual)
+      - name: Enviar avisos al móvil
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          pip install -r requirements-avisos.txt
+          python -m avisos
+
       - name: Guardar cuotas, picks e historial en el repositorio
         run: |
           git config user.name "github-actions[bot]"
@@ -72,6 +84,7 @@ jobs:
           if [ -d registro ]; then git add registro; fi
           if [ -f analisis.json ]; then git add analisis.json; fi
           if [ -f seguimiento_cuotas.json ]; then git add seguimiento_cuotas.json; fi
+          if [ -f avisos_enviados.json ]; then git add avisos_enviados.json; fi
           git commit -m "Actualizar cuotas y picks" || echo "No hay cambios"
           # Por si en GitHub hay cambios más nuevos: los traemos y ponemos los nuestros encima
           git pull --rebase -X theirs origin master
