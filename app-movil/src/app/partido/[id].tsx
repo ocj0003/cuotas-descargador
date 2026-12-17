@@ -12,6 +12,7 @@ import { TarjetaPick } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { fichaEquipo, prediccionDePartido } from '../../logica/analisis';
 import { cuota, fechaHoraCompleta, fechaPartido, numero, porcentaje } from '../../logica/formato';
+import { tieneModelo } from '../../logica/ligas';
 import { movimientoDePartido, RESULTADOS } from '../../logica/movimientos';
 import { idPartido, pickDePartido, probabilidadesMercado } from '../../logica/picks';
 import { colores, espacio, fuentes, radio } from '../../tema';
@@ -114,10 +115,19 @@ export default function DetallePartido() {
               Por eso un pick puede no coincidir con estos porcentajes.
             </T>
           </>
-        ) : mercado && (
-          <T v="pequeno" style={{ marginTop: espacio.s }}>
-            Calculado con las mejores cuotas, quitando el margen de las casas ({numero(mercado.margen)} %).
-          </T>
+        ) : (
+          <>
+            {mercado && (
+              <T v="pequeno" style={{ marginTop: espacio.s }}>
+                Calculado con las mejores cuotas, quitando el margen de las casas ({numero(mercado.margen)} %).
+              </T>
+            )}
+            {!tieneModelo(partido.liga) && (
+              <T v="pequeno" style={{ marginTop: espacio.s }}>
+                En la {partido.liga} todavía no tenemos modelo propio ni picks: de momento solo comparamos las cuotas.
+              </T>
+            )}
+          </>
         )}
       </Seccion>
 
@@ -164,10 +174,12 @@ export default function DetallePartido() {
         </Seccion>
       )}
 
-      <Seccion titulo="Nuestro pick">
-        {pick ? <TarjetaPick pick={pick} conEstado={pick.estado !== 'pendiente'} />
-          : <Tarjeta><T>Ninguna apuesta de este partido tiene valor suficiente. Es mejor no apostar que forzar un pick.</T></Tarjeta>}
-      </Seccion>
+      {(pick || tieneModelo(partido.liga)) && (
+        <Seccion titulo="Nuestro pick">
+          {pick ? <TarjetaPick pick={pick} conEstado={pick.estado !== 'pendiente'} />
+            : <Tarjeta><T>Ninguna apuesta de este partido tiene valor suficiente. Es mejor no apostar que forzar un pick.</T></Tarjeta>}
+        </Seccion>
+      )}
       <AvisoResponsable />
     </Pantalla>
   );

@@ -17,6 +17,7 @@ import { useDatos } from '../../datos/DatosContext';
 import { usePerfil } from '../../datos/perfil';
 import type { MovimientoPartido, Partido, Pick } from '../../datos/tipos';
 import { coloresEquipo, conSigno, cuota, fechaHoraCompleta, fechaPartido, hora, iniciales, numero, porcentaje } from '../../logica/formato';
+import { filtrarLiga, ligasDe, nombreCortoLiga, tieneModelo } from '../../logica/ligas';
 import { cambiosDestacados, movimientoDePartido, nombreResultado, type Cambio } from '../../logica/movimientos';
 import { idPartido, partidosPorDia, pickDePartido, pickDestacado, picksDeLaJornada, proximosPartidos } from '../../logica/picks';
 import { colores, espacio, fuentes, radio } from '../../tema';
@@ -44,14 +45,16 @@ function Titulo({ texto, derecha }: { texto: string; derecha?: ReactNode }) {
   );
 }
 
-function Ficha({ texto, activa, desactivada, icono }: { texto: string; activa?: boolean; desactivada?: boolean; icono?: ReactNode }) {
+function Ficha({ texto, activa, desactivada, icono, alPulsar }: {
+  texto: string; activa?: boolean; desactivada?: boolean; icono?: ReactNode; alPulsar?: () => void;
+}) {
   return (
-    <View accessibilityRole="button" accessibilityState={{ disabled: !!desactivada, selected: !!activa }}
-      style={{ height: 38, paddingHorizontal: 16, borderRadius: radio.pill, flexDirection: 'row', alignItems: 'center', gap: 6,
-        backgroundColor: activa ? colores.azul : desactivada ? 'transparent' : colores.superficie, borderWidth: activa ? 0 : 1, borderColor: colores.borde }}>
+    <Pressable onPress={alPulsar} disabled={desactivada || !alPulsar} accessibilityRole="button" accessibilityState={{ disabled: !!desactivada, selected: !!activa }}
+      style={({ pressed }) => [{ height: 38, paddingHorizontal: 16, borderRadius: radio.pill, flexDirection: 'row', alignItems: 'center', gap: 6,
+        backgroundColor: activa ? colores.azul : desactivada ? 'transparent' : colores.superficie, borderWidth: activa ? 0 : 1, borderColor: colores.borde }, pressed && { opacity: 0.8 }]}>
       {icono}
       <T style={{ fontFamily: activa ? fuentes.negrita : fuentes.media, fontSize: 14, color: activa ? '#FFFFFF' : desactivada ? colores.texto3 : colores.texto }}>{texto}</T>
-    </View>
+    </Pressable>
   );
 }
 
@@ -149,7 +152,7 @@ function CajaCuota({ valor, pct }: { valor: number; pct: number }) {
   );
 }
 
-function FilaPartido({ partido, tienePick, mov }: { partido: Partido; tienePick: boolean; mov?: MovimientoPartido }) {
+function FilaPartido({ partido, tienePick, mov, conLiga }: { partido: Partido; tienePick: boolean; mov?: MovimientoPartido; conLiga?: boolean }) {
   const cuotas: [string, number, number][] = [
     ['1', partido.mejor_local.cuota, mov?.cambio_pct['1'] ?? 0],
     ['X', partido.mejor_empate.cuota, mov?.cambio_pct.X ?? 0],
@@ -161,7 +164,7 @@ function FilaPartido({ partido, tienePick, mov }: { partido: Partido; tienePick:
       style={({ pressed }) => [{ flexDirection: 'row', alignItems: 'center', gap: espacio.s, paddingVertical: 12, paddingHorizontal: 14, borderTopWidth: 1, borderTopColor: colores.borde }, pressed && { backgroundColor: colores.superficie2 }]}>
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <T v="pequeno" style={{ fontSize: 11, color: colores.texto2 }}>{hora(partido.fecha)}</T>
+          <T v="pequeno" style={{ fontSize: 11, color: colores.texto2 }}>{hora(partido.fecha)}{conLiga ? ` · ${nombreCortoLiga(partido.liga)}` : ''}</T>
           {tienePick && (
             <View style={{ paddingHorizontal: 6, paddingVertical: 1, borderRadius: 5, backgroundColor: colores.verde }}>
               <T style={{ fontFamily: fuentes.negrita, fontSize: 10, lineHeight: 14, color: '#04140D' }}>PICK</T>
@@ -184,14 +187,23 @@ export default function Inicio() {
   const { datos, cargando, error, recargar } = useDatos();
   const [perfil] = usePerfil();
   const [dia, setDia] = useState<string | null>(null);
+  const [ligaElegida, setLiga] = useState<string | null>(null);
   const ahora = useMemo(() => new Date(), [datos]);
-  const dias = useMemo(() => (datos ? partidosPorDia(proximosPartidos(datos.partidos, ahora)) : []), [datos, ahora]);
+  const proximos = useMemo(() => (datos ? proximosPartidos(datos.partidos, ahora) : []), [datos, ahora]);
+  const ligas = useMemo(() => ligasDe(proximos), [proximos]);
+  // Si la liga elegida se queda sin partidos, se vuelve a "todas"
+  const liga = ligaElegida && ligas.includes(ligaElegida) ? ligaElegida : null;
+  const dias = useMemo(() => partidosPorDia(filtrarLiga(proximos, liga)), [proximos, liga]);
   if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
 
   const jornada = picksDeLaJornada(datos.picks, ahora);
   const destacado = pickDestacado(jornada);
   const resto = jornada.filter((p) => p.id !== destacado?.id);
-  const cambios = cambiosDestacados(datos.analisis, datos.partidos, ahora).slice(0, 6);
+  const cambios = cambiosDestacados(datos.analisis, filtrarLiga(datos.partidos, liga), ahora).slice(0, 6);
+  const conLiga = !liga && ligas.length > 1;
+  // Los picks son solo de LaLiga: con otra liga elegida no se enseñan
+  const mostrarPicks = !liga || tieneModelo(liga);
+  const elegirLiga = (l: string | null) => { setLiga(l); setDia(null); };
   const elegido = dia ?? dias[0]?.clave ?? TODOS;
   const visibles = elegido === TODOS ? dias : dias.filter((d) => d.clave === elegido);
   const pestanas = [...dias.slice(0, 3).map((d) => ({ clave: d.clave, texto: d.corto })), { clave: TODOS, texto: 'Todos' }];
@@ -220,8 +232,9 @@ export default function Inicio() {
       {/* Deportes */}
       <View style={{ marginTop: espacio.l }}>
         <Carrusel>
-          <Ficha texto="Fútbol" activa icono={<Icono nombre="partidos" color="#FFFFFF" tam={16} />} />
-          <Ficha texto="LaLiga" />
+          <Ficha texto="Fútbol" activa={!liga} alPulsar={() => elegirLiga(null)}
+            icono={<Icono nombre="partidos" color={liga ? colores.texto : '#FFFFFF'} tam={16} />} />
+          {ligas.map((l) => <Ficha key={l} texto={nombreCortoLiga(l)} activa={liga === l} alPulsar={() => elegirLiga(l)} />)}
           <Ficha texto="Tenis · pronto" desactivada />
           <Ficha texto="NBA · pronto" desactivada />
         </Carrusel>
@@ -245,14 +258,14 @@ export default function Inicio() {
       <View style={{ marginTop: espacio.m }}><AvisoDatos /></View>
 
       {/* Pick destacado */}
-      {destacado ? <Destacado pick={destacado} /> : (
+      {!mostrarPicks ? null : destacado ? <Destacado pick={destacado} /> : (
         <View style={{ marginTop: espacio.l, borderRadius: 18, backgroundColor: colores.superficie, borderWidth: 1, borderColor: colores.borde }}>
           <Vacio titulo="Hoy no hay pick" texto="Esta jornada ninguna apuesta tiene valor suficiente. Es mejor no apostar que forzar un pick." />
         </View>
       )}
 
       {/* Más picks */}
-      {resto.length > 0 && (
+      {mostrarPicks && resto.length > 0 && (
         <>
           <Titulo texto="Picks de la jornada" derecha={
             <Pressable onPress={() => router.navigate('/historial')} accessibilityRole="link" hitSlop={10}>
@@ -280,7 +293,7 @@ export default function Inicio() {
           </View>
           <View style={{ borderRadius: 16, backgroundColor: colores.superficie, borderWidth: 1, borderColor: colores.borde, overflow: 'hidden', marginTop: -1 }}>
             {d.partidos.map((p) => (
-              <FilaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)} mov={movimientoDePartido(datos.analisis, p)} />
+              <FilaPartido key={`${p.fecha}${p.local}`} partido={p} tienePick={!!pickDePartido(p, datos.picks)} mov={movimientoDePartido(datos.analisis, p)} conLiga={conLiga} />
             ))}
           </View>
         </View>

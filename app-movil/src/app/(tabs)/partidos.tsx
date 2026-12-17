@@ -1,4 +1,4 @@
-/** Partidos de LaLiga con las mejores cuotas, agrupados por día. */
+/** Partidos de LaLiga, Premier y Champions con las mejores cuotas, agrupados por día. */
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
@@ -10,6 +10,7 @@ import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPartido } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { diaMadrid, tituloDia } from '../../logica/formato';
+import { filtrarLiga, ligasDe, nombreCortoLiga } from '../../logica/ligas';
 import { movimientoDePartido } from '../../logica/movimientos';
 import { pickDePartido, proximosPartidos } from '../../logica/picks';
 import { colores, espacio } from '../../tema';
@@ -17,11 +18,16 @@ import { colores, espacio } from '../../tema';
 export default function Partidos() {
   const { datos, cargando, error, recargar } = useDatos();
   const [dia, setDia] = useState('todos');
-  const partidos = useMemo(() => (datos ? proximosPartidos(datos.partidos, new Date()) : []), [datos]);
+  const [ligaElegida, setLiga] = useState('todas');
+  const proximos = useMemo(() => (datos ? proximosPartidos(datos.partidos, new Date()) : []), [datos]);
+  const ligas = useMemo(() => ligasDe(proximos), [proximos]);
+  const liga = ligas.includes(ligaElegida) ? ligaElegida : 'todas';
+  const partidos = useMemo(() => filtrarLiga(proximos, liga === 'todas' ? null : liga), [proximos, liga]);
   const dias = useMemo(() => [...new Set(partidos.map((p) => diaMadrid(p.fecha)))], [partidos]);
   if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
 
-  const visibles = dia === 'todos' ? partidos : partidos.filter((p) => diaMadrid(p.fecha) === dia);
+  const diaValido = dias.includes(dia) ? dia : 'todos';
+  const visibles = diaValido === 'todos' ? partidos : partidos.filter((p) => diaMadrid(p.fecha) === dia);
   const grupos = [...new Set(visibles.map((p) => diaMadrid(p.fecha)))];
   const opciones = [{ clave: 'todos', texto: 'Todos' }, ...dias.map((d) => {
     const t = tituloDia(`${d}T12:00:00Z`);
@@ -40,9 +46,17 @@ export default function Partidos() {
           </Pressable>
         )}
       </View>
-      <T v="pequeno" style={{ marginTop: espacio.xs, marginBottom: espacio.l }}>LaLiga · mejor cuota entre bet365, Winamax y Betway</T>
+      <T v="pequeno" style={{ marginTop: espacio.xs, marginBottom: espacio.l }}>
+        {(ligas.length ? ligas : ['LaLiga']).map(nombreCortoLiga).join(' · ')} · mejor cuota entre bet365, Winamax y Betway
+      </T>
       <AvisoDatos />
-      <Segmentado opciones={opciones} valor={dia} alCambiar={setDia} />
+      {ligas.length > 1 && (
+        <View style={{ marginBottom: espacio.m }}>
+          <Segmentado opciones={[{ clave: 'todas', texto: 'Todas' }, ...ligas.map((l) => ({ clave: l, texto: nombreCortoLiga(l) }))]}
+            valor={liga} alCambiar={(l) => { setLiga(l); setDia('todos'); }} />
+        </View>
+      )}
+      <Segmentado opciones={opciones} valor={diaValido} alCambiar={setDia} />
       {grupos.length === 0 && <Vacio titulo="Sin partidos" texto="No hay partidos con cuotas publicadas ahora mismo." />}
       {grupos.map((g) => (
         <View key={g} style={{ marginTop: espacio.xl }}>

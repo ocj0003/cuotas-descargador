@@ -1,9 +1,11 @@
 // =====================================================================
 //  DESCARGADOR DE CUOTAS (versión OddsPapi)
-//  1. Pide a la API los partidos de LaLiga de los próximos días.
-//  2. Para cada partido pide las cuotas de bet365, Winamax y Betway (España).
+//  1. Pide a la API los partidos de LaLiga, Premier y Champions de los próximos días.
+//  2. Pide las cuotas de bet365, Winamax y Betway (España) por torneo:
+//     una petición por casa trae las 3 ligas a la vez.
 //  3. Busca la mejor cuota de cada resultado (1, X, 2).
-//  4. Con las estadísticas de football-data.co.uk elige los 3 picks de la jornada.
+//  4. Con las estadísticas de football-data.co.uk elige los 3 picks de la jornada
+//     (solo LaLiga: es la liga con la que está validado el modelo).
 //  5. Lo guarda todo en cuotas.json (lo que lee la app) y apunta los picks
 //     en historial.json para llevar la cuenta de aciertos y fallos.
 // =====================================================================
@@ -13,23 +15,50 @@ mod modelo;
 use modelo::{PartidoJugado, Pick};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::env;
 use std::fs;
 
-const URL_API: &str = "https://api.oddspapi.io/v4";
+const URL_API_REAL: &str = "https://api.oddspapi.io/v4";
 
-// Fútbol = 10, LaLiga = 8 (según la documentación de OddsPapi)
+/// Dirección de la API. Solo para pruebas en local se puede cambiar con ODDSPAPI_URL.
+fn url_api() -> String {
+    env::var("ODDSPAPI_URL").unwrap_or_else(|_| URL_API_REAL.to_string())
+}
+
+// Fútbol = 10 (según la documentación de OddsPapi)
 const ID_FUTBOL: u32 = 10;
-const ID_LALIGA: u64 = 8;
-const NOMBRE_LIGA: &str = "LaLiga";
+
+/// Una competición: id en OddsPapi, nombre que ve el usuario y si tiene picks.
+#[derive(Clone, Copy)]
+struct Liga {
+    id: u64,
+    nombre: &'static str,
+    // Solo LaLiga: el modelo de picks se ha validado con partidos de LaLiga
+    con_picks: bool,
+}
+
+// Ids de la documentación de OddsPapi: LaLiga 8, Premier League 17, Champions 7.
+// OJO: la petición por torneo admite como mucho 3 torneos.
+const LIGAS: [Liga; 3] = [
+    Liga { id: 8, nombre: "LaLiga", con_picks: true },
+    Liga { id: 17, nombre: "Premier League", con_picks: false },
+    Liga { id: 7, nombre: "Champions League", con_picks: false },
+];
 
 // Cuántos días hacia delante buscamos partidos
 const DIAS: i64 = 7;
 
-// Máximo de partidos por ejecución.
+// Máximo de partidos por liga y ejecución (con la petición por torneo no gastan peticiones)
+const MAX_PARTIDOS_LIGA: usize = 20;
+
+// Plan B: si la petición por torneo falla, se piden las cuotas partido a partido
+// (como antes), solo de LaLiga y como mucho estos partidos.
 // OJO: cada partido gasta 1 petición, y el plan gratis tiene 250 al mes.
-const MAX_PARTIDOS: usize = 10;
+const MAX_PARTIDOS_RESCATE: usize = 8;
+
+// La API pide esperar al menos 1 segundo entre peticiones
+const ESPERA_MS: u64 = 1100;
 
 // Casas que queremos comparar: (código en la API, nombre bonito)
 const CASAS: [(&str, &str); 3] = [
@@ -163,15 +192,22 @@ fn main() {
         println!("(Sin API key) Modo prueba con ejemplo_partidos.json y ejemplo_cuotas.json\n");
     }
 
-    // 1. Lista de partidos
-    let partidos = if modo_prueba {
-        leer_json("ejemplo_partidos.json")
-    } else {
-        descargar_partidos(&api_key)
-    };
-
-    let lista = sacar_lista(&partidos);
-    println!("Partidos de {NOMBRE_LIGA} encontrados: {}", lista.len());
+    // 1. Lista de partidos de cada liga
+    let ejemplo_partidos = if modo_prueba { leer_json("ejemplo_partidos.json") } else { Value::Null };
+    let mut lista: Vec<(Value, Liga)> = Vec::new();
+    for (i, liga) in LIGAS.iter().enumerate() {
+        let partidos = if modo_prueba {
+            ejemplo_partidos.clone()
+        } else {
+            if i > 0 {
+                esperar();
+            }
+            descargar_partidos(&api_key, liga.id)
+        };
+        let de_la_liga = sacar_lista(&partidos, liga.id);
+        println!("Partidos de {} encontrados: {}", liga.nombre, de_la_liga.len());
+        lista.extend(de_la_liga.into_iter().take(MAX_PARTIDOS_LIGA).map(|p| (p, *liga)));
+    }
 
     // Datos para el modelo: partidos jugados (football-data) y catálogo de mercados (OddsPapi)
     let jugados = cargar_football_data();
@@ -179,12 +215,23 @@ fn main() {
     let catalogo = modelo::traducir_catalogo(&cargar_catalogo(&api_key, modo_prueba));
     println!("Mercados del catálogo que sabe analizar el modelo: {}\n", catalogo.len());
 
-    // 2. Cuotas de cada partido
+    // 2. Cuotas de las 3 ligas: una petición por casa (3 en total)
     let mut todos: Vec<PartidoResumen> = Vec::new();
     let mut candidatos: Vec<Pick> = Vec::new();
     let ejemplo_cuotas = if modo_prueba { leer_json("ejemplo_cuotas.json") } else { Value::Null };
 
-    for partido in lista.iter().take(MAX_PARTIDOS) {
+    // Para volver al método antiguo sin tocar el código: variable CUOTAS_POR_PARTIDO=1
+    let por_partido = env::var("CUOTAS_POR_PARTIDO").map_or(false, |v| v == "1");
+    let mut cuotas_torneos = if modo_prueba || por_partido || lista.is_empty() {
+        HashMap::new()
+    } else {
+        esperar();
+        descargar_cuotas_torneos(&api_key)
+    };
+    println!("Partidos con cuotas en la petición por torneo: {}\n", cuotas_torneos.len());
+    let mut rescates = 0;
+
+    for (partido, liga) in &lista {
         let id = texto(&partido["fixtureId"]);
         let local = texto(&partido["participant1Name"]);
         let visitante = texto(&partido["participant2Name"]);
@@ -192,24 +239,36 @@ fn main() {
 
         let cuotas = if modo_prueba {
             ejemplo_cuotas[&id].clone()
-        } else {
-            println!("Descargando cuotas de {local} vs {visitante}...");
+        } else if let Some(c) = cuotas_torneos.remove(&id) {
+            c
+        } else if liga.con_picks && rescates < MAX_PARTIDOS_RESCATE {
+            // Plan B (solo LaLiga): pedir las cuotas de este partido como antes
+            rescates += 1;
+            println!("Descargando cuotas de {local} vs {visitante} (partido a partido)...");
+            esperar();
             descargar_cuotas(&api_key, &id)
+        } else {
+            Value::Null
         };
 
-        // La mejor apuesta de este partido según el modelo
-        if let Some(pick) = analizar_partido(&cuotas, &jugados, &catalogo, &id, &fecha, &local, &visitante) {
-            candidatos.push(pick);
+        // La mejor apuesta de este partido según el modelo (solo en las ligas con picks)
+        if liga.con_picks {
+            if let Some(pick) = analizar_partido(&cuotas, &jugados, &catalogo, &id, &fecha, &local, &visitante) {
+                candidatos.push(pick);
+            }
         }
 
         // En la app se enseña el nombre corto ("Deportivo" en vez de "RC Deportivo de A Coruna")
-        let local = modelo::nombre_app(&local);
-        let visitante = modelo::nombre_app(&visitante);
-        if let Some(resumen) = calcular_mejores_cuotas(&cuotas, local, visitante, fecha) {
+        let local = nombre_para_app(&local);
+        let visitante = nombre_para_app(&visitante);
+        if let Some(resumen) = calcular_mejores_cuotas(&cuotas, liga.nombre, local, visitante, fecha) {
             todos.push(resumen);
         } else {
-            println!("   (Sin cuotas de estas casas para {id})");
+            println!("   (Sin cuotas de estas casas para {id} · {})", liga.nombre);
         }
+    }
+    if rescates > 0 {
+        println!("\n⚠️  {rescates} partidos de LaLiga se han pedido uno a uno (gastan 1 petición cada uno).");
     }
 
     // Los 3 picks de la jornada: los de más probabilidad entre los que tienen valor
@@ -374,7 +433,7 @@ fn cargar_catalogo(api_key: &str, modo_prueba: bool) -> Value {
     }
 
     println!("Descargando el catálogo de mercados...");
-    let catalogo = hacer_peticion(&format!("{URL_API}/markets?apiKey={api_key}&sportId={ID_FUTBOL}"));
+    let catalogo = hacer_peticion(&format!("{}/markets?apiKey={api_key}&sportId={ID_FUTBOL}", url_api()));
     if !catalogo.is_null() {
         let _ = fs::write(ARCHIVO_CATALOGO, catalogo.to_string());
     }
@@ -450,14 +509,15 @@ fn actualizar_historial(picks: &[Pick], jugados: &[PartidoJugado]) -> ResumenHis
 //  Peticiones a la API
 // ---------------------------------------------------------------------
 
-/// Pide los partidos de LaLiga de los próximos DIAS días
-fn descargar_partidos(api_key: &str) -> Value {
+/// Pide los partidos de una liga de los próximos DIAS días
+fn descargar_partidos(api_key: &str, id_liga: u64) -> Value {
     let ahora = chrono::Utc::now();
     let desde = ahora.format("%Y-%m-%dT%H:%M:%SZ");
     let hasta = (ahora + chrono::Duration::days(DIAS)).format("%Y-%m-%dT%H:%M:%SZ");
 
     let url = format!(
-        "{URL_API}/fixtures?apiKey={api_key}&sportId={ID_FUTBOL}&tournamentId={ID_LALIGA}&from={desde}&to={hasta}"
+        "{}/fixtures?apiKey={api_key}&sportId={ID_FUTBOL}&tournamentId={id_liga}&from={desde}&to={hasta}",
+        url_api()
     );
     hacer_peticion(&url)
 }
@@ -466,10 +526,63 @@ fn descargar_partidos(api_key: &str) -> Value {
 fn descargar_cuotas(api_key: &str, id_partido: &str) -> Value {
     let casas: Vec<&str> = CASAS.iter().map(|(codigo, _)| *codigo).collect();
     let url = format!(
-        "{URL_API}/odds?apiKey={api_key}&fixtureId={id_partido}&bookmakers={}",
+        "{}/odds?apiKey={api_key}&fixtureId={id_partido}&bookmakers={}",
+        url_api(),
         casas.join(",")
     );
     hacer_peticion(&url)
+}
+
+/// Pide las cuotas de todos los próximos partidos de las 3 ligas.
+/// La API solo deja una casa por petición: son 3 peticiones (una por casa).
+/// Devuelve, por id de partido, un JSON con "bookmakerOdds" igual que el de /odds.
+fn descargar_cuotas_torneos(api_key: &str) -> HashMap<String, Value> {
+    let torneos: Vec<String> = LIGAS.iter().map(|l| l.id.to_string()).collect();
+    let mut respuestas = Vec::new();
+    for (i, (codigo, nombre)) in CASAS.iter().enumerate() {
+        if i > 0 {
+            esperar();
+        }
+        println!("Descargando cuotas de {nombre} (las {} ligas a la vez)...", LIGAS.len());
+        let url = format!(
+            "{}/odds-by-tournaments?apiKey={api_key}&tournamentIds={}&bookmaker={codigo}",
+            url_api(),
+            torneos.join(",")
+        );
+        respuestas.push(hacer_peticion(&url));
+    }
+    fusionar_cuotas(&respuestas)
+}
+
+/// Junta las respuestas de cada casa en un solo "bookmakerOdds" por partido
+fn fusionar_cuotas(respuestas: &[Value]) -> HashMap<String, Value> {
+    let mut por_partido: HashMap<String, serde_json::Map<String, Value>> = HashMap::new();
+    for respuesta in respuestas {
+        // La API puede devolver la lista directamente o dentro de "data"
+        let lista = if respuesta.is_array() { respuesta } else { &respuesta["data"] };
+        for partido in lista.as_array().into_iter().flatten() {
+            let id = texto(&partido["fixtureId"]);
+            let Some(casas) = partido["bookmakerOdds"].as_object() else {
+                continue;
+            };
+            if id.is_empty() || casas.is_empty() {
+                continue;
+            }
+            let entrada = por_partido.entry(id).or_default();
+            for (codigo, datos) in casas {
+                entrada.insert(codigo.clone(), datos.clone());
+            }
+        }
+    }
+    por_partido
+        .into_iter()
+        .map(|(id, casas)| (id, serde_json::json!({ "bookmakerOdds": casas })))
+        .collect()
+}
+
+/// Espera un poco entre peticiones para no pasarnos del límite de la API
+fn esperar() {
+    std::thread::sleep(std::time::Duration::from_millis(ESPERA_MS));
 }
 
 /// Hace la petición y devuelve el JSON. Si falla, enseña el error y devuelve Null.
@@ -504,8 +617,9 @@ fn hacer_peticion(url: &str) -> Value {
 // ---------------------------------------------------------------------
 
 /// La API puede devolver la lista directamente o dentro de "data".
-/// Nos quedamos solo con los partidos de LaLiga.
-fn sacar_lista(json: &Value) -> Vec<Value> {
+/// Nos quedamos solo con los partidos de la liga pedida
+/// (si un partido no dice su liga, se cuenta como LaLiga, como antes).
+fn sacar_lista(json: &Value, id_liga: u64) -> Vec<Value> {
     let lista = if json.is_array() { json } else { &json["data"] };
 
     lista
@@ -513,7 +627,7 @@ fn sacar_lista(json: &Value) -> Vec<Value> {
         .cloned()
         .unwrap_or_default()
         .into_iter()
-        .filter(|p| p["tournamentId"].as_u64().map_or(true, |id| id == ID_LALIGA))
+        .filter(|p| p["tournamentId"].as_u64().map_or(id_liga == LIGAS[0].id, |id| id == id_liga))
         // Si la API dice que el partido aún no tiene cuotas, no gastamos una petición en él
         .filter(|p| p["hasOdds"].as_bool() != Some(false))
         .collect()
@@ -522,6 +636,7 @@ fn sacar_lista(json: &Value) -> Vec<Value> {
 /// Recorre las casas de un partido y se queda con la cuota más alta de cada resultado
 fn calcular_mejores_cuotas(
     cuotas: &Value,
+    liga: &str,
     local: String,
     visitante: String,
     fecha: String,
@@ -572,7 +687,7 @@ fn calcular_mejores_cuotas(
     let jugadores = sacar_cuotas_jugadores(casas_api);
 
     Some(PartidoResumen {
-        liga: NOMBRE_LIGA.to_string(),
+        liga: liga.to_string(),
         fecha,
         local,
         visitante,
@@ -644,6 +759,22 @@ fn sacar_cuotas_jugadores(casas_api: &Value) -> Vec<CuotaJugador> {
     resultado
 }
 
+/// Nombre que ve el usuario. Los de LaLiga salen de la tabla del modelo
+/// ("Deportivo"); los demás solo pierden el "FC" ("Arsenal FC" -> "Arsenal").
+fn nombre_para_app(nombre: &str) -> String {
+    if modelo::nombre_football_data(nombre).is_some() {
+        return modelo::nombre_app(nombre);
+    }
+    let mut limpio = nombre.trim();
+    for final_ in [" FC", " AFC", " F.C."] {
+        limpio = limpio.strip_suffix(final_).unwrap_or(limpio);
+    }
+    for inicio in ["FC ", "AFC "] {
+        limpio = limpio.strip_prefix(inicio).unwrap_or(limpio);
+    }
+    if limpio.is_empty() { nombre.to_string() } else { limpio.to_string() }
+}
+
 /// "Almeida, Andre" -> "Andre Almeida"
 fn nombre_bonito(nombre: &str) -> String {
     match nombre.split_once(", ") {
@@ -710,5 +841,82 @@ fn mostrar_resumen(partidos: &[PartidoResumen]) {
                 println!("      {} · {}: {:.2} ({})", c.jugador, c.texto, c.cuota, c.casa);
             }
         }
+    }
+}
+
+// ---------------------------------------------------------------------
+//  Pruebas (cargo test)
+// ---------------------------------------------------------------------
+
+#[cfg(test)]
+mod pruebas {
+    use super::*;
+    use serde_json::json;
+
+    fn cuota_1x2(l: f64, x: f64, v: f64) -> Value {
+        json!({ "markets": { "101": { "outcomes": {
+            "101": { "players": { "0": { "price": l, "active": true } } },
+            "102": { "players": { "0": { "price": x, "active": true } } },
+            "103": { "players": { "0": { "price": v, "active": true } } }
+        } } } })
+    }
+
+    #[test]
+    fn junta_las_casas_de_cada_partido() {
+        let bet365 = json!([
+            { "fixtureId": "a", "tournamentId": 8, "bookmakerOdds": { "bet365.es": cuota_1x2(2.0, 3.0, 4.0) } },
+            { "fixtureId": "b", "tournamentId": 17, "bookmakerOdds": { "bet365.es": cuota_1x2(1.5, 4.0, 6.0) } }
+        ]);
+        // Otra casa con la lista dentro de "data"
+        let winamax = json!({ "data": [
+            { "fixtureId": "a", "bookmakerOdds": { "winamax.es": cuota_1x2(2.2, 2.9, 3.8) } }
+        ] });
+        let fallo = Value::Null; // una casa que no responde no rompe nada
+
+        let juntas = fusionar_cuotas(&[bet365, winamax, fallo]);
+        assert_eq!(juntas.len(), 2);
+        let a = juntas["a"]["bookmakerOdds"].as_object().unwrap();
+        assert!(a.contains_key("bet365.es") && a.contains_key("winamax.es"));
+
+        let resumen = calcular_mejores_cuotas(&juntas["a"], "LaLiga", "A".into(), "B".into(), "f".into()).unwrap();
+        assert_eq!(resumen.mejor_local.cuota, 2.2);
+        assert_eq!(resumen.mejor_local.casa, "Winamax");
+        assert_eq!(resumen.mejor_empate.casa, "bet365");
+        assert_eq!(resumen.numero_casas, 2);
+        assert_eq!(resumen.liga, "LaLiga");
+    }
+
+    #[test]
+    fn nombres_sin_fc() {
+        assert_eq!(nombre_para_app("Arsenal FC"), "Arsenal");
+        assert_eq!(nombre_para_app("FC Bayern Munchen"), "Bayern Munchen");
+        assert_eq!(nombre_para_app("Inter"), "Inter");
+        assert_eq!(nombre_para_app("FC"), "FC");
+    }
+
+    #[test]
+    fn partidos_sin_cuotas_no_cuentan() {
+        let r = json!([{ "fixtureId": "c", "bookmakerOdds": {} }, { "bookmakerOdds": { "bet365.es": {} } }]);
+        assert!(fusionar_cuotas(&[r]).is_empty());
+    }
+
+    #[test]
+    fn cada_partido_va_a_su_liga() {
+        let lista = json!([
+            { "fixtureId": "1", "tournamentId": 8 },
+            { "fixtureId": "2", "tournamentId": 17 },
+            { "fixtureId": "3", "tournamentId": 7, "hasOdds": false },
+            { "fixtureId": "4" }
+        ]);
+        let ids = |liga: u64| -> Vec<String> { sacar_lista(&lista, liga).iter().map(|p| texto(&p["fixtureId"])).collect() };
+        assert_eq!(ids(8), vec!["1", "4"]);
+        assert_eq!(ids(17), vec!["2"]);
+        assert!(ids(7).is_empty()); // sin cuotas: no se gasta nada en él
+    }
+
+    #[test]
+    fn solo_laliga_tiene_picks_y_caben_en_una_peticion() {
+        assert!(LIGAS.len() <= 3);
+        assert!(LIGAS.iter().filter(|l| l.con_picks).all(|l| l.nombre == "LaLiga"));
     }
 }

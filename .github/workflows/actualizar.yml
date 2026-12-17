@@ -14,7 +14,10 @@ name: Actualizar cuotas
 
 on:
   # Martes, jueves, viernes y sábado a las 07:17 UTC (08:17 en España).
-  # Así gastamos unas 190 peticiones al mes de las 250 gratis.
+  # Cada ejecución gasta 6 peticiones (3 listas de partidos + 3 casas con las
+  # 3 ligas a la vez): unas 105 al mes de las 250 gratis.
+  # Si la petición por torneo fallara, el plan B pide LaLiga partido a partido
+  # (como mucho 14 por ejecución): unas 240 al mes, sin pasarnos.
   schedule:
     - cron: "17 7 * * 2,4,5,6"
   # Añade un botón "Run workflow" para lanzarlo a mano cuando queramos

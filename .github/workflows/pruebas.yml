@@ -42,6 +42,9 @@ jobs:
       - name: Comprobar que el programa de Rust compila
         run: cargo build --release
 
+      - name: Pruebas del descargador de Rust
+        run: cargo test --release --bin cuotas-descargador
+
   app:
     runs-on: ubuntu-latest
     defaults:

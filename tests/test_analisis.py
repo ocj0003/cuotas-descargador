@@ -109,3 +109,19 @@ def test_generar(tmp_path):
     assert desconocido == {**cuotas["partidos"][1], "disponible": False}
     assert len(d["equipos"]) == 20 and d["equipos"][0]["posicion"] == 1
     assert all(e["ataque"] for e in d["equipos"])
+
+
+def test_otras_competiciones_sin_modelo(tmp_path):
+    """Premier y Champions salen en cuotas.json, pero el modelo (hecho con LaLiga) no se usa en ellas."""
+    (tmp_path / "estadisticas").mkdir()
+    for f in (RAIZ / "tests" / "datos").glob("2*.csv"):
+        (tmp_path / "estadisticas" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    cuotas = {"partidos": [
+        {"liga": "LaLiga", "fecha": "2026-12-19T17:30:00.000Z", "local": "Osasuna", "visitante": "Villarreal"},
+        # dos equipos españoles, pero en la Champions: sin probabilidades del modelo
+        {"liga": "Champions League", "fecha": "2026-12-20T20:00:00.000Z", "local": "Betis", "visitante": "Villarreal"},
+        {"liga": "Premier League", "fecha": "2026-12-20T15:00:00.000Z", "local": "Arsenal", "visitante": "Chelsea"},
+    ]}
+    (tmp_path / "cuotas.json").write_text(json.dumps(cuotas), encoding="utf-8")
+    d = generar(tmp_path, date(2026, 12, 16))
+    assert [p["disponible"] for p in d["partidos"]] == [True, False, False]

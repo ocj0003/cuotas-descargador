@@ -13,6 +13,7 @@ from .tabla import fichas, temporada_de
 # Temporadas antiguas (fijas, las mismas de la validación) + las que mantiene el descargador
 CARPETAS = ["validacion/datos", "estadisticas"]
 POCOS_PARTIDOS = 10  # un equipo con menos partidos en la ventana del modelo: se avisa en la app
+LIGA_MODELO = "LaLiga"  # la única competición con la que se ha probado el modelo
 
 _APP_A_FD = {v: k for k, v in NOMBRES_APP.items()}
 
@@ -59,7 +60,9 @@ def generar(raiz: Path, hoy: date, ahora: datetime | None = None, seguimiento: d
     for p in cuotas.get("partidos", []):
         fl, fv = a_football_data(p["local"]), a_football_data(p["visitante"])
         base = {"fecha": p["fecha"], "local": p["local"], "visitante": p["visitante"]}
-        if not modelo.listo or not fl or not fv:
+        # El modelo está hecho con partidos de LaLiga: en otras competiciones no se usa
+        # (aunque jueguen equipos españoles, p. ej. en la Champions)
+        if p.get("liga", LIGA_MODELO) != LIGA_MODELO or not modelo.listo or not fl or not fv:
             salida_partidos.append({**base, "disponible": False})
             continue
         pr = modelo.predecir(fl, fv)

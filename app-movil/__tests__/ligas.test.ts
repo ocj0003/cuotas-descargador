@@ -1,0 +1,28 @@
+import { filtrarLiga, ligasDe, nombreCortoLiga, tieneModelo } from '../src/logica/ligas';
+
+const p = (liga: string, local = 'A') => ({ liga, local });
+
+describe('ligas', () => {
+  test('salen en orden fijo, aunque lleguen mezcladas', () => {
+    expect(ligasDe([p('Champions League'), p('LaLiga'), p('Premier League'), p('LaLiga')]))
+      .toEqual(['LaLiga', 'Premier League', 'Champions League']);
+  });
+
+  test('una liga nueva va detrás y las vacías no salen', () => {
+    expect(ligasDe([p('Serie A'), p('LaLiga'), p('')])).toEqual(['LaLiga', 'Serie A']);
+    expect(ligasDe([])).toEqual([]);
+  });
+
+  test('filtrar: null deja todas', () => {
+    const todos = [p('LaLiga', 'x'), p('Premier League', 'y')];
+    expect(filtrarLiga(todos, null)).toHaveLength(2);
+    expect(filtrarLiga(todos, 'Premier League').map((x) => x.local)).toEqual(['y']);
+  });
+
+  test('nombres cortos y modelo solo en LaLiga', () => {
+    expect(nombreCortoLiga('Champions League')).toBe('Champions');
+    expect(nombreCortoLiga('LaLiga')).toBe('LaLiga');
+    expect(tieneModelo('LaLiga')).toBe(true);
+    expect(tieneModelo('Premier League')).toBe(false);
+  });
+});
