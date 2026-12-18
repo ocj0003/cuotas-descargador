@@ -3,7 +3,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Seccion, T, Tarjeta } from '../componentes/Base';
+import { Segmentado, Seccion, T, Tarjeta } from '../componentes/Base';
 import { BotonVolver } from '../componentes/BotonVolver';
 import { Distintivo } from '../componentes/Equipo';
 import { AvisoResponsable, Cargando, Vacio } from '../componentes/Estados';
@@ -11,7 +11,8 @@ import { Forma } from '../componentes/Forma';
 import { Pantalla } from '../componentes/Pantalla';
 import { useDatos } from '../datos/DatosContext';
 import type { FichaEquipo } from '../datos/tipos';
-import { fichaEquipo, filasComparacion } from '../logica/analisis';
+import { filasComparacion } from '../logica/analisis';
+import { ligaDe, ligasDe, nombreCortoLiga } from '../logica/ligas';
 import { colores, espacio, fuentes, radio } from '../tema';
 
 type Lado = 'a' | 'b';
@@ -32,16 +33,26 @@ function Cabecera({ ficha, alPulsar, activo }: { ficha: FichaEquipo; alPulsar: (
 export default function Comparar() {
   const params = useLocalSearchParams<{ a?: string; b?: string }>();
   const { datos } = useDatos();
-  const equipos = datos?.analisis?.equipos ?? [];
+  const todos = datos?.analisis?.equipos ?? [];
+  const ligas = ligasDe(todos.map((e) => ({ liga: ligaDe(e) })));
+  // Se empieza por la liga del equipo que llega en la dirección (p. ej. desde un partido de la Premier)
+  const ligaInicial = ligaDe(todos.find((e) => e.nombre === params.a) ?? {});
+  const [ligaElegida, setLiga] = useState(ligaInicial);
+  const liga = ligas.includes(ligaElegida) ? ligaElegida : (ligas[0] ?? 'LaLiga');
+  // Solo se comparan equipos de la misma liga
+  const equipos = todos.filter((e) => ligaDe(e) === liga);
   const [elegidos, setElegidos] = useState<{ a?: string; b?: string }>({ a: params.a, b: params.b });
   const [eligiendo, setEligiendo] = useState<Lado | null>(null);
+  const infoLiga = datos?.analisis?.ligas?.find((l) => l.liga === liga);
+  const temporada = infoLiga?.temporada ?? datos?.analisis?.temporada;
+  const datosHasta = infoLiga?.datos_hasta ?? datos?.analisis?.datos_hasta ?? '';
   if (!datos) return <Cargando />;
   if (!equipos.length) {
     return <Pantalla><BotonVolver /><Vacio titulo="Sin datos de equipos" texto="Todavía no hay estadísticas de los equipos. Vuelve a intentarlo más tarde." /></Pantalla>;
   }
 
-  const a = fichaEquipo(datos.analisis, elegidos.a) ?? equipos[0];
-  const b = fichaEquipo(datos.analisis, elegidos.b) ?? equipos.find((e) => e.nombre !== a.nombre) ?? equipos[1];
+  const a = equipos.find((e) => e.nombre === elegidos.a) ?? equipos[0];
+  const b = equipos.find((e) => e.nombre === elegidos.b && e.nombre !== a.nombre) ?? equipos.find((e) => e.nombre !== a.nombre) ?? equipos[1];
   const filas = filasComparacion(a, b);
   const elegir = (nombre: string) => {
     if (!eligiendo) return;
@@ -54,8 +65,14 @@ export default function Comparar() {
       <BotonVolver />
       <T v="titulo">Comparar equipos</T>
       <T v="pequeno" style={{ marginTop: espacio.xs, marginBottom: espacio.l }}>
-        LaLiga {datos.analisis?.temporada} · toca un equipo para cambiarlo
+        {liga} {temporada} · toca un equipo para cambiarlo
       </T>
+      {ligas.length > 1 && (
+        <View style={{ marginBottom: espacio.m }}>
+          <Segmentado opciones={ligas.map((l) => ({ clave: l, texto: nombreCortoLiga(l) }))} valor={liga}
+            alCambiar={(l) => { setLiga(l); setElegidos({}); setEligiendo(null); }} />
+        </View>
+      )}
 
       <View style={{ flexDirection: 'row', gap: espacio.s, alignItems: 'stretch' }}>
         <Cabecera ficha={a} activo={eligiendo === 'a'} alPulsar={() => setEligiendo(eligiendo === 'a' ? null : 'a')} />
@@ -99,9 +116,9 @@ export default function Comparar() {
           {filas.map((f) => <Fila key={f.etiqueta} {...f} />)}
         </Tarjeta>
         <T v="pequeno" style={{ marginTop: espacio.s }}>
-          En verde, el que sale mejor en cada dato. Clasificación por puntos, diferencia de goles y goles a favor (aproximada: LaLiga desempata antes por los partidos entre ellos).
+          En verde, el que sale mejor en cada dato. Clasificación por puntos, diferencia de goles y goles a favor (aproximada: algunas ligas desempatan antes por los partidos entre ellos).
           Ataque y defensa salen de nuestro modelo: 100 es un equipo medio y más es mejor.
-          Datos hasta el {datos.analisis?.datos_hasta.split('-').reverse().join('/')}.
+          Datos hasta el {datosHasta.split('-').reverse().join('/')}.
         </T>
       </Seccion>
       <AvisoResponsable />

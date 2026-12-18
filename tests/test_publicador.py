@@ -61,3 +61,26 @@ def _peticion_de_prueba(clave):
     req = abrir.call_args[0][0]
     assert req.full_url == "https://abc.supabase.co/rest/v1/picks" and req.get_method() == "POST"
     return req
+
+
+def test_cada_pick_con_su_liga():
+    """Los picks de la Premier se firman con su liga; los que no la dicen, con LaLiga."""
+    from datetime import datetime, timezone
+    from publicador.publicar import publicar_picks
+
+    class Cliente:
+        def __init__(self):
+            self.filas = []
+
+        def leer(self, tabla, columnas, filtros=None):
+            return []
+
+        def insertar(self, tabla, fila):
+            self.filas.append(fila)
+
+    c = Cliente()
+    premier = {**PICK, "id_partido": "p2", "liga": "Premier League"}
+    antiguo = {k: v for k, v in PICK.items() if k != "liga"}
+    publicar_picks(c, [premier, antiguo], datetime(2020, 1, 1, tzinfo=timezone.utc))
+    ligas = [json.loads(f["canonico"])["liga"] for f in c.filas]
+    assert ligas == ["Premier League", "LaLiga"]

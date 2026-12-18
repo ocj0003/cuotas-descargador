@@ -589,6 +589,132 @@ const NOMBRES_APP: [(&str, &str); 24] = [
     ("Las Palmas", "Las Palmas"),
 ];
 
+// --- Premier League (football-data E0) ---
+// Palabras clave en orden: las de dos palabras ("manchester city", "west ham")
+// antes que las sueltas, para no confundir equipos.
+const EQUIPOS_PREMIER: [(&str, &[&str]); 46] = [
+    ("Man City", &["manchester city", "man city"]),
+    ("Man United", &["manchester united", "manchester utd", "man united", "man utd"]),
+    ("Sheffield United", &["sheffield united", "sheffield utd"]),
+    ("Sheffield Weds", &["sheffield wednesday", "sheffield weds"]),
+    ("West Ham", &["west ham"]),
+    ("West Brom", &["west brom"]),
+    ("Nott'm Forest", &["nottingham", "nott'm"]),
+    ("Wolves", &["wolverhampton", "wolves"]),
+    ("Tottenham", &["tottenham"]),
+    ("Newcastle", &["newcastle"]),
+    ("Brighton", &["brighton"]),
+    ("Crystal Palace", &["crystal palace"]),
+    ("Aston Villa", &["aston villa"]),
+    ("Bristol City", &["bristol city"]),
+    ("QPR", &["queens park", "qpr"]),
+    ("Arsenal", &["arsenal"]),
+    ("Bournemouth", &["bournemouth"]),
+    ("Brentford", &["brentford"]),
+    ("Burnley", &["burnley"]),
+    ("Chelsea", &["chelsea"]),
+    ("Coventry", &["coventry"]),
+    ("Everton", &["everton"]),
+    ("Fulham", &["fulham"]),
+    ("Hull", &["hull city"]),
+    ("Ipswich", &["ipswich"]),
+    ("Leeds", &["leeds"]),
+    ("Leicester", &["leicester"]),
+    ("Liverpool", &["liverpool"]),
+    ("Southampton", &["southampton"]),
+    ("Sunderland", &["sunderland"]),
+    ("Luton", &["luton"]),
+    ("Norwich", &["norwich"]),
+    ("Watford", &["watford"]),
+    ("Middlesbrough", &["middlesbrough"]),
+    ("Stoke", &["stoke"]),
+    ("Swansea", &["swansea"]),
+    ("Cardiff", &["cardiff"]),
+    ("Millwall", &["millwall"]),
+    ("Blackburn", &["blackburn"]),
+    ("Derby", &["derby county"]),
+    ("Preston", &["preston"]),
+    ("Portsmouth", &["portsmouth"]),
+    ("Wrexham", &["wrexham"]),
+    ("Birmingham", &["birmingham"]),
+    ("Charlton", &["charlton"]),
+    ("Oxford", &["oxford"]),
+];
+
+/// Nombre que se enseña en la app para cada equipo de la Premier (football-data -> app)
+const NOMBRES_APP_PREMIER: [(&str, &str); 46] = [
+    ("Man City", "Manchester City"),
+    ("Man United", "Manchester United"),
+    ("Sheffield United", "Sheffield United"),
+    ("Sheffield Weds", "Sheffield Wednesday"),
+    ("West Ham", "West Ham"),
+    ("West Brom", "West Brom"),
+    ("Nott'm Forest", "Nottingham Forest"),
+    ("Wolves", "Wolves"),
+    ("Tottenham", "Tottenham"),
+    ("Newcastle", "Newcastle"),
+    ("Brighton", "Brighton"),
+    ("Crystal Palace", "Crystal Palace"),
+    ("Aston Villa", "Aston Villa"),
+    ("Bristol City", "Bristol City"),
+    ("QPR", "QPR"),
+    ("Arsenal", "Arsenal"),
+    ("Bournemouth", "Bournemouth"),
+    ("Brentford", "Brentford"),
+    ("Burnley", "Burnley"),
+    ("Chelsea", "Chelsea"),
+    ("Coventry", "Coventry"),
+    ("Everton", "Everton"),
+    ("Fulham", "Fulham"),
+    ("Hull", "Hull City"),
+    ("Ipswich", "Ipswich"),
+    ("Leeds", "Leeds"),
+    ("Leicester", "Leicester"),
+    ("Liverpool", "Liverpool"),
+    ("Southampton", "Southampton"),
+    ("Sunderland", "Sunderland"),
+    ("Luton", "Luton"),
+    ("Norwich", "Norwich"),
+    ("Watford", "Watford"),
+    ("Middlesbrough", "Middlesbrough"),
+    ("Stoke", "Stoke"),
+    ("Swansea", "Swansea"),
+    ("Cardiff", "Cardiff"),
+    ("Millwall", "Millwall"),
+    ("Blackburn", "Blackburn"),
+    ("Derby", "Derby"),
+    ("Preston", "Preston"),
+    ("Portsmouth", "Portsmouth"),
+    ("Wrexham", "Wrexham"),
+    ("Birmingham", "Birmingham"),
+    ("Charlton", "Charlton"),
+    ("Oxford", "Oxford"),
+];
+
+/// Nombre de football-data de un equipo según la liga ("SP1" = LaLiga, "E0" = Premier)
+pub fn nombre_fd_liga(codigo_liga: &str, nombre_oddspapi: &str) -> Option<&'static str> {
+    match codigo_liga {
+        "SP1" => nombre_football_data(nombre_oddspapi),
+        "E0" => {
+            let n = normalizar(nombre_oddspapi);
+            EQUIPOS_PREMIER
+                .iter()
+                .find(|(_, claves)| claves.iter().any(|c| n.contains(c)))
+                .map(|(fd, _)| *fd)
+        }
+        _ => None,
+    }
+}
+
+/// Nombre de la app de un equipo según la liga (o None si no se conoce)
+pub fn nombre_app_liga(codigo_liga: &str, nombre_oddspapi: &str) -> Option<String> {
+    let fd = nombre_fd_liga(codigo_liga, nombre_oddspapi)?;
+    Some(match codigo_liga {
+        "E0" => NOMBRES_APP_PREMIER.iter().find(|(f, _)| *f == fd).map_or(fd, |(_, app)| *app).to_string(),
+        _ => nombre_desde_fd(fd),
+    })
+}
+
 /// Nombre de la app a partir del nombre de football-data
 fn nombre_desde_fd(fd: &str) -> String {
     NOMBRES_APP
@@ -598,6 +724,7 @@ fn nombre_desde_fd(fd: &str) -> String {
 }
 
 /// Nombre de la app a partir del nombre de OddsPapi ("RC Deportivo de A Coruna" -> "Deportivo")
+#[allow(dead_code)] // lo usa src/bin/exportar_paridad.rs
 pub fn nombre_app(nombre_oddspapi: &str) -> String {
     match nombre_football_data(nombre_oddspapi) {
         Some(fd) => nombre_desde_fd(fd),
@@ -633,6 +760,9 @@ pub struct Pick {
     pub probabilidad: f64, // en %
     pub valor: f64,        // en %
     pub apuesta: Apuesta,
+    // Liga del pick ("LaLiga", "Premier League"). Los picks antiguos no la tienen: son de LaLiga.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub liga: Option<String>,
     // Datos que explican el pick (los picks antiguos no lo tienen)
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub detalle: Option<Detalle>,
@@ -777,6 +907,7 @@ pub fn mejor_apuesta(
                 probabilidad: (prob * 1000.0).round() / 10.0,
                 valor: (valor * 1000.0).round() / 10.0,
                 apuesta,
+                liga: None,
                 detalle: None,
             }, clave));
         }

@@ -1,5 +1,5 @@
 /** Reglas de la app: qué picks son de la jornada, cuál es el destacado, filtros y probabilidades de mercado. */
-import type { Estado, Partido, Pick } from '../datos/tipos';
+import type { Estadisticas, EstadisticaCategoria, Estado, Partido, Pick } from '../datos/tipos';
 import { diaCorto, diaLargo, diaMadrid } from './formato';
 
 const TRES_HORAS = 3 * 60 * 60 * 1000;
@@ -73,4 +73,33 @@ export function partidosPorDia(partidos: Partido[]): DiaPartidos[] {
     d.partidos.push(p);
   }
   return dias;
+}
+
+/** Las mismas cuentas que la vista "estadisticas" de Supabase, pero de una lista de picks (p. ej. una liga). */
+export function estadisticasDe(picks: Pick[]): Estadisticas {
+  const cuenta = (e: Estado) => picks.filter((p) => p.estado === e).length;
+  const aciertos = cuenta('acierto');
+  const fallos = cuenta('fallo');
+  const terminados = aciertos + fallos;
+  const beneficio = picks.reduce((s, p) => s + (p.beneficio ?? 0), 0);
+  const media = (f: (p: Pick) => number) => (picks.length ? picks.reduce((s, p) => s + f(p), 0) / picks.length : null);
+  const redondear = (x: number | null, d: number) => (x === null ? null : Math.round(x * 10 ** d) / 10 ** d);
+  return {
+    picks: picks.length, aciertos, fallos, nulos: cuenta('nulo'), pendientes: cuenta('pendiente'),
+    beneficio_unidades: Math.round(beneficio * 100) / 100,
+    yield_pct: terminados ? redondear((100 * beneficio) / terminados, 1) : null,
+    acierto_pct: terminados ? redondear((100 * aciertos) / terminados, 1) : null,
+    cuota_media: redondear(media((p) => p.cuota), 2),
+    probabilidad_media: redondear(media((p) => p.probabilidad), 1),
+  };
+}
+
+/** Lo mismo que la vista "estadisticas_por_categoria", de una lista de picks. Más picks primero. */
+export function porCategoriaDe(picks: Pick[]): EstadisticaCategoria[] {
+  const grupos = new Map<string, Pick[]>();
+  for (const p of picks) grupos.set(p.categoria, [...(grupos.get(p.categoria) ?? []), p]);
+  return [...grupos.entries()].map(([categoria, lista]) => {
+    const e = estadisticasDe(lista);
+    return { categoria, picks: e.picks, aciertos: e.aciertos, fallos: e.fallos, beneficio_unidades: e.beneficio_unidades, yield_pct: e.yield_pct };
+  }).sort((a, b) => b.picks - a.picks);
 }

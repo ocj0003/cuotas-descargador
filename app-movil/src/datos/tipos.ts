@@ -128,6 +128,7 @@ export interface PartidoForma {
 
 export interface FichaEquipo extends Resumen {
   nombre: string;
+  liga?: string;            // 'LaLiga' o 'Premier League' (los análisis antiguos no la tienen: LaLiga)
   posicion: number;
   dg: number;
   casa: Resumen;
@@ -178,6 +179,8 @@ export interface Analisis {
   partidos: PrediccionPartido[];
   equipos: FichaEquipo[];
   movimientos?: Movimientos | null;
+  /** Una entrada por liga con modelo (los análisis antiguos no la tienen). */
+  ligas?: { liga: string; partidos_usados: number; listo: boolean; datos_hasta: string; temporada: string }[];
 }
 
 export interface Datos {

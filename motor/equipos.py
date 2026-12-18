@@ -81,3 +81,133 @@ def nombre_app(nombre_oddspapi: str) -> str:
     """'RC Deportivo de A Coruna' -> 'Deportivo'."""
     fd = nombre_football_data(nombre_oddspapi)
     return nombre_desde_fd(fd) if fd else nombre_oddspapi
+
+
+# ---------------------------------------------------------------------
+#  Premier League (football-data E0). Igual que en src/modelo.rs
+#  (una prueba comprueba que las dos tablas no se separan).
+# ---------------------------------------------------------------------
+EQUIPOS_PREMIER = [
+    ("Man City", ["manchester city", "man city"]),
+    ("Man United", ["manchester united", "manchester utd", "man united", "man utd"]),
+    ("Sheffield United", ["sheffield united", "sheffield utd"]),
+    ("Sheffield Weds", ["sheffield wednesday", "sheffield weds"]),
+    ("West Ham", ["west ham"]),
+    ("West Brom", ["west brom"]),
+    ("Nott'm Forest", ["nottingham", "nott'm"]),
+    ("Wolves", ["wolverhampton", "wolves"]),
+    ("Tottenham", ["tottenham"]),
+    ("Newcastle", ["newcastle"]),
+    ("Brighton", ["brighton"]),
+    ("Crystal Palace", ["crystal palace"]),
+    ("Aston Villa", ["aston villa"]),
+    ("Bristol City", ["bristol city"]),
+    ("QPR", ["queens park", "qpr"]),
+    ("Arsenal", ["arsenal"]),
+    ("Bournemouth", ["bournemouth"]),
+    ("Brentford", ["brentford"]),
+    ("Burnley", ["burnley"]),
+    ("Chelsea", ["chelsea"]),
+    ("Coventry", ["coventry"]),
+    ("Everton", ["everton"]),
+    ("Fulham", ["fulham"]),
+    ("Hull", ["hull city"]),
+    ("Ipswich", ["ipswich"]),
+    ("Leeds", ["leeds"]),
+    ("Leicester", ["leicester"]),
+    ("Liverpool", ["liverpool"]),
+    ("Southampton", ["southampton"]),
+    ("Sunderland", ["sunderland"]),
+    ("Luton", ["luton"]),
+    ("Norwich", ["norwich"]),
+    ("Watford", ["watford"]),
+    ("Middlesbrough", ["middlesbrough"]),
+    ("Stoke", ["stoke"]),
+    ("Swansea", ["swansea"]),
+    ("Cardiff", ["cardiff"]),
+    ("Millwall", ["millwall"]),
+    ("Blackburn", ["blackburn"]),
+    ("Derby", ["derby county"]),
+    ("Preston", ["preston"]),
+    ("Portsmouth", ["portsmouth"]),
+    ("Wrexham", ["wrexham"]),
+    ("Birmingham", ["birmingham"]),
+    ("Charlton", ["charlton"]),
+    ("Oxford", ["oxford"]),
+]
+
+NOMBRES_APP_PREMIER = {
+    "Man City": "Manchester City",
+    "Man United": "Manchester United",
+    "Sheffield United": "Sheffield United",
+    "Sheffield Weds": "Sheffield Wednesday",
+    "West Ham": "West Ham",
+    "West Brom": "West Brom",
+    "Nott'm Forest": "Nottingham Forest",
+    "Wolves": "Wolves",
+    "Tottenham": "Tottenham",
+    "Newcastle": "Newcastle",
+    "Brighton": "Brighton",
+    "Crystal Palace": "Crystal Palace",
+    "Aston Villa": "Aston Villa",
+    "Bristol City": "Bristol City",
+    "QPR": "QPR",
+    "Arsenal": "Arsenal",
+    "Bournemouth": "Bournemouth",
+    "Brentford": "Brentford",
+    "Burnley": "Burnley",
+    "Chelsea": "Chelsea",
+    "Coventry": "Coventry",
+    "Everton": "Everton",
+    "Fulham": "Fulham",
+    "Hull": "Hull City",
+    "Ipswich": "Ipswich",
+    "Leeds": "Leeds",
+    "Leicester": "Leicester",
+    "Liverpool": "Liverpool",
+    "Southampton": "Southampton",
+    "Sunderland": "Sunderland",
+    "Luton": "Luton",
+    "Norwich": "Norwich",
+    "Watford": "Watford",
+    "Middlesbrough": "Middlesbrough",
+    "Stoke": "Stoke",
+    "Swansea": "Swansea",
+    "Cardiff": "Cardiff",
+    "Millwall": "Millwall",
+    "Blackburn": "Blackburn",
+    "Derby": "Derby",
+    "Preston": "Preston",
+    "Portsmouth": "Portsmouth",
+    "Wrexham": "Wrexham",
+    "Birmingham": "Birmingham",
+    "Charlton": "Charlton",
+    "Oxford": "Oxford",
+}
+
+# Tablas de cada liga: código de football-data -> (palabras clave, nombres de la app)
+TABLAS = {"SP1": (EQUIPOS, NOMBRES_APP), "E0": (EQUIPOS_PREMIER, NOMBRES_APP_PREMIER)}
+
+
+def nombre_fd_liga(codigo: str, nombre_oddspapi: str):
+    """Nombre de football-data según la liga ("SP1" = LaLiga, "E0" = Premier) o None."""
+    if codigo not in TABLAS:
+        return None
+    n = normalizar(nombre_oddspapi)
+    for fd, claves in TABLAS[codigo][0]:
+        if any(c in n for c in claves):
+            return fd
+    return None
+
+
+def nombre_desde_fd_liga(codigo: str, fd: str) -> str:
+    """'Man City' -> 'Manchester City' (en la liga indicada)."""
+    return TABLAS.get(codigo, ({}, {}))[1].get(fd, fd)
+
+
+def fd_desde_app(codigo: str, nombre_app: str):
+    """Del nombre que enseña la app al de football-data ('Manchester City' -> 'Man City')."""
+    if codigo not in TABLAS:
+        return None
+    inverso = {app: fd for fd, app in TABLAS[codigo][1].items()}
+    return inverso.get(nombre_app) or nombre_fd_liga(codigo, nombre_app)

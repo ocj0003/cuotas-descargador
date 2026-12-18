@@ -5,7 +5,7 @@
 //     una petición por casa trae las 3 ligas a la vez.
 //  3. Busca la mejor cuota de cada resultado (1, X, 2).
 //  4. Con las estadísticas de football-data.co.uk elige los 3 picks de la jornada
-//     (solo LaLiga: es la liga con la que está validado el modelo).
+//     de cada liga con modelo (LaLiga y Premier; la Champions solo tiene cuotas).
 //  5. Lo guarda todo en cuotas.json (lo que lee la app) y apunta los picks
 //     en historial.json para llevar la cuenta de aciertos y fallos.
 // =====================================================================
@@ -29,21 +29,30 @@ fn url_api() -> String {
 // Fútbol = 10 (según la documentación de OddsPapi)
 const ID_FUTBOL: u32 = 10;
 
-/// Una competición: id en OddsPapi, nombre que ve el usuario y si tiene picks.
+/// Una competición: id en OddsPapi, nombre que ve el usuario y sus estadísticas.
 #[derive(Clone, Copy)]
 struct Liga {
     id: u64,
     nombre: &'static str,
-    // Solo LaLiga: el modelo de picks se ha validado con partidos de LaLiga
-    con_picks: bool,
+    // Archivo de football-data.co.uk con sus partidos ("SP1", "E0"). Sin él no hay modelo ni picks.
+    codigo_fd: Option<&'static str>,
+    // Carpeta donde se guarda la copia de sus estadísticas
+    carpeta: &'static str,
+}
+
+impl Liga {
+    fn con_picks(&self) -> bool {
+        self.codigo_fd.is_some()
+    }
 }
 
 // Ids de la documentación de OddsPapi: LaLiga 8, Premier League 17, Champions 7.
 // OJO: la petición por torneo admite como mucho 3 torneos.
+// La Premier se validó con 3 temporadas (informes/premier/resultado.txt).
 const LIGAS: [Liga; 3] = [
-    Liga { id: 8, nombre: "LaLiga", con_picks: true },
-    Liga { id: 17, nombre: "Premier League", con_picks: false },
-    Liga { id: 7, nombre: "Champions League", con_picks: false },
+    Liga { id: 8, nombre: "LaLiga", codigo_fd: Some("SP1"), carpeta: "estadisticas" },
+    Liga { id: 17, nombre: "Premier League", codigo_fd: Some("E0"), carpeta: "estadisticas/premier" },
+    Liga { id: 7, nombre: "Champions League", codigo_fd: None, carpeta: "" },
 ];
 
 // Cuántos días hacia delante buscamos partidos
@@ -169,7 +178,6 @@ struct ResumenHistorial {
 
 const ARCHIVO_HISTORIAL: &str = "historial.json";
 const ARCHIVO_CATALOGO: &str = "mercados_cache.json";
-const CARPETA_ESTADISTICAS: &str = "estadisticas";
 
 // ---------------------------------------------------------------------
 //  Programa principal
@@ -210,8 +218,13 @@ fn main() {
     }
 
     // Datos para el modelo: partidos jugados (football-data) y catálogo de mercados (OddsPapi)
-    let jugados = cargar_football_data();
-    println!("Partidos jugados cargados para las estadísticas: {}", jugados.len());
+    // Partidos jugados de cada liga con modelo (clave: nombre de la liga)
+    let mut jugados: HashMap<&str, Vec<PartidoJugado>> = HashMap::new();
+    for liga in LIGAS.iter().filter(|l| l.con_picks()) {
+        let de_la_liga = cargar_football_data(liga);
+        println!("Partidos jugados de {} para las estadísticas: {}", liga.nombre, de_la_liga.len());
+        jugados.insert(liga.nombre, de_la_liga);
+    }
     let catalogo = modelo::traducir_catalogo(&cargar_catalogo(&api_key, modo_prueba));
     println!("Mercados del catálogo que sabe analizar el modelo: {}\n", catalogo.len());
 
@@ -241,7 +254,7 @@ fn main() {
             ejemplo_cuotas[&id].clone()
         } else if let Some(c) = cuotas_torneos.remove(&id) {
             c
-        } else if liga.con_picks && rescates < MAX_PARTIDOS_RESCATE {
+        } else if liga.nombre == LIGAS[0].nombre && rescates < MAX_PARTIDOS_RESCATE {
             // Plan B (solo LaLiga): pedir las cuotas de este partido como antes
             rescates += 1;
             println!("Descargando cuotas de {local} vs {visitante} (partido a partido)...");
@@ -252,15 +265,18 @@ fn main() {
         };
 
         // La mejor apuesta de este partido según el modelo (solo en las ligas con picks)
-        if liga.con_picks {
-            if let Some(pick) = analizar_partido(&cuotas, &jugados, &catalogo, &id, &fecha, &local, &visitante) {
+        if let (Some(codigo), Some(jugados_liga)) = (liga.codigo_fd, jugados.get(liga.nombre)) {
+            if let Some(mut pick) =
+                analizar_partido(&cuotas, codigo, jugados_liga, &catalogo, &id, &fecha, &local, &visitante)
+            {
+                pick.liga = Some(liga.nombre.to_string());
                 candidatos.push(pick);
             }
         }
 
         // En la app se enseña el nombre corto ("Deportivo" en vez de "RC Deportivo de A Coruna")
-        let local = nombre_para_app(&local);
-        let visitante = nombre_para_app(&visitante);
+        let local = nombre_para_app(liga.codigo_fd, &local);
+        let visitante = nombre_para_app(liga.codigo_fd, &visitante);
         if let Some(resumen) = calcular_mejores_cuotas(&cuotas, liga.nombre, local, visitante, fecha) {
             todos.push(resumen);
         } else {
@@ -271,15 +287,15 @@ fn main() {
         println!("\n⚠️  {rescates} partidos de LaLiga se han pedido uno a uno (gastan 1 petición cada uno).");
     }
 
-    // Los 3 picks de la jornada: los de más probabilidad entre los que tienen valor
-    candidatos.sort_by(|a, b| b.probabilidad.total_cmp(&a.probabilidad));
-    let picks: Vec<Pick> = candidatos.into_iter().take(modelo::MAX_PICKS).collect();
+    // Los 3 picks de la jornada de cada liga: los de más probabilidad entre los que tienen valor
+    let picks = elegir_picks(candidatos);
 
     println!("\n🏆 PICKS DE LA JORNADA: {}", picks.len());
     for (i, p) in picks.iter().enumerate() {
         println!(
-            "   {}. {} - {} · {} · {:.2} ({}) · prob {:.1} % · valor +{:.1} %",
-            i + 1, p.local, p.visitante, p.texto, p.cuota, p.casa, p.probabilidad, p.valor
+            "   {}. [{}] {} - {} · {} · {:.2} ({}) · prob {:.1} % · valor +{:.1} %",
+            i + 1, p.liga.as_deref().unwrap_or("LaLiga"), p.local, p.visitante, p.texto, p.cuota, p.casa,
+            p.probabilidad, p.valor
         );
     }
     if picks.is_empty() {
@@ -318,9 +334,23 @@ fn main() {
 //  Modelo de picks
 // ---------------------------------------------------------------------
 
+/// Los MAX_PICKS picks de más probabilidad de cada liga (LaLiga primero, luego la Premier)
+fn elegir_picks(candidatos: Vec<Pick>) -> Vec<Pick> {
+    let mut picks = Vec::new();
+    for liga in &LIGAS {
+        let mut de_la_liga: Vec<Pick> =
+            candidatos.iter().filter(|p| p.liga.as_deref() == Some(liga.nombre)).cloned().collect();
+        de_la_liga.sort_by(|a, b| b.probabilidad.total_cmp(&a.probabilidad));
+        picks.extend(de_la_liga.into_iter().take(modelo::MAX_PICKS));
+    }
+    picks
+}
+
 /// Busca la mejor apuesta de un partido (o None si no hay ninguna con valor)
+#[allow(clippy::too_many_arguments)]
 fn analizar_partido(
     cuotas: &Value,
+    codigo_liga: &str,
     jugados: &[PartidoJugado],
     catalogo: &std::collections::HashMap<String, std::collections::HashMap<String, modelo::Apuesta>>,
     id: &str,
@@ -329,7 +359,7 @@ fn analizar_partido(
     visitante: &str,
 ) -> Option<Pick> {
     let (Some(local_fd), Some(visitante_fd)) =
-        (modelo::nombre_football_data(local), modelo::nombre_football_data(visitante))
+        (modelo::nombre_fd_liga(codigo_liga, local), modelo::nombre_fd_liga(codigo_liga, visitante))
     else {
         println!("   ⚠️  No sé cómo se llama {local} o {visitante} en football-data. Partido sin pick.");
         return None;
@@ -343,18 +373,22 @@ fn analizar_partido(
         &cuotas["data"]["bookmakerOdds"]
     };
 
-    let local_app = modelo::nombre_app(local);
-    let visitante_app = modelo::nombre_app(visitante);
+    let local_app = nombre_para_app(Some(codigo_liga), local);
+    let visitante_app = nombre_para_app(Some(codigo_liga), visitante);
     modelo::mejor_apuesta(
         casas_api, &CASAS, catalogo, &prevision, id, fecha, &local_app, &visitante_app, local_fd, visitante_fd,
         jugados, dia,
     )
 }
 
-/// Descarga los partidos jugados de esta temporada y la anterior (football-data.co.uk).
-/// Cada descarga buena se guarda en la carpeta "estadisticas" (plan B si otro día falla).
+/// Descarga los partidos jugados de una liga, de esta temporada y la anterior (football-data.co.uk).
+/// Cada descarga buena se guarda en la carpeta de la liga (plan B si otro día falla).
 /// Para probar sin internet: variable FOOTBALL_DATA_DIR con archivos 2627.csv, 2526.csv...
-fn cargar_football_data() -> Vec<PartidoJugado> {
+/// (los de la Premier, en su subcarpeta "premier").
+fn cargar_football_data(liga: &Liga) -> Vec<PartidoJugado> {
+    let Some(codigo) = liga.codigo_fd else {
+        return Vec::new();
+    };
     use chrono::Datelike;
     let hoy = chrono::Utc::now().date_naive();
     let anio = if hoy.month() >= 7 { hoy.year() } else { hoy.year() - 1 };
@@ -370,16 +404,21 @@ fn cargar_football_data() -> Vec<PartidoJugado> {
         .build()
         .expect("No se pudo crear el cliente HTTP");
 
-    let _ = fs::create_dir_all(CARPETA_ESTADISTICAS);
+    let _ = fs::create_dir_all(liga.carpeta);
+    // Subcarpeta de la liga dentro de "estadisticas" ("" para LaLiga, "premier"...)
+    let subcarpeta = liga.carpeta.strip_prefix("estadisticas").unwrap_or("").trim_start_matches('/');
     let mut jugados = Vec::new();
 
     for temporada in &temporadas {
-        let copia = format!("{CARPETA_ESTADISTICAS}/{temporada}.csv");
+        let copia = format!("{}/{temporada}.csv", liga.carpeta);
 
         let texto = match env::var("FOOTBALL_DATA_DIR") {
-            Ok(carpeta) => fs::read_to_string(format!("{carpeta}/{temporada}.csv")).unwrap_or_default(),
+            Ok(carpeta) => {
+                let carpeta = if subcarpeta.is_empty() { carpeta } else { format!("{carpeta}/{subcarpeta}") };
+                fs::read_to_string(format!("{carpeta}/{temporada}.csv")).unwrap_or_default()
+            }
             Err(_) => {
-                let url = format!("https://www.football-data.co.uk/mmz4281/{temporada}/SP1.csv");
+                let url = format!("https://www.football-data.co.uk/mmz4281/{temporada}/{codigo}.csv");
                 let descarga = cliente
                     .get(&url)
                     .send()
@@ -387,7 +426,7 @@ fn cargar_football_data() -> Vec<PartidoJugado> {
                     .and_then(|r| r.text());
                 match descarga {
                     Ok(t) if t.contains("HomeTeam") => {
-                        println!("   Estadísticas {temporada}: descargadas");
+                        println!("   Estadísticas {} {temporada}: descargadas", liga.nombre);
                         let _ = fs::write(&copia, &t);
                         t
                     }
@@ -396,7 +435,7 @@ fn cargar_football_data() -> Vec<PartidoJugado> {
                             Err(e) => e.to_string(),
                             Ok(_) => "la respuesta no es un CSV".to_string(),
                         };
-                        println!("   ⚠️  Estadísticas {temporada}: no se pudieron descargar ({motivo})");
+                        println!("   ⚠️  Estadísticas {} {temporada}: no se pudieron descargar ({motivo})", liga.nombre);
                         match fs::read_to_string(&copia) {
                             Ok(t) => {
                                 println!("      Uso la copia guardada en {copia}");
@@ -442,7 +481,7 @@ fn cargar_catalogo(api_key: &str, modo_prueba: bool) -> Value {
 
 /// Añade los picks nuevos a historial.json, comprueba los que ya se jugaron
 /// y devuelve el resumen para la app
-fn actualizar_historial(picks: &[Pick], jugados: &[PartidoJugado]) -> ResumenHistorial {
+fn actualizar_historial(picks: &[Pick], jugados: &HashMap<&str, Vec<PartidoJugado>>) -> ResumenHistorial {
     let mut historial: Vec<EntradaHistorial> = fs::read_to_string(ARCHIVO_HISTORIAL)
         .ok()
         .and_then(|t| serde_json::from_str(&t).ok())
@@ -465,7 +504,12 @@ fn actualizar_historial(picks: &[Pick], jugados: &[PartidoJugado]) -> ResumenHis
         else {
             continue;
         };
-        let jugado = jugados.iter().find(|p| {
+        // Los picks antiguos no dicen su liga: son de LaLiga
+        let liga = entrada.pick.liga.as_deref().unwrap_or(LIGAS[0].nombre);
+        let Some(jugados_liga) = jugados.get(liga) else {
+            continue;
+        };
+        let jugado = jugados_liga.iter().find(|p| {
             p.local == entrada.pick.local_fd
                 && p.visitante == entrada.pick.visitante_fd
                 && (p.fecha - dia).num_days().abs() <= 2
@@ -759,11 +803,16 @@ fn sacar_cuotas_jugadores(casas_api: &Value) -> Vec<CuotaJugador> {
     resultado
 }
 
-/// Nombre que ve el usuario. Los de LaLiga salen de la tabla del modelo
-/// ("Deportivo"); los demás solo pierden el "FC" ("Arsenal FC" -> "Arsenal").
-fn nombre_para_app(nombre: &str) -> String {
-    if modelo::nombre_football_data(nombre).is_some() {
-        return modelo::nombre_app(nombre);
+/// Nombre que ve el usuario. Los de LaLiga y la Premier salen de las tablas del modelo
+/// ("Deportivo", "Manchester City"); en la Champions se prueban las dos tablas,
+/// y si no está en ninguna solo pierde el "FC" ("FC Bayern Munchen" -> "Bayern Munchen").
+fn nombre_para_app(codigo_liga: Option<&str>, nombre: &str) -> String {
+    let tablas = match codigo_liga {
+        Some(codigo) => vec![codigo],
+        None => vec!["SP1", "E0"],
+    };
+    if let Some(app) = tablas.iter().find_map(|c| modelo::nombre_app_liga(c, nombre)) {
+        return app;
     }
     let mut limpio = nombre.trim();
     for final_ in [" FC", " AFC", " F.C."] {
@@ -888,10 +937,15 @@ mod pruebas {
 
     #[test]
     fn nombres_sin_fc() {
-        assert_eq!(nombre_para_app("Arsenal FC"), "Arsenal");
-        assert_eq!(nombre_para_app("FC Bayern Munchen"), "Bayern Munchen");
-        assert_eq!(nombre_para_app("Inter"), "Inter");
-        assert_eq!(nombre_para_app("FC"), "FC");
+        assert_eq!(nombre_para_app(Some("E0"), "Arsenal FC"), "Arsenal");
+        assert_eq!(nombre_para_app(Some("E0"), "Manchester United"), "Manchester United");
+        assert_eq!(nombre_para_app(Some("SP1"), "RC Deportivo de A Coruna"), "Deportivo");
+        // Champions: equipos de LaLiga y Premier con su nombre; los demás sin "FC"
+        assert_eq!(nombre_para_app(None, "Atletico Madrid"), "Atlético de Madrid");
+        assert_eq!(nombre_para_app(None, "Tottenham Hotspur"), "Tottenham");
+        assert_eq!(nombre_para_app(None, "FC Bayern Munchen"), "Bayern Munchen");
+        assert_eq!(nombre_para_app(None, "Inter"), "Inter");
+        assert_eq!(nombre_para_app(None, "FC"), "FC");
     }
 
     #[test]
@@ -915,8 +969,59 @@ mod pruebas {
     }
 
     #[test]
-    fn solo_laliga_tiene_picks_y_caben_en_una_peticion() {
+    fn ligas_con_picks_y_caben_en_una_peticion() {
         assert!(LIGAS.len() <= 3);
-        assert!(LIGAS.iter().filter(|l| l.con_picks).all(|l| l.nombre == "LaLiga"));
+        let con_picks: Vec<&str> = LIGAS.iter().filter(|l| l.con_picks()).map(|l| l.nombre).collect();
+        assert_eq!(con_picks, vec!["LaLiga", "Premier League"]);
+    }
+
+    #[test]
+    fn equipos_de_la_premier() {
+        use modelo::nombre_fd_liga as fd;
+        for (oddspapi, esperado) in [
+            ("Manchester City", "Man City"), ("Manchester United", "Man United"), ("Newcastle United", "Newcastle"),
+            ("Tottenham Hotspur", "Tottenham"), ("Brighton & Hove Albion", "Brighton"), ("Nottingham Forest", "Nott'm Forest"),
+            ("Wolverhampton Wanderers", "Wolves"), ("West Ham United", "West Ham"), ("Leeds United", "Leeds"),
+            ("Coventry City", "Coventry"), ("Hull City", "Hull"), ("Ipswich Town", "Ipswich"), ("AFC Bournemouth", "Bournemouth"),
+            ("Sheffield Wednesday", "Sheffield Weds"), ("West Bromwich Albion", "West Brom"), ("Crystal Palace", "Crystal Palace"),
+        ] {
+            assert_eq!(fd("E0", oddspapi), Some(esperado), "{oddspapi}");
+        }
+        assert_eq!(fd("E0", "Real Madrid"), None);
+        assert_eq!(fd("SP1", "Manchester City"), None);
+        assert_eq!(fd("XX", "Arsenal"), None);
+    }
+
+    fn pick_de(liga: &str, prob: f64) -> Pick {
+        let mut p: Pick = serde_json::from_value(json!({
+            "id_partido": format!("{liga}{prob}"), "fecha": "2026-12-20T15:00:00Z", "local": "A", "visitante": "B",
+            "local_fd": "A", "visitante_fd": "B", "texto": "t", "categoria": "resultado", "cuota": 1.7, "casa": "bet365",
+            "probabilidad": prob, "valor": 5.0, "apuesta": {"Resultado": "1"}
+        })).unwrap();
+        p.liga = Some(liga.to_string());
+        p
+    }
+
+    #[test]
+    fn tres_picks_por_liga() {
+        let mut c: Vec<Pick> = [70.0, 60.0, 65.0, 55.0].iter().map(|&x| pick_de("LaLiga", x)).collect();
+        c.extend([62.0, 80.0].iter().map(|&x| pick_de("Premier League", x)));
+        let picks = elegir_picks(c);
+        let resumen: Vec<(String, f64)> =
+            picks.iter().map(|p| (p.liga.clone().unwrap(), p.probabilidad)).collect();
+        assert_eq!(resumen, vec![
+            ("LaLiga".into(), 70.0), ("LaLiga".into(), 65.0), ("LaLiga".into(), 60.0),
+            ("Premier League".into(), 80.0), ("Premier League".into(), 62.0),
+        ]);
+    }
+
+    #[test]
+    fn picks_antiguos_sin_liga() {
+        // Un pick de historial.json de antes no tiene "liga": se lee igual y al guardarlo no la gana
+        let mut v = serde_json::to_value(pick_de("LaLiga", 60.0)).unwrap();
+        v.as_object_mut().unwrap().remove("liga");
+        let p: Pick = serde_json::from_value(v.clone()).unwrap();
+        assert!(p.liga.is_none());
+        assert_eq!(serde_json::to_value(&p).unwrap(), v);
     }
 }

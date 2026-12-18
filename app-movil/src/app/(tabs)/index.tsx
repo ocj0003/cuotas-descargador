@@ -105,7 +105,7 @@ function MiniPick({ pick }: { pick: Pick }) {
     <Pressable onPress={() => router.push(`/pick/${pick.id}`)} accessibilityRole="button" accessibilityLabel={`${pick.texto}, cuota ${cuota(pick.cuota)}`}
       style={({ pressed }) => [{ width: 236, padding: 12, borderRadius: 14, backgroundColor: colores.superficie, borderWidth: 1, borderColor: colores.borde }, pressed && { opacity: 0.85 }]}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-        <T v="pequeno" style={{ fontSize: 11, color: colores.texto2 }}>{fechaPartido(pick.fecha_partido)}</T>
+        <T v="pequeno" style={{ fontSize: 11, color: colores.texto2 }}>{nombreCortoLiga(pick.liga)} · {fechaPartido(pick.fecha_partido)}</T>
         <T v="pequeno" style={{ fontSize: 11, color: colores.verde, fontFamily: fuentes.media }}>Valor {conSigno(pick.valor, 1, ' %')}</T>
       </View>
       <T v="pequeno" style={{ marginTop: 6, color: colores.texto2 }} lineas={1}>{pick.local} vs {pick.visitante}</T>
@@ -196,12 +196,12 @@ export default function Inicio() {
   const dias = useMemo(() => partidosPorDia(filtrarLiga(proximos, liga)), [proximos, liga]);
   if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
 
-  const jornada = picksDeLaJornada(datos.picks, ahora);
+  const jornada = filtrarLiga(picksDeLaJornada(datos.picks, ahora), liga);
   const destacado = pickDestacado(jornada);
   const resto = jornada.filter((p) => p.id !== destacado?.id);
   const cambios = cambiosDestacados(datos.analisis, filtrarLiga(datos.partidos, liga), ahora).slice(0, 6);
   const conLiga = !liga && ligas.length > 1;
-  // Los picks son solo de LaLiga: con otra liga elegida no se enseñan
+  // La Champions no tiene picks: con ella elegida no se enseña el apartado
   const mostrarPicks = !liga || tieneModelo(liga);
   const elegirLiga = (l: string | null) => { setLiga(l); setDia(null); };
   const elegido = dia ?? dias[0]?.clave ?? TODOS;

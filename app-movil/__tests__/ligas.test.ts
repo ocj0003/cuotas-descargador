@@ -1,4 +1,4 @@
-import { filtrarLiga, ligasDe, nombreCortoLiga, tieneModelo } from '../src/logica/ligas';
+import { filtrarLiga, ligaDe, ligasDe, nombreCortoLiga, tieneModelo } from '../src/logica/ligas';
 
 const p = (liga: string, local = 'A') => ({ liga, local });
 
@@ -19,10 +19,17 @@ describe('ligas', () => {
     expect(filtrarLiga(todos, 'Premier League').map((x) => x.local)).toEqual(['y']);
   });
 
-  test('nombres cortos y modelo solo en LaLiga', () => {
+  test('nombres cortos y modelo en LaLiga y Premier (no en Champions)', () => {
     expect(nombreCortoLiga('Champions League')).toBe('Champions');
     expect(nombreCortoLiga('LaLiga')).toBe('LaLiga');
     expect(tieneModelo('LaLiga')).toBe(true);
-    expect(tieneModelo('Premier League')).toBe(false);
+    expect(tieneModelo('Premier League')).toBe(true);
+    expect(tieneModelo('Champions League')).toBe(false);
+  });
+
+  test('lo que no dice su liga es de LaLiga', () => {
+    expect(ligaDe({})).toBe('LaLiga');
+    expect(ligaDe({ liga: '' })).toBe('LaLiga');
+    expect(ligaDe({ liga: 'Premier League' })).toBe('Premier League');
   });
 });

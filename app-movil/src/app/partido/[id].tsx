@@ -105,11 +105,11 @@ export default function DetallePartido() {
             </Tarjeta>
             {modelo.pocos_datos && (
               <T v="pequeno" style={{ marginTop: espacio.s, color: colores.ambar }}>
-                Uno de los equipos tiene pocos partidos recientes en LaLiga: tómalo con más cautela.
+                Uno de los equipos tiene pocos partidos recientes en su liga: tómalo con más cautela.
               </T>
             )}
             <T v="pequeno" style={{ marginTop: espacio.s }}>
-              El porcentaje grande es de nuestro modelo Dixon-Coles, calculado con los partidos de LaLiga de los últimos 18 meses.
+              El porcentaje grande es de nuestro modelo Dixon-Coles, calculado con los partidos de su liga de los últimos 18 meses.
               En nuestra prueba con 922 partidos acertó el 1X2 mejor que el modelo con el que elegimos los picks, pero peor que las casas de apuestas.
               «Casas» es lo que dicen las mejores cuotas, sin su margen{mercado ? ` (${numero(mercado.margen)} %)` : ''}.
               Por eso un pick puede no coincidir con estos porcentajes.

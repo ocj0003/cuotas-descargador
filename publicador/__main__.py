@@ -43,7 +43,8 @@ def main() -> int:
 
     # 2. Resultados de los partidos ya jugados
     jugados = []
-    for csv in sorted((RAIZ / "estadisticas").glob("*.csv")):
+    # LaLiga en estadisticas/ y la Premier en estadisticas/premier/ (los nombres no se repiten)
+    for csv in sorted((RAIZ / "estadisticas").rglob("*.csv")):
         jugados += leer_csv(csv.read_text(encoding="utf-8-sig"))
     comprobar_resultados(cliente, jugados, ahora)
 

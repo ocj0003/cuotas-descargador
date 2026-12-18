@@ -3,11 +3,12 @@ import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Segmentado, T } from '../../componentes/Base';
-import { ResumenEstadisticas } from '../../componentes/Estadisticas';
+import { ligasConPicks, ResumenEstadisticas, SelectorLiga } from '../../componentes/Estadisticas';
 import { AvisoResponsable, Cargando, ErrorVista, Vacio } from '../../componentes/Estados';
 import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPick } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
+import { ligaDe } from '../../logica/ligas';
 import { filtrarHistorial, type Filtro } from '../../logica/picks';
 import { espacio } from '../../tema';
 
@@ -19,9 +20,12 @@ const FILTROS: { clave: Filtro; texto: string }[] = [
 export default function Historial() {
   const { datos, cargando, error, recargar } = useDatos();
   const [filtro, setFiltro] = useState<Filtro>('todos');
+  const [ligaElegida, setLiga] = useState('todas');
   if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
 
-  const lista = filtrarHistorial(datos.picks, filtro);
+  const ligas = ligasConPicks(datos);
+  const liga = ligas.includes(ligaElegida) ? ligaElegida : null;
+  const lista = filtrarHistorial(liga ? datos.picks.filter((p) => ligaDe(p) === liga) : datos.picks, filtro);
 
   return (
     <Pantalla>
@@ -29,7 +33,8 @@ export default function Historial() {
       <T v="pequeno" style={{ marginTop: espacio.xs, marginBottom: espacio.l }}>Todos los picks, también los fallados.</T>
       <AvisoDatos />
 
-      <ResumenEstadisticas datos={datos} />
+      <SelectorLiga ligas={ligas} valor={liga ?? 'todas'} alCambiar={setLiga} />
+      <ResumenEstadisticas datos={datos} liga={liga} />
 
       <View style={{ marginTop: espacio.xl, marginBottom: espacio.l }}>
         <Segmentado opciones={FILTROS} valor={filtro} alCambiar={setFiltro} />

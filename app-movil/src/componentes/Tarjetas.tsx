@@ -10,6 +10,7 @@ import { Barra, ChipCategoria, Chip, T, Tarjeta } from './Base';
 import { Variacion } from './Cambios';
 import { Distintivo } from './Equipo';
 import { Icono } from './Icono';
+import { ligaDe, nombreCortoLiga } from '../logica/ligas';
 
 export const ESTADOS: Record<Estado, { texto: string; fondo: string; color: string }> = {
   pendiente: { texto: 'Pendiente', fondo: colores.superficie2, color: colores.texto2 },
@@ -24,7 +25,7 @@ export function TarjetaPick({ pick, conEstado }: { pick: Pick; conEstado?: boole
     <Tarjeta alPulsar={() => router.push(`/pick/${pick.id}`)} etiquetaAccesible={`${pick.texto}, cuota ${cuota(pick.cuota)}`} style={{ marginBottom: espacio.m }}>
       <View style={e.fila}>
         <ChipCategoria categoria={pick.categoria} />
-        <T v="pequeno" style={{ marginLeft: 'auto' }}>{fechaPartido(pick.fecha_partido)}</T>
+        <T v="pequeno" style={{ marginLeft: 'auto' }}>{nombreCortoLiga(ligaDe(pick))} · {fechaPartido(pick.fecha_partido)}</T>
       </View>
       <T v="pequeno" style={{ marginTop: espacio.m, color: colores.texto2 }} lineas={1}>{pick.local}  vs  {pick.visitante}</T>
       <View style={[e.fila, { marginTop: 2 }]}>

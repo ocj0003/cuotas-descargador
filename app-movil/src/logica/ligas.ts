@@ -3,8 +3,8 @@
 /** Orden en el que se enseñan. Si llega otra, va detrás. */
 export const ORDEN_LIGAS = ['LaLiga', 'Premier League', 'Champions League'];
 
-/** La única competición con modelo propio y picks (está validado con partidos de LaLiga). */
-export const LIGA_CON_MODELO = 'LaLiga';
+/** Ligas con modelo propio y picks (las dos se han probado con tres temporadas). */
+export const LIGAS_CON_MODELO = ['LaLiga', 'Premier League'];
 
 const CORTOS: Record<string, string> = { 'Premier League': 'Premier', 'Champions League': 'Champions' };
 
@@ -27,5 +27,10 @@ export function filtrarLiga<T extends { liga: string }>(partidos: T[], liga: str
 }
 
 export function tieneModelo(liga: string): boolean {
-  return liga === LIGA_CON_MODELO;
+  return LIGAS_CON_MODELO.includes(liga);
+}
+
+/** Liga de un pick o un equipo. Los datos antiguos no la dicen: son de LaLiga. */
+export function ligaDe(x: { liga?: string | null }): string {
+  return x.liga || 'LaLiga';
 }

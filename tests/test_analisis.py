@@ -112,7 +112,7 @@ def test_generar(tmp_path):
 
 
 def test_otras_competiciones_sin_modelo(tmp_path):
-    """Premier y Champions salen en cuotas.json, pero el modelo (hecho con LaLiga) no se usa en ellas."""
+    """Sin datos de la Premier, sus partidos se quedan sin modelo. La Champions nunca lo tiene."""
     (tmp_path / "estadisticas").mkdir()
     for f in (RAIZ / "tests" / "datos").glob("2*.csv"):
         (tmp_path / "estadisticas" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
@@ -125,3 +125,57 @@ def test_otras_competiciones_sin_modelo(tmp_path):
     (tmp_path / "cuotas.json").write_text(json.dumps(cuotas), encoding="utf-8")
     d = generar(tmp_path, date(2026, 12, 16))
     assert [p["disponible"] for p in d["partidos"]] == [True, False, False]
+
+
+def test_premier_con_su_propio_modelo(tmp_path):
+    """La Premier usa su propio modelo (sus partidos) y sus equipos llevan su liga."""
+    (tmp_path / "estadisticas" / "premier").mkdir(parents=True)
+    for f in (RAIZ / "tests" / "datos").glob("2*.csv"):
+        (tmp_path / "estadisticas" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8")
+    for t in ("2526", "2627"):
+        texto = (RAIZ / "validacion" / "datos_premier" / f"{t}.csv").read_text(encoding="utf-8-sig")
+        (tmp_path / "estadisticas" / "premier" / f"{t}.csv").write_text(texto, encoding="utf-8")
+    cuotas = {"partidos": [
+        {"liga": "Premier League", "fecha": "2026-12-20T15:00:00.000Z", "local": "Manchester City", "visitante": "Tottenham"},
+        {"liga": "LaLiga", "fecha": "2026-12-19T17:30:00.000Z", "local": "Osasuna", "visitante": "Villarreal"},
+        {"liga": "Champions League", "fecha": "2026-12-20T20:00:00.000Z", "local": "Arsenal", "visitante": "Betis"},
+        # un equipo de LaLiga en un partido de la Premier no se cuela con el modelo inglés
+        {"liga": "Premier League", "fecha": "2026-12-20T15:00:00.000Z", "local": "Betis", "visitante": "Chelsea"},
+    ]}
+    (tmp_path / "cuotas.json").write_text(json.dumps(cuotas), encoding="utf-8")
+    d = generar(tmp_path, date(2026, 12, 16))
+    assert [p["disponible"] for p in d["partidos"]] == [True, True, False, False]
+    city = d["partidos"][0]
+    assert abs(city["prob_local"] + city["prob_empate"] + city["prob_visitante"] - 100) < 0.5
+    assert city["prob_local"] > city["prob_visitante"]
+
+    ligas = {e["liga"] for e in d["equipos"]}
+    assert ligas == {"LaLiga", "Premier League"}
+    premier = [e for e in d["equipos"] if e["liga"] == "Premier League"]
+    assert {"Manchester City", "Tottenham", "Nottingham Forest"} <= {e["nombre"] for e in premier}
+    assert [e["posicion"] for e in premier] == list(range(1, len(premier) + 1))
+    # Las primeras fichas siguen siendo las de LaLiga (la app las enseña así)
+    assert d["equipos"][0]["liga"] == "LaLiga"
+    assert [x["liga"] for x in d["ligas"]] == ["LaLiga", "Premier League"]
+
+
+def test_premier_nombres_iguales_en_rust_y_python():
+    """Las tablas de equipos de la Premier son las mismas en src/modelo.rs y en motor/equipos.py."""
+    import re
+    from motor.equipos import EQUIPOS_PREMIER, NOMBRES_APP_PREMIER
+    rust = (RAIZ / "src" / "modelo.rs").read_text(encoding="utf-8")
+    bloque = rust[rust.index("const EQUIPOS_PREMIER"):rust.index("const NOMBRES_APP_PREMIER")]
+    claves_rust = [(fd, re.findall(r'"([^"]+)"', ks)) for fd, ks in re.findall(r'\("([^"]+)", &\[([^\]]*)\]\)', bloque)]
+    assert claves_rust == [(fd, ks) for fd, ks in EQUIPOS_PREMIER]
+    bloque = rust[rust.index("const NOMBRES_APP_PREMIER"):rust.index("pub fn nombre_fd_liga")]
+    assert dict(re.findall(r'\("([^"]+)", "([^"]+)"\)', bloque)) == NOMBRES_APP_PREMIER
+
+
+def test_premier_nombres():
+    from motor.equipos import fd_desde_app, nombre_fd_liga
+    assert nombre_fd_liga("E0", "Manchester United") == "Man United"
+    assert nombre_fd_liga("E0", "Sheffield Wednesday") == "Sheffield Weds"
+    assert nombre_fd_liga("E0", "Real Madrid") is None
+    assert nombre_fd_liga("SP1", "Arsenal") is None
+    assert fd_desde_app("E0", "Nottingham Forest") == "Nott'm Forest"
+    assert fd_desde_app("SP1", "Deportivo") == "La Coruna"

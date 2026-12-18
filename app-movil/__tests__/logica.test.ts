@@ -1,5 +1,5 @@
 import { abreviatura, conSigno, cuota, diaMadrid, fechaPartido, porcentaje } from '../src/logica/formato';
-import { filtrarHistorial, idPartido, pickDePartido, pickDestacado, picksDeLaJornada, probabilidadesMercado, proximosPartidos } from '../src/logica/picks';
+import { estadisticasDe, filtrarHistorial, idPartido, porCategoriaDe, pickDePartido, pickDestacado, picksDeLaJornada, probabilidadesMercado, proximosPartidos } from '../src/logica/picks';
 import type { Partido, Pick } from '../src/datos/tipos';
 
 const demo = require('../src/datos/demo.json') as { picks: Pick[]; partidos: Partido[] };
@@ -99,5 +99,35 @@ describe('perfil', () => {
   });
   test('mes y año en español', () => {
     expect(mesAnio('2026-12-16T10:00:00Z')).toMatch(/^dic\.? 2026$/);
+  });
+});
+
+
+describe('estadísticas de una liga', () => {
+  const lista = [
+    pick(1, '2026-12-01T20:00:00Z', { estado: 'acierto', cuota: 1.8, beneficio: 0.8, probabilidad: 60, categoria: 'goles' }),
+    pick(2, '2026-12-02T20:00:00Z', { estado: 'fallo', cuota: 1.6, beneficio: -1, probabilidad: 64, categoria: 'goles' }),
+    pick(3, '2026-12-03T20:00:00Z', { estado: 'acierto', cuota: 1.7, beneficio: 0.7, probabilidad: 62, categoria: 'resultado' }),
+    pick(4, '2026-12-20T20:00:00Z', { estado: 'pendiente', cuota: 1.9, beneficio: null, probabilidad: 58, categoria: 'goles' }),
+  ];
+
+  test('mismas cuentas que la vista de Supabase', () => {
+    expect(estadisticasDe(lista)).toEqual({
+      picks: 4, aciertos: 2, fallos: 1, nulos: 0, pendientes: 1, beneficio_unidades: 0.5,
+      yield_pct: 16.7, acierto_pct: 66.7, cuota_media: 1.75, probabilidad_media: 61,
+    });
+  });
+
+  test('sin picks terminados: sin yield ni acierto', () => {
+    const e = estadisticasDe([lista[3]]);
+    expect(e.yield_pct).toBeNull();
+    expect(e.acierto_pct).toBeNull();
+    expect(estadisticasDe([]).cuota_media).toBeNull();
+  });
+
+  test('por mercado, el de más picks primero', () => {
+    expect(porCategoriaDe(lista).map((c) => [c.categoria, c.picks, c.aciertos, c.fallos])).toEqual([
+      ['goles', 3, 1, 1], ['resultado', 1, 1, 0],
+    ]);
   });
 });

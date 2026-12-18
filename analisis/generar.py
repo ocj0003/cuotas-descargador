@@ -4,28 +4,33 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from motor.datos import leer_csv
-from motor.equipos import NOMBRES_APP, nombre_desde_fd, nombre_football_data
+from motor.equipos import fd_desde_app, nombre_desde_fd_liga
 
 from . import dixon_coles as dc
 from . import movimientos as mov
 from .tabla import fichas, temporada_de
 
-# Temporadas antiguas (fijas, las mismas de la validación) + las que mantiene el descargador
-CARPETAS = ["validacion/datos", "estadisticas"]
 POCOS_PARTIDOS = 10  # un equipo con menos partidos en la ventana del modelo: se avisa en la app
-LIGA_MODELO = "LaLiga"  # la única competición con la que se ha probado el modelo
 
-_APP_A_FD = {v: k for k, v in NOMBRES_APP.items()}
+# Ligas con modelo propio (las dos validadas con 3 temporadas) y de dónde salen sus partidos:
+# temporadas antiguas (fijas, las de la validación) + las que mantiene el descargador.
+# Cada liga tiene su propio modelo: no se mezclan equipos de ligas distintas.
+LIGAS_MODELO = {
+    "LaLiga": {"codigo": "SP1", "carpetas": ["validacion/datos", "estadisticas"]},
+    "Premier League": {"codigo": "E0", "carpetas": ["validacion/datos_premier", "estadisticas/premier"]},
+}
+LIGA_MODELO = "LaLiga"  # la principal: si no tiene datos, no se genera nada
+CARPETAS = LIGAS_MODELO[LIGA_MODELO]["carpetas"]
 
 
-def a_football_data(nombre_app: str):
-    return _APP_A_FD.get(nombre_app) or nombre_football_data(nombre_app)
+def a_football_data(nombre_app: str, codigo: str = "SP1"):
+    return fd_desde_app(codigo, nombre_app)
 
 
-def cargar_partidos(raiz: Path):
+def cargar_partidos(raiz: Path, carpetas=CARPETAS):
     """Partidos jugados de todos los CSV. Si un partido sale en varios, gana la carpeta posterior."""
     unicos = {}
-    for carpeta in CARPETAS:
+    for carpeta in carpetas:
         for archivo in sorted((raiz / carpeta).glob("*.csv")):
             for p in leer_csv(archivo.read_text(encoding="utf-8-sig")):
                 unicos[(p.fecha, p.local, p.visitante)] = p
@@ -36,40 +41,54 @@ def _pct(x):
     return round(100 * x, 1)
 
 
-def generar(raiz: Path, hoy: date, ahora: datetime | None = None, seguimiento: dict | None = None) -> dict:
-    partidos = cargar_partidos(raiz)
+def _modelo_de_liga(raiz: Path, codigo: str, carpetas, hoy: date):
+    """Modelo Dixon-Coles, fichas y partidos recientes de una liga (o None si no hay datos)."""
+    partidos = cargar_partidos(raiz, carpetas)
     if not partidos:
-        raise SystemExit("No hay partidos jugados en los CSV")
-    cuotas = json.loads((raiz / "cuotas.json").read_text(encoding="utf-8"))
-
+        return None
     modelo = dc.DixonColes().ajustar(partidos, hoy)
     ventana = [p for p in partidos if p.fecha < hoy and (hoy - p.fecha).days <= modelo.dias]
     jugados_ventana = {}
     for p in ventana:
         for e in (p.local, p.visitante):
             jugados_ventana[e] = jugados_ventana.get(e, 0) + 1
-
     temporada = temporada_de(max(p.fecha for p in partidos))
-    equipos = fichas(partidos, temporada, nombre_desde_fd)
+    equipos = fichas(partidos, temporada, lambda fd: nombre_desde_fd_liga(codigo, fd))
     for fd, ficha in equipos.items():
         f = modelo.fuerza(fd)
         ficha["ataque"] = round(f[0], 3) if f else None
         ficha["defensa"] = round(f[1], 3) if f else None
+    return {"codigo": codigo, "modelo": modelo, "ventana": jugados_ventana, "temporada": temporada,
+            "datos_hasta": max(p.fecha for p in partidos), "equipos": equipos}
+
+
+def generar(raiz: Path, hoy: date, ahora: datetime | None = None, seguimiento: dict | None = None) -> dict:
+    ligas = {}
+    for liga, conf in LIGAS_MODELO.items():
+        m = _modelo_de_liga(raiz, conf["codigo"], conf["carpetas"], hoy)
+        if m:
+            ligas[liga] = m
+    if LIGA_MODELO not in ligas:
+        raise SystemExit("No hay partidos jugados en los CSV")
+    principal = ligas[LIGA_MODELO]
+    cuotas = json.loads((raiz / "cuotas.json").read_text(encoding="utf-8"))
 
     salida_partidos = []
     for p in cuotas.get("partidos", []):
-        fl, fv = a_football_data(p["local"]), a_football_data(p["visitante"])
         base = {"fecha": p["fecha"], "local": p["local"], "visitante": p["visitante"]}
-        # El modelo está hecho con partidos de LaLiga: en otras competiciones no se usa
-        # (aunque jueguen equipos españoles, p. ej. en la Champions)
-        if p.get("liga", LIGA_MODELO) != LIGA_MODELO or not modelo.listo or not fl or not fv:
+        # Cada partido con el modelo de su liga. La Champions no tiene modelo
+        # (aunque jueguen equipos españoles o ingleses)
+        m = ligas.get(p.get("liga", LIGA_MODELO))
+        fl = a_football_data(p["local"], m["codigo"]) if m else None
+        fv = a_football_data(p["visitante"], m["codigo"]) if m else None
+        if not m or not m["modelo"].listo or not fl or not fv:
             salida_partidos.append({**base, "disponible": False})
             continue
-        pr = modelo.predecir(fl, fv)
+        pr = m["modelo"].predecir(fl, fv)
         salida_partidos.append({
             **base,
             "disponible": True,
-            "pocos_datos": min(jugados_ventana.get(fl, 0), jugados_ventana.get(fv, 0)) < POCOS_PARTIDOS,
+            "pocos_datos": min(m["ventana"].get(fl, 0), m["ventana"].get(fv, 0)) < POCOS_PARTIDOS,
             "prob_local": _pct(pr.prob_local), "prob_empate": _pct(pr.prob_empate),
             "prob_visitante": _pct(pr.prob_visitante),
             "goles_local": round(pr.goles_local, 2), "goles_visitante": round(pr.goles_visitante, 2),
@@ -77,16 +96,26 @@ def generar(raiz: Path, hoy: date, ahora: datetime | None = None, seguimiento: d
             "marcadores": [{"marcador": f"{a}-{b}", "prob": _pct(q)} for a, b, q in pr.marcadores],
         })
 
+    # Equipos: primero los de LaLiga y luego los de la Premier, cada liga por su clasificación
+    equipos = []
+    for liga, m in ligas.items():
+        for ficha in sorted(m["equipos"].values(), key=lambda e: e["posicion"]):
+            equipos.append({**ficha, "liga": liga})
+
+    modelo = principal["modelo"]
     return {
         "generado": (ahora or datetime.now(timezone.utc)).isoformat(timespec="seconds"),
         "modelo": {
             "nombre": "Dixon-Coles", "version": dc.VERSION, "xi": dc.XI, "dias": dc.DIAS,
             "partidos_usados": modelo.partidos_usados, "listo": modelo.listo,
         },
-        "datos_hasta": max(p.fecha for p in partidos).isoformat(),
-        "temporada": f"{temporada}/{str(temporada + 1)[-2:]}",
+        "ligas": [{"liga": liga, "partidos_usados": m["modelo"].partidos_usados, "listo": m["modelo"].listo,
+                   "datos_hasta": m["datos_hasta"].isoformat(),
+                   "temporada": f"{m['temporada']}/{str(m['temporada'] + 1)[-2:]}"} for liga, m in ligas.items()],
+        "datos_hasta": principal["datos_hasta"].isoformat(),
+        "temporada": f"{principal['temporada']}/{str(principal['temporada'] + 1)[-2:]}",
         "partidos": salida_partidos,
-        "equipos": sorted(equipos.values(), key=lambda e: e["posicion"]),
+        "equipos": equipos,
         "movimientos": mov.movimientos(seguimiento, cuotas) if seguimiento else None,
     }
 
