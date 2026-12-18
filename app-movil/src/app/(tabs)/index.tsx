@@ -17,6 +17,7 @@ import { useDatos } from '../../datos/DatosContext';
 import { usePerfil } from '../../datos/perfil';
 import type { MovimientoPartido, Partido, Pick } from '../../datos/tipos';
 import { coloresEquipo, conSigno, cuota, fechaHoraCompleta, fechaPartido, hora, iniciales, numero, porcentaje } from '../../logica/formato';
+import { ListaTenis } from '../../componentes/Tenis';
 import { filtrarLiga, ligasDe, nombreCortoLiga, tieneModelo } from '../../logica/ligas';
 import { cambiosDestacados, movimientoDePartido, nombreResultado, type Cambio } from '../../logica/movimientos';
 import { idPartido, partidosPorDia, pickDePartido, pickDestacado, picksDeLaJornada, proximosPartidos } from '../../logica/picks';
@@ -188,6 +189,7 @@ export default function Inicio() {
   const [perfil] = usePerfil();
   const [dia, setDia] = useState<string | null>(null);
   const [ligaElegida, setLiga] = useState<string | null>(null);
+  const [deporte, setDeporte] = useState<'futbol' | 'tenis'>('futbol');
   const ahora = useMemo(() => new Date(), [datos]);
   const proximos = useMemo(() => (datos ? proximosPartidos(datos.partidos, ahora) : []), [datos, ahora]);
   const ligas = useMemo(() => ligasDe(proximos), [proximos]);
@@ -203,7 +205,8 @@ export default function Inicio() {
   const conLiga = !liga && ligas.length > 1;
   // La Champions no tiene picks: con ella elegida no se enseña el apartado
   const mostrarPicks = !liga || tieneModelo(liga);
-  const elegirLiga = (l: string | null) => { setLiga(l); setDia(null); };
+  const elegirLiga = (l: string | null) => { setDeporte('futbol'); setLiga(l); setDia(null); };
+  const futbol = deporte === 'futbol';
   const elegido = dia ?? dias[0]?.clave ?? TODOS;
   const visibles = elegido === TODOS ? dias : dias.filter((d) => d.clave === elegido);
   const pestanas = [...dias.slice(0, 3).map((d) => ({ clave: d.clave, texto: d.corto })), { clave: TODOS, texto: 'Todos' }];
@@ -232,14 +235,20 @@ export default function Inicio() {
       {/* Deportes */}
       <View style={{ marginTop: espacio.l }}>
         <Carrusel>
-          <Ficha texto="Fútbol" activa={!liga} alPulsar={() => elegirLiga(null)}
-            icono={<Icono nombre="partidos" color={liga ? colores.texto : '#FFFFFF'} tam={16} />} />
-          {ligas.map((l) => <Ficha key={l} texto={nombreCortoLiga(l)} activa={liga === l} alPulsar={() => elegirLiga(l)} />)}
-          <Ficha texto="Tenis · pronto" desactivada />
+          <Ficha texto="Fútbol" activa={futbol && !liga} alPulsar={() => elegirLiga(null)}
+            icono={<Icono nombre="partidos" color={futbol && !liga ? '#FFFFFF' : colores.texto} tam={16} />} />
+          {ligas.map((l) => <Ficha key={l} texto={nombreCortoLiga(l)} activa={futbol && liga === l} alPulsar={() => elegirLiga(l)} />)}
+          <Ficha texto="Tenis" activa={!futbol} alPulsar={() => setDeporte('tenis')} />
           <Ficha texto="NBA · pronto" desactivada />
         </Carrusel>
       </View>
 
+      {!futbol ? (
+        <>
+          <View style={{ marginTop: espacio.m }}><AvisoDatos /></View>
+          <ListaTenis lista={datos.tenis} ahora={ahora} />
+        </>
+      ) : (<>
       {/* Días */}
       {dias.length > 0 && (
         <View accessibilityRole="tablist" style={{ flexDirection: 'row', marginTop: espacio.m, borderBottomWidth: 1, borderBottomColor: colores.borde }}>
@@ -310,6 +319,7 @@ export default function Inicio() {
           <T v="pequeno" style={{ color: colores.azul }}>Ver todos los partidos ›</T>
         </Pressable>
       )}
+      </>)}
 
       <AvisoResponsable />
     </Pantalla>

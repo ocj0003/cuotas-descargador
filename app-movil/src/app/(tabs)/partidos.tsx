@@ -10,6 +10,7 @@ import { AvisoDatos, Pantalla } from '../../componentes/Pantalla';
 import { TarjetaPartido } from '../../componentes/Tarjetas';
 import { useDatos } from '../../datos/DatosContext';
 import { diaMadrid, tituloDia } from '../../logica/formato';
+import { ListaTenis } from '../../componentes/Tenis';
 import { filtrarLiga, ligasDe, nombreCortoLiga } from '../../logica/ligas';
 import { movimientoDePartido } from '../../logica/movimientos';
 import { pickDePartido, proximosPartidos } from '../../logica/picks';
@@ -21,11 +22,14 @@ export default function Partidos() {
   const [ligaElegida, setLiga] = useState('todas');
   const proximos = useMemo(() => (datos ? proximosPartidos(datos.partidos, new Date()) : []), [datos]);
   const ligas = useMemo(() => ligasDe(proximos), [proximos]);
-  const liga = ligas.includes(ligaElegida) ? ligaElegida : 'todas';
+  // 'tenis' es una opción más del selector, pero sus partidos son otra lista
+  const liga = ligas.includes(ligaElegida) || ligaElegida === 'tenis' ? ligaElegida : 'todas';
   const partidos = useMemo(() => filtrarLiga(proximos, liga === 'todas' ? null : liga), [proximos, liga]);
   const dias = useMemo(() => [...new Set(partidos.map((p) => diaMadrid(p.fecha)))], [partidos]);
   if (!datos) return cargando ? <Cargando /> : <ErrorVista mensaje={error ?? ''} reintentar={recargar} />;
 
+  const verTenis = liga === 'tenis';
+  const conTenis = (datos.tenis?.length ?? 0) > 0;
   const diaValido = dias.includes(dia) ? dia : 'todos';
   const visibles = diaValido === 'todos' ? partidos : partidos.filter((p) => diaMadrid(p.fecha) === dia);
   const grupos = [...new Set(visibles.map((p) => diaMadrid(p.fecha)))];
@@ -50,12 +54,14 @@ export default function Partidos() {
         {(ligas.length ? ligas : ['LaLiga']).map(nombreCortoLiga).join(' · ')} · mejor cuota entre bet365, Winamax y Betway
       </T>
       <AvisoDatos />
-      {ligas.length > 1 && (
+      {(ligas.length > 1 || conTenis || verTenis) && (
         <View style={{ marginBottom: espacio.m }}>
-          <Segmentado opciones={[{ clave: 'todas', texto: 'Todas' }, ...ligas.map((l) => ({ clave: l, texto: nombreCortoLiga(l) }))]}
+          <Segmentado opciones={[{ clave: 'todas', texto: 'Todas' }, ...ligas.map((l) => ({ clave: l, texto: nombreCortoLiga(l) })),
+            { clave: 'tenis', texto: 'Tenis' }]}
             valor={liga} alCambiar={(l) => { setLiga(l); setDia('todos'); }} />
         </View>
       )}
+      {verTenis ? <ListaTenis lista={datos.tenis} ahora={new Date()} /> : (<>
       <Segmentado opciones={opciones} valor={diaValido} alCambiar={setDia} />
       {grupos.length === 0 && <Vacio titulo="Sin partidos" texto="No hay partidos con cuotas publicadas ahora mismo." />}
       {grupos.map((g) => (
@@ -67,6 +73,7 @@ export default function Partidos() {
           ))}
         </View>
       ))}
+      </>)}
       <AvisoResponsable />
     </Pantalla>
   );

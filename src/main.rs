@@ -11,6 +11,7 @@
 // =====================================================================
 
 mod modelo;
+mod tenis;
 
 use modelo::{PartidoJugado, Pick};
 use serde::{Deserialize, Serialize};
@@ -113,7 +114,7 @@ const MERCADOS_JUGADOR: [(&str, &str, &str, u32); 18] = [
 //  (igual que antes, así la app no tiene que cambiar)
 // ---------------------------------------------------------------------
 
-#[derive(Serialize, Clone)]
+#[derive(Serialize, Clone, Debug)]
 struct MejorCuota {
     cuota: f64,
     casa: String,
@@ -156,6 +157,8 @@ struct ArchivoCuotas {
     // Resumen de aciertos y fallos de los picks anteriores
     historial: ResumenHistorial,
     partidos: Vec<PartidoResumen>,
+    // Tenis: solo cuotas del ganador (todavía sin modelo ni picks)
+    tenis: Vec<tenis::PartidoTenis>,
 }
 
 // Un pick guardado en historial.json con su estado
@@ -242,6 +245,9 @@ fn main() {
         descargar_cuotas_torneos(&api_key)
     };
     println!("Partidos con cuotas en la petición por torneo: {}\n", cuotas_torneos.len());
+    // Si la petición por torneo no ha funcionado, el tenis (que también la usa) no se intenta:
+    // así el plan B de LaLiga nunca nos pasa de las 250 peticiones del mes
+    let torneos_fallan = !modo_prueba && !por_partido && !lista.is_empty() && cuotas_torneos.is_empty();
     let mut rescates = 0;
 
     for (partido, liga) in &lista {
@@ -318,11 +324,20 @@ fn main() {
     }
 
     // 3. Guardamos el resultado en cuotas.json
+    // Tenis (no impide guardar el fútbol si falla)
+    let tenis = if modo_prueba || torneos_fallan {
+        Vec::new()
+    } else {
+        esperar();
+        tenis::descargar(&api_key)
+    };
+
     let archivo = ArchivoCuotas {
         actualizado: chrono::Utc::now().to_rfc3339(),
         picks,
         historial,
         partidos: todos,
+        tenis,
     };
     let texto_json = serde_json::to_string_pretty(&archivo).expect("Error al crear el JSON");
     fs::write("cuotas.json", texto_json).expect("No se pudo guardar cuotas.json");

@@ -4,7 +4,7 @@
  *  - partidos y cuotas: cuotas.json del repositorio de GitHub
  *  - probabilidades Dixon-Coles y fichas de equipos: analisis.json del repositorio
  */
-import type { Analisis, Datos, EstadisticaCategoria, Estadisticas, Partido, Pick } from './tipos';
+import type { Analisis, Datos, EstadisticaCategoria, Estadisticas, Partido, PartidoTenis, Pick } from './tipos';
 
 const REPO = 'https://raw.githubusercontent.com/ocj0003/cuotas-descargador/master';
 export const URL_CUOTAS = `${REPO}/cuotas.json`;
@@ -75,7 +75,7 @@ export async function cargarDatos(config: Config): Promise<Datos> {
     supabase<Record<string, unknown>[]>(config, 'historial?select=*&order=fecha_partido.desc'),
     supabase<Record<string, unknown>[]>(config, 'estadisticas?select=*'),
     supabase<Record<string, unknown>[]>(config, 'estadisticas_por_categoria?select=*&order=picks.desc'),
-    leerJson<{ actualizado?: string; partidos?: Partido[] }>(`${URL_CUOTAS}?t=${Date.now()}`),
+    leerJson<{ actualizado?: string; partidos?: Partido[]; tenis?: PartidoTenis[] }>(`${URL_CUOTAS}?t=${Date.now()}`),
     // El análisis es un extra: si no se puede leer, la app sigue funcionando sin él
     leerJson<Analisis>(`${URL_ANALISIS}?t=${Date.now()}`).then(validarAnalisis).catch(() => null),
   ]);
@@ -87,6 +87,7 @@ export async function cargarDatos(config: Config): Promise<Datos> {
       fallos: aNumero(c.fallos) ?? 0, beneficio_unidades: aNumero(c.beneficio_unidades) ?? 0, yield_pct: aNumero(c.yield_pct),
     }) as EstadisticaCategoria),
     partidos: cuotas.partidos ?? [],
+    tenis: Array.isArray(cuotas.tenis) ? cuotas.tenis : [],
     analisis,
     actualizado: cuotas.actualizado ?? null,
     demo: false,

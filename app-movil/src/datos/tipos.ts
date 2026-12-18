@@ -183,11 +183,25 @@ export interface Analisis {
   ligas?: { liga: string; partidos_usados: number; listo: boolean; datos_hasta: string; temporada: string }[];
 }
 
+/** Tenis (cuotas.json "tenis"): ganador del partido, sin empate. */
+export interface PartidoTenis {
+  id: string;
+  circuito: string;       // 'ATP' o 'WTA'
+  torneo: string;         // 'Brisbane'
+  fecha: string;
+  jugador_1: string;
+  jugador_2: string;
+  mejor_1: MejorCuota;
+  mejor_2: MejorCuota;
+  numero_casas: number;
+}
+
 export interface Datos {
   picks: Pick[];
   estadisticas: Estadisticas;
   porCategoria: EstadisticaCategoria[];
   partidos: Partido[];
+  tenis?: PartidoTenis[];       // los datos antiguos (y la demo) no lo tienen
   analisis?: Analisis | null;   // si falta (o es una copia antigua), la app funciona sin él
   actualizado: string | null;   // cuándo se calcularon las cuotas
   demo: boolean;                // true = copia guardada (solo para probar)
