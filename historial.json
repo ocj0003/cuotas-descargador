@@ -23,6 +23,248 @@
     "estado": "pendiente"
   },
   {
+    "id_partido": "id1000001772221502",
+    "fecha": "2026-12-20T14:00:00.000Z",
+    "local": "Brighton",
+    "visitante": "Ipswich",
+    "local_fd": "Brighton",
+    "visitante_fd": "Ipswich",
+    "texto": "Ipswich: más de 2,5 córners",
+    "categoria": "córners",
+    "cuota": 1.615,
+    "casa": "Betway",
+    "probabilidad": 74.3,
+    "valor": 20.1,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Corners",
+        "alcance": "Visitante",
+        "linea": 2.5,
+        "mas": true
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 4,3 córners del Ipswich. La línea es 2,5, así que calcula un 74,3 % de que haya más de 2,5. La cuota 1,61 de Betway equivale a un 61,9 %: es lo que cree la casa. El modelo le da un 74,3 %, por eso el pick tiene un valor de +20,1 %.",
+      "prob_casa": 61.9,
+      "estadistica": "córners",
+      "esperado_local": 4.9,
+      "esperado_visitante": 4.33,
+      "cuotas": [
+        {
+          "casa": "Betway",
+          "cuota": 1.615
+        },
+        {
+          "casa": "bet365",
+          "cuota": 1.53
+        }
+      ],
+      "forma_local": "DDEEV",
+      "forma_visitante": "DEDDD",
+      "titulo_local": "Brighton en casa",
+      "titulo_visitante": "Ipswich fuera",
+      "etiqueta_local": "córners en contra",
+      "etiqueta_visitante": "córners a favor",
+      "ultimos_local": [
+        {
+          "fecha": "13/12",
+          "rival": "Everton",
+          "marcador": "2-1",
+          "resultado": "V",
+          "dato": 6.0
+        },
+        {
+          "fecha": "29/11",
+          "rival": "Newcastle",
+          "marcador": "0-1",
+          "resultado": "D",
+          "dato": 5.0
+        },
+        {
+          "fecha": "08/11",
+          "rival": "Brentford",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 3.0
+        },
+        {
+          "fecha": "18/10",
+          "rival": "Crystal Palace",
+          "marcador": "5-0",
+          "resultado": "V",
+          "dato": 5.0
+        },
+        {
+          "fecha": "19/09",
+          "rival": "Arsenal",
+          "marcador": "3-0",
+          "resultado": "V",
+          "dato": 6.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "05/12",
+          "rival": "Leeds",
+          "marcador": "2-1",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "01/12",
+          "rival": "Coventry",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 7.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Tottenham",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 6.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Hull",
+          "marcador": "2-2",
+          "resultado": "E",
+          "dato": 3.0
+        },
+        {
+          "fecha": "17/10",
+          "rival": "Man City",
+          "marcador": "3-2",
+          "resultado": "D",
+          "dato": 3.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000001772221514",
+    "fecha": "2026-12-20T14:00:00.000Z",
+    "local": "Sunderland",
+    "visitante": "Crystal Palace",
+    "local_fd": "Sunderland",
+    "visitante_fd": "Crystal Palace",
+    "texto": "Crystal Palace: menos de 4,5 córners",
+    "categoria": "córners",
+    "cuota": 1.55,
+    "casa": "Betway",
+    "probabilidad": 72.8,
+    "valor": 12.9,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Corners",
+        "alcance": "Visitante",
+        "linea": 4.5,
+        "mas": false
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 3,4 córners del Crystal Palace. La línea es 4,5, así que calcula un 72,8 % de que haya menos de 4,5. La cuota 1,55 de Betway equivale a un 64,5 %: es lo que cree la casa. El modelo le da un 72,8 %, por eso el pick tiene un valor de +12,9 %.",
+      "prob_casa": 64.5,
+      "estadistica": "córners",
+      "esperado_local": 5.67,
+      "esperado_visitante": 3.39,
+      "cuotas": [
+        {
+          "casa": "Betway",
+          "cuota": 1.55
+        },
+        {
+          "casa": "bet365",
+          "cuota": 1.53
+        }
+      ],
+      "forma_local": "EDDVE",
+      "forma_visitante": "DDDEV",
+      "titulo_local": "Sunderland en casa",
+      "titulo_visitante": "Crystal Palace fuera",
+      "etiqueta_local": "córners en contra",
+      "etiqueta_visitante": "córners a favor",
+      "ultimos_local": [
+        {
+          "fecha": "13/12",
+          "rival": "Nott'm Forest",
+          "marcador": "2-2",
+          "resultado": "E",
+          "dato": 2.0
+        },
+        {
+          "fecha": "29/11",
+          "rival": "Tottenham",
+          "marcador": "0-2",
+          "resultado": "D",
+          "dato": 5.0
+        },
+        {
+          "fecha": "08/11",
+          "rival": "Chelsea",
+          "marcador": "1-0",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Leeds",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 5.0
+        },
+        {
+          "fecha": "10/10",
+          "rival": "Brighton",
+          "marcador": "0-2",
+          "resultado": "D",
+          "dato": 5.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "05/12",
+          "rival": "Aston Villa",
+          "marcador": "3-3",
+          "resultado": "E",
+          "dato": 0.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Chelsea",
+          "marcador": "2-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Coventry",
+          "marcador": "3-2",
+          "resultado": "D",
+          "dato": 6.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Tottenham",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 0.0
+        },
+        {
+          "fecha": "18/10",
+          "rival": "Brighton",
+          "marcador": "5-0",
+          "resultado": "D",
+          "dato": 5.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000000872478794",
     "fecha": "2026-12-19T20:00:00.000Z",
     "local": "Barcelona",
@@ -162,6 +404,131 @@
         "linea": 13.5,
         "mas": false
       }
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000001772221508",
+    "fecha": "2026-12-19T17:30:00.000Z",
+    "local": "Liverpool",
+    "visitante": "Tottenham",
+    "local_fd": "Liverpool",
+    "visitante_fd": "Tottenham",
+    "texto": "Menos de 3,5 goles en el partido",
+    "categoria": "goles",
+    "cuota": 1.55,
+    "casa": "Betway",
+    "probabilidad": 78.9,
+    "valor": 22.3,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Total",
+        "linea": 3.5,
+        "mas": false
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 2,4 goles entre los dos equipos. La línea es 3,5, así que calcula un 78,9 % de que haya menos de 3,5. La cuota 1,55 de Betway equivale a un 64,5 %: es lo que cree la casa. El modelo le da un 78,9 %, por eso el pick tiene un valor de +22,3 %.",
+      "prob_casa": 64.5,
+      "estadistica": "goles",
+      "esperado_local": 1.37,
+      "esperado_visitante": 0.98,
+      "cuotas": [
+        {
+          "casa": "Betway",
+          "cuota": 1.55
+        },
+        {
+          "casa": "Winamax",
+          "cuota": 1.52
+        },
+        {
+          "casa": "bet365",
+          "cuota": 1.5
+        }
+      ],
+      "forma_local": "VEVDE",
+      "forma_visitante": "VVEED",
+      "titulo_local": "Liverpool en casa",
+      "titulo_visitante": "Tottenham fuera",
+      "etiqueta_local": "goles en el partido",
+      "etiqueta_visitante": "goles en el partido",
+      "ultimos_local": [
+        {
+          "fecha": "12/12",
+          "rival": "Leeds",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 0.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Sunderland",
+          "marcador": "2-1",
+          "resultado": "V",
+          "dato": 3.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Man United",
+          "marcador": "4-0",
+          "resultado": "V",
+          "dato": 4.0
+        },
+        {
+          "fecha": "01/11",
+          "rival": "Arsenal",
+          "marcador": "0-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Brighton",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 2.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "14/12",
+          "rival": "Hull",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "29/11",
+          "rival": "Sunderland",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "07/11",
+          "rival": "Leeds",
+          "marcador": "1-0",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "24/10",
+          "rival": "Chelsea",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "10/10",
+          "rival": "Man United",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 2.0
+        }
+      ]
     },
     "estado": "pendiente"
   },

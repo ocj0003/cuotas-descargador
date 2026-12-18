@@ -1,6 +1,6 @@
 {
  "version": 1,
- "ultima_actualizacion": "2026-12-18T13:59:11+00:00",
+ "ultima_actualizacion": "2026-12-18T15:14:17+00:00",
  "partidos": {
   "Alaves|Elche|2026-12-20": {
    "fecha": "2026-12-20T17:30:00.000Z",
@@ -28,11 +28,17 @@
      "1": 1.775,
      "X": 3.7,
      "2": 4.5
+    },
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.8,
+     "X": 3.6,
+     "2": 4.5
     }
    ],
    "local": "Alavés",
    "visitante": "Elche",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Arsenal|Manchester United|2026-12-20": {
    "fecha": "2026-12-20T16:30:00.000Z",
@@ -52,7 +58,7 @@
    ],
    "local": "Arsenal",
    "visitante": "Manchester United",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Ath Bilbao|Betis|2026-12-21": {
    "fecha": "2026-12-21T20:00:00.000Z",
@@ -84,7 +90,7 @@
    ],
    "local": "Athletic Club",
    "visitante": "Betis",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Barcelona|Sociedad|2026-12-19": {
    "fecha": "2026-12-19T20:00:00.000Z",
@@ -112,11 +118,17 @@
      "1": 1.133,
      "X": 11.0,
      "2": 15.0
+    },
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.133,
+     "X": 10.5,
+     "2": 15.0
     }
    ],
    "local": "Barcelona",
    "visitante": "Real Sociedad",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Bournemouth|Coventry City|2026-12-19": {
    "fecha": "2026-12-19T15:00:00.000Z",
@@ -138,6 +150,20 @@
    "visitante": "Coventry City",
    "visto": "2026-12-18T13:59:11+00:00"
   },
+  "Bournemouth|Coventry|2026-12-19": {
+   "fecha": "2026-12-19T15:00:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.375,
+     "X": 5.0,
+     "2": 7.5
+    }
+   ],
+   "local": "Bournemouth",
+   "visitante": "Coventry",
+   "visto": "2026-12-18T15:14:17+00:00"
+  },
   "Brentford|Newcastle United|2026-12-19": {
    "fecha": "2026-12-19T12:30:00.000Z",
    "tomas": [
@@ -158,6 +184,20 @@
    "visitante": "Newcastle United",
    "visto": "2026-12-18T13:59:11+00:00"
   },
+  "Brentford|Newcastle|2026-12-19": {
+   "fecha": "2026-12-19T12:30:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.95,
+     "X": 3.9,
+     "2": 3.5
+    }
+   ],
+   "local": "Brentford",
+   "visitante": "Newcastle",
+   "visto": "2026-12-18T15:14:17+00:00"
+  },
   "Brighton & Hove Albion|Ipswich Town|2026-12-20": {
    "fecha": "2026-12-20T14:00:00.000Z",
    "tomas": [
@@ -177,6 +217,20 @@
    "local": "Brighton & Hove Albion",
    "visitante": "Ipswich Town",
    "visto": "2026-12-18T13:59:11+00:00"
+  },
+  "Brighton|Ipswich|2026-12-20": {
+   "fecha": "2026-12-20T14:00:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.3,
+     "X": 5.75,
+     "2": 9.0
+    }
+   ],
+   "local": "Brighton",
+   "visitante": "Ipswich",
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Celta|Ath Madrid|2026-12-20": {
    "fecha": "2026-12-20T15:15:00.000Z",
@@ -204,11 +258,17 @@
      "1": 4.1,
      "X": 3.6,
      "2": 1.86
+    },
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 4.1,
+     "X": 3.7,
+     "2": 1.86
     }
    ],
    "local": "Celta de Vigo",
    "visitante": "Atlético de Madrid",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Chelsea|Aston Villa|2026-12-21": {
    "fecha": "2026-12-21T20:00:00.000Z",
@@ -222,7 +282,7 @@
    ],
    "local": "Chelsea",
    "visitante": "Aston Villa",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Getafe|Levante|2026-12-20": {
    "fecha": "2026-12-20T17:30:00.000Z",
@@ -250,11 +310,17 @@
      "1": 2.4,
      "X": 3.15,
      "2": 3.2
+    },
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 2.4,
+     "X": 3.2,
+     "2": 3.1
     }
    ],
    "local": "Getafe",
    "visitante": "Levante",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "La Coruna|Real Madrid|2026-12-20": {
    "fecha": "2026-12-20T20:00:00.000Z",
@@ -298,7 +364,7 @@
    ],
    "local": "Deportivo",
    "visitante": "Real Madrid",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Leeds United|Fulham|2026-12-19": {
    "fecha": "2026-12-19T15:00:00.000Z",
@@ -320,6 +386,20 @@
    "visitante": "Fulham",
    "visto": "2026-12-18T13:59:11+00:00"
   },
+  "Leeds|Fulham|2026-12-19": {
+   "fecha": "2026-12-19T15:00:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.8,
+     "X": 3.75,
+     "2": 4.33
+    }
+   ],
+   "local": "Leeds",
+   "visitante": "Fulham",
+   "visto": "2026-12-18T15:14:17+00:00"
+  },
   "Liverpool|Tottenham Hotspur|2026-12-19": {
    "fecha": "2026-12-19T17:30:00.000Z",
    "tomas": [
@@ -333,6 +413,20 @@
    "local": "Liverpool",
    "visitante": "Tottenham Hotspur",
    "visto": "2026-12-18T13:59:11+00:00"
+  },
+  "Liverpool|Tottenham|2026-12-19": {
+   "fecha": "2026-12-19T17:30:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "1": 1.85,
+     "X": 3.8,
+     "2": 4.1
+    }
+   ],
+   "local": "Liverpool",
+   "visitante": "Tottenham",
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Manchester City|Hull City|2026-12-19": {
    "fecha": "2026-12-19T15:00:00.000Z",
@@ -352,7 +446,7 @@
    ],
    "local": "Manchester City",
    "visitante": "Hull City",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Nottingham Forest|Everton|2026-12-20": {
    "fecha": "2026-12-20T14:00:00.000Z",
@@ -366,7 +460,7 @@
    ],
    "local": "Nottingham Forest",
    "visitante": "Everton",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Osasuna|Villarreal|2026-12-19": {
    "fecha": "2026-12-19T17:30:00.000Z",
@@ -392,7 +486,7 @@
    ],
    "local": "Osasuna",
    "visitante": "Villarreal",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Sevilla|Santander|2026-12-19": {
    "fecha": "2026-12-19T13:00:00.000Z",
@@ -424,7 +518,7 @@
    ],
    "local": "Sevilla",
    "visitante": "Racing de Santander",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Sunderland|Crystal Palace|2026-12-20": {
    "fecha": "2026-12-20T14:00:00.000Z",
@@ -444,7 +538,7 @@
    ],
    "local": "Sunderland",
    "visitante": "Crystal Palace",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Valencia|Espanol|2026-12-19": {
    "fecha": "2026-12-19T15:15:00.000Z",
@@ -476,7 +570,7 @@
    ],
    "local": "Valencia",
    "visitante": "Espanyol",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "Vallecano|Malaga|2026-12-20": {
    "fecha": "2026-12-20T13:00:00.000Z",
@@ -514,7 +608,7 @@
    ],
    "local": "Rayo Vallecano",
    "visitante": "Málaga",
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   }
  },
  "picks": {
@@ -532,7 +626,7 @@
      "casa": "bet365"
     }
    ],
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "id1000000872478792|RC Deportivo de A Coruna: más de 0,5 goles": {
    "fecha": "2026-12-20T20:00:00.000Z",
@@ -597,7 +691,7 @@
      "casa": "Winamax"
     }
    ],
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "id1000000872478802|Sevilla FC: menos de 2,5 goles": {
    "fecha": "2026-12-19T13:00:00.000Z",
@@ -619,7 +713,7 @@
      "casa": "Betway"
     }
    ],
-   "visto": "2026-12-18T13:59:11+00:00"
+   "visto": "2026-12-18T15:14:17+00:00"
   },
   "id1000000872478804|Valencia CF: más de 12,5 tiros": {
    "fecha": "2026-12-19T15:15:00.000Z",
@@ -631,6 +725,39 @@
     }
    ],
    "visto": "2026-12-15T19:28:08+00:00"
+  },
+  "id1000001772221502|Ipswich: más de 2,5 córners": {
+   "fecha": "2026-12-20T14:00:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "cuota": 1.615,
+     "casa": "Betway"
+    }
+   ],
+   "visto": "2026-12-18T15:14:17+00:00"
+  },
+  "id1000001772221508|Menos de 3,5 goles en el partido": {
+   "fecha": "2026-12-19T17:30:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "cuota": 1.55,
+     "casa": "Betway"
+    }
+   ],
+   "visto": "2026-12-18T15:14:17+00:00"
+  },
+  "id1000001772221514|Crystal Palace: menos de 4,5 córners": {
+   "fecha": "2026-12-20T14:00:00.000Z",
+   "tomas": [
+    {
+     "t": "2026-12-18T15:14:17+00:00",
+     "cuota": 1.55,
+     "casa": "Betway"
+    }
+   ],
+   "visto": "2026-12-18T15:14:17+00:00"
   }
  }
 }
