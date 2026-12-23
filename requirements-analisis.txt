@@ -1,3 +1,6 @@
 # Librerías del análisis (Dixon-Coles). Mismas versiones que en la validación.
 numpy==2.2.6
 scipy==1.15.3
+
+# Modelo experimental de la Serie A (picks en pruebas)
+scikit-learn==1.7.2
