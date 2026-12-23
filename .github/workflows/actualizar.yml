@@ -1,7 +1,7 @@
 # =====================================================================
 #  ACTUALIZAR CUOTAS
 #  1. El descargador de Rust calcula cuotas y picks (cuotas.json).
-#  1b. Se añaden los picks experimentales de la Serie A (modelo comb) a cuotas.json.
+#  1b. Se añaden los picks experimentales de la Serie A (comb) y la Ligue 1 (enriquecido) a cuotas.json.
 #  2. El publicador guarda los picks en el historial inalterable (Supabase)
 #     y apunta los resultados de los partidos ya jugados.
 #  3. El análisis calcula las probabilidades 1X2 (Dixon-Coles), las
@@ -16,7 +16,7 @@ name: Actualizar cuotas
 on:
   # Martes, jueves, viernes y sábado a las 07:17 UTC (08:17 en España).
   # Cada ejecución gasta 11 peticiones: 1 lista con todo el fútbol, 6 de cuotas
-  # (3 casas × 2 grupos de ligas: LaLiga/Premier/Champions y Serie A/Bundesliga)
+  # (3 casas × 2 grupos de ligas: LaLiga/Premier/Champions y Serie A/Bundesliga/Ligue 1)
   # y 4 de tenis (1 si no hay torneos ATP/WTA): unas 190 al mes de las 250 gratis.
   # El descargador nunca pasa de 13 por ejecución (13 × ~17 = 221): el plan B de
   # LaLiga y el tenis solo se piden si queda sitio.
@@ -75,6 +75,25 @@ jobs:
         run: |
           pip install -r requirements-analisis.txt
           python -m analisis.picks_experimentales
+
+      # Estadísticas recientes de la Ligue 1 (modelo experimental y para puntuar).
+      - name: Descargar estadísticas de la Ligue 1
+        continue-on-error: true
+        run: |
+          mkdir -p estadisticas/francia
+          for t in 2425 2526 2627; do
+            curl -sSfL -A "Mozilla/5.0 CuotaClara/1.0" \
+              "https://www.football-data.co.uk/mmz4281/$t/F1.csv" -o "estadisticas/francia/$t.csv" || true
+            head -1 "estadisticas/francia/$t.csv" | grep -q HomeTeam || rm -f "estadisticas/francia/$t.csv"
+          done
+
+      # Picks EXPERIMENTALES de la Ligue 1 (modelo enriquecido: 1X2 + goles). Si falla,
+      # los picks de las demás ligas ya están en cuotas.json y el resto sigue igual.
+      - name: Picks experimentales de la Ligue 1
+        continue-on-error: true
+        run: |
+          pip install -r requirements-analisis.txt
+          python -m analisis.picks_experimentales_ligue1
 
       # Si los secretos de Supabase no están puestos, este paso avisa y no hace nada
       - name: Guardar los picks en el historial inalterable (Supabase)

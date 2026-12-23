@@ -54,12 +54,13 @@ impl Liga {
 // Serie A 23 y Bundesliga (Alemania) 35 (la 45 es la Bundesliga de Austria).
 // La Premier se validó con 3 temporadas (informes/premier/resultado.txt).
 // Serie A y Bundesliga: de momento solo cuotas, hasta pasar su validación.
-const LIGAS: [Liga; 5] = [
+const LIGAS: [Liga; 6] = [
     Liga { id: 8, nombre: "LaLiga", codigo_fd: Some("SP1"), carpeta: "estadisticas", tablas: &["SP1"] },
     Liga { id: 17, nombre: "Premier League", codigo_fd: Some("E0"), carpeta: "estadisticas/premier", tablas: &["E0"] },
     Liga { id: 7, nombre: "Champions League", codigo_fd: None, carpeta: "", tablas: &["SP1", "E0"] },
     Liga { id: 23, nombre: "Serie A", codigo_fd: None, carpeta: "", tablas: &[] },
     Liga { id: 35, nombre: "Bundesliga", codigo_fd: None, carpeta: "", tablas: &[] },
+    Liga { id: 34, nombre: "Ligue 1", codigo_fd: None, carpeta: "", tablas: &[] },
 ];
 
 // La petición por torneo admite como mucho 3 torneos: las ligas van en grupos de 3
@@ -98,6 +99,11 @@ const MERCADO_1X2: &str = "101";
 const RESULTADO_LOCAL: &str = "101";
 const RESULTADO_EMPATE: &str = "102";
 const RESULTADO_VISITANTE: &str = "103";
+
+// Más/menos 2,5 goles a tiempo completo: mercado 1010 (1010 = Over, 1011 = Under).
+const MERCADO_MAS_MENOS_25: &str = "1010";
+const RESULTADO_MAS_25: &str = "1010";
+const RESULTADO_MENOS_25: &str = "1011";
 
 // Cuotas de jugadores que buscamos: (mercado, resultado, tipo, mínimo)
 // "mínimo" = cuántos hacen falta para ganar. Ej: "más de 2,5 paradas" = 3 o más.
@@ -144,6 +150,11 @@ struct PartidoResumen {
     mejor_local: MejorCuota,
     mejor_empate: MejorCuota,
     mejor_visitante: MejorCuota,
+    // Mejores cuotas de más/menos 2,5 goles (solo si alguna casa las ofrece).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    mas_25: Option<MejorCuota>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    menos_25: Option<MejorCuota>,
     numero_casas: usize,
     // Suma de 1/cuota de las tres mejores cuotas.
     // Si es menor que 1, juntando casas se gana pase lo que pase (surebet).
@@ -628,7 +639,7 @@ fn descargar_cuotas(api_key: &str, id_partido: &str) -> Value {
     hacer_peticion(&url)
 }
 
-/// Grupos de como mucho 3 ligas: "8,17,7" y "23,35"
+/// Grupos de como mucho 3 ligas: "8,17,7" y "23,35,34"
 fn grupos_de_torneos() -> Vec<String> {
     LIGAS
         .chunks(TORNEOS_POR_PETICION)
@@ -763,7 +774,9 @@ fn calcular_mejores_cuotas(
     let vacia = MejorCuota { cuota: 0.0, casa: String::new() };
     let mut mejor_local = vacia.clone();
     let mut mejor_empate = vacia.clone();
-    let mut mejor_visitante = vacia;
+    let mut mejor_visitante = vacia.clone();
+    let mut mejor_mas_25 = vacia.clone();
+    let mut mejor_menos_25 = vacia;
     let mut numero_casas = 0;
 
     for (codigo, nombre) in CASAS {
@@ -779,6 +792,11 @@ fn calcular_mejores_cuotas(
         let cuota_x = leer_cuota(resultados, RESULTADO_EMPATE);
         let cuota_2 = leer_cuota(resultados, RESULTADO_VISITANTE);
 
+        // Más/menos 2,5 goles (puede que la casa no lo ofrezca)
+        let goles = &casa["markets"][MERCADO_MAS_MENOS_25]["outcomes"];
+        actualizar(&mut mejor_mas_25, leer_cuota(goles, RESULTADO_MAS_25), nombre);
+        actualizar(&mut mejor_menos_25, leer_cuota(goles, RESULTADO_MENOS_25), nombre);
+
         if cuota_1 == 0.0 && cuota_x == 0.0 && cuota_2 == 0.0 {
             continue;
         }
@@ -788,6 +806,8 @@ fn calcular_mejores_cuotas(
         actualizar(&mut mejor_empate, cuota_x, nombre);
         actualizar(&mut mejor_visitante, cuota_2, nombre);
     }
+
+    let a_opcion = |m: MejorCuota| if m.cuota > 0.0 { Some(m) } else { None };
 
     // Si falta alguna cuota, no mostramos el partido
     if mejor_local.cuota == 0.0 || mejor_empate.cuota == 0.0 || mejor_visitante.cuota == 0.0 {
@@ -806,6 +826,8 @@ fn calcular_mejores_cuotas(
         mejor_local,
         mejor_empate,
         mejor_visitante,
+        mas_25: a_opcion(mejor_mas_25),
+        menos_25: a_opcion(mejor_menos_25),
         numero_casas,
         suma_probabilidades: (suma * 1000.0).round() / 1000.0,
         jugadores,
@@ -1045,7 +1067,7 @@ mod pruebas {
     fn ligas_con_picks_y_grupos_de_tres() {
         let con_picks: Vec<&str> = LIGAS.iter().filter(|l| l.con_picks()).map(|l| l.nombre).collect();
         assert_eq!(con_picks, vec!["LaLiga", "Premier League"]);
-        assert_eq!(grupos_de_torneos(), vec!["8,17,7", "23,35"]);
+        assert_eq!(grupos_de_torneos(), vec!["8,17,7", "23,35,34"]);
         // ids sin repetir
         let mut ids: Vec<u64> = LIGAS.iter().map(|l| l.id).collect();
         ids.dedup();
