@@ -15,8 +15,8 @@ use std::collections::HashMap;
 // ---------------------------------------------------------------------
 //  Ajustes del modelo (los mismos que en la prueba con temporadas pasadas)
 // ---------------------------------------------------------------------
-pub const CUOTA_MIN: f64 = 1.55;
-pub const CUOTA_MAX: f64 = 1.90;
+pub const CUOTA_MIN: f64 = 1.50;
+pub const CUOTA_MAX: f64 = 2.00;
 pub const MAX_PICKS: usize = 3;
 // Si una apuesta sale con más valor que esto, casi seguro es un error de datos
 // (por ejemplo, la casa cuenta los tiros de otra forma). Se descarta.

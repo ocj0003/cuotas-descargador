@@ -130,7 +130,7 @@ export default function Perfil() {
         </Opcion>
         <Opcion icono="info" titulo="Sobre CuotaClara">
           <T>Para cada partido, un modelo estadístico calcula lo que se espera de cada equipo (goles, córners, tarjetas, paradas) según cómo juega en casa y fuera y su forma reciente.</T>
-          <T>Con eso calcula la probabilidad de cada apuesta y la compara con la mejor cuota de bet365, Winamax y Betway. Un pick es la apuesta en la que el modelo ve más probabilidad de la que paga la casa ("valor"), con cuota entre 1,55 y 1,90.</T>
+          <T>Con eso calcula la probabilidad de cada apuesta y la compara con la mejor cuota de bet365, Winamax y Betway. Un pick es la apuesta en la que el modelo ve más probabilidad de la que paga la casa ("valor"), con cuota entre 1,50 y 2,00.</T>
           <T>Los modelos se han probado con tres temporadas de LaLiga y otras tres de la Premier. Ninguno adivina mejor que las casas de apuestas, y el beneficio de los picks todavía no está demostrado: tómalos como información, nunca como algo seguro.</T>
         </Opcion>
       </Tarjeta>

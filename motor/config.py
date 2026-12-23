@@ -1,7 +1,7 @@
 """Ajustes del modelo. Son los mismos valores que en Rust (src/modelo.rs)."""
 
-CUOTA_MIN = 1.55
-CUOTA_MAX = 1.90
+CUOTA_MIN = 1.50
+CUOTA_MAX = 2.00
 MAX_PICKS = 3
 
 # Si una apuesta sale con más valor que esto, casi seguro es un error de datos

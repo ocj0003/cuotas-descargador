@@ -8,7 +8,7 @@ from analisis import d, logloss_1x2, logloss_ou, brier_1x2
 from evaluar import por_temporada, PRUEBA
 
 XI, K = 0.0003, 3.0
-CUOTA_MIN, CUOTA_MAX, VALOR_MIN, VALOR_MAX, MAX_PICKS = 1.55, 1.90, 0.03, 0.25, 3
+CUOTA_MIN, CUOTA_MAX, VALOR_MIN, VALOR_MAX, MAX_PICKS = 1.50, 2.00, 0.03, 0.25, 3
 rng = np.random.default_rng(2026)
 
 d = d.copy()
@@ -136,7 +136,7 @@ for m in ["act", "dc", "elo", "comb"]:
                          "roi_ic": [float(np.percentile(roi_b, 2.5)), float(np.percentile(roi_b, 97.5))],
                          "por_mercado": p.groupby("mercado").apply(lambda g: {"picks": len(g), "acierto": round(g.acierto.mean() * 100, 1), "beneficio": round(float(np.where(g.acierto, g.cuota - 1, -1).sum()), 2)}).to_dict()})
 
-# Referencia: apostar a TODO lo que esté entre 1,55 y 1,90, sin modelo
+# Referencia: apostar a TODO lo que esté entre 1,50 y 2,00, sin modelo
 todo = []
 for r in t.itertuples():
     for mercado, col, gana in MERCADOS:
