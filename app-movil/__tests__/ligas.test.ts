@@ -4,8 +4,14 @@ const p = (liga: string, local = 'A') => ({ liga, local });
 
 describe('ligas', () => {
   test('salen en orden fijo, aunque lleguen mezcladas', () => {
-    expect(ligasDe([p('Champions League'), p('LaLiga'), p('Premier League'), p('LaLiga')]))
-      .toEqual(['LaLiga', 'Premier League', 'Champions League']);
+    expect(ligasDe([p('Champions League'), p('Bundesliga'), p('LaLiga'), p('Serie A'), p('Premier League'), p('LaLiga')]))
+      .toEqual(['LaLiga', 'Premier League', 'Serie A', 'Bundesliga', 'Champions League']);
+  });
+
+  test('Serie A y Bundesliga: de momento sin modelo', () => {
+    expect(tieneModelo('Serie A')).toBe(false);
+    expect(tieneModelo('Bundesliga')).toBe(false);
+    expect(nombreCortoLiga('Serie A')).toBe('Serie A');
   });
 
   test('una liga nueva va detrás y las vacías no salen', () => {

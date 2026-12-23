@@ -1,7 +1,7 @@
-/** Competiciones que trae cuotas.json (LaLiga, Premier y Champions). */
+/** Competiciones que trae cuotas.json (LaLiga, Premier, Champions, Serie A y Bundesliga). */
 
 /** Orden en el que se enseñan. Si llega otra, va detrás. */
-export const ORDEN_LIGAS = ['LaLiga', 'Premier League', 'Champions League'];
+export const ORDEN_LIGAS = ['LaLiga', 'Premier League', 'Serie A', 'Bundesliga', 'Champions League'];
 
 /** Ligas con modelo propio y picks (las dos se han probado con tres temporadas). */
 export const LIGAS_CON_MODELO = ['LaLiga', 'Premier League'];

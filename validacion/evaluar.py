@@ -28,10 +28,11 @@ ARCHIVOS = {"2022/23": "2223.csv", "2023/24": "2324.csv", "2024/25": "2425.csv",
             "2025/26": "2526.csv", "2026/27": "2627.csv"}
 VALIDACION = ["2023/24"]
 PRUEBA = ["2024/25", "2025/26", "2026/27"]
-# Liga que se prueba: LIGA=premier usa los CSV de la Premier (validacion/datos_premier).
+# Liga que se prueba: LIGA=premier usa los CSV de la Premier (validacion/datos_premier),
+# LIGA=italia los de la Serie A y LIGA=alemania los de la Bundesliga.
 # Sin LIGA se prueba LaLiga, como siempre. Los parámetros de los modelos NO cambian.
 LIGA = os.environ.get("LIGA", "laliga")
-if LIGA not in ("laliga", "premier"):
+if LIGA not in ("laliga", "premier", "italia", "alemania"):
     raise SystemExit(f"LIGA desconocida: {LIGA}")
 SUFIJO = "" if LIGA == "laliga" else f"_{LIGA}"
 CARPETA = AQUI / ("datos" if LIGA == "laliga" else f"datos_{LIGA}")

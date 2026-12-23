@@ -1,8 +1,9 @@
 // =====================================================================
 //  DESCARGADOR DE CUOTAS (versión OddsPapi)
-//  1. Pide a la API los partidos de LaLiga, Premier y Champions de los próximos días.
+//  1. Pide a la API los partidos de fútbol de los próximos días (una sola petición)
+//     y se queda con LaLiga, Premier, Champions, Serie A y Bundesliga.
 //  2. Pide las cuotas de bet365, Winamax y Betway (España) por torneo:
-//     una petición por casa trae las 3 ligas a la vez.
+//     una petición por casa trae hasta 3 ligas a la vez (2 grupos de ligas).
 //  3. Busca la mejor cuota de cada resultado (1, X, 2).
 //  4. Con las estadísticas de football-data.co.uk elige los 3 picks de la jornada
 //     de cada liga con modelo (LaLiga y Premier; la Champions solo tiene cuotas).
@@ -39,6 +40,8 @@ struct Liga {
     codigo_fd: Option<&'static str>,
     // Carpeta donde se guarda la copia de sus estadísticas
     carpeta: &'static str,
+    // Tablas de nombres de equipos que se prueban ("SP1", "E0"); sin tabla, solo se quita el "FC"
+    tablas: &'static [&'static str],
 }
 
 impl Liga {
@@ -47,14 +50,25 @@ impl Liga {
     }
 }
 
-// Ids de la documentación de OddsPapi: LaLiga 8, Premier League 17, Champions 7.
-// OJO: la petición por torneo admite como mucho 3 torneos.
+// Ids de la documentación de OddsPapi: LaLiga 8, Premier League 17, Champions 7,
+// Serie A 23 y Bundesliga (Alemania) 35 (la 45 es la Bundesliga de Austria).
 // La Premier se validó con 3 temporadas (informes/premier/resultado.txt).
-const LIGAS: [Liga; 3] = [
-    Liga { id: 8, nombre: "LaLiga", codigo_fd: Some("SP1"), carpeta: "estadisticas" },
-    Liga { id: 17, nombre: "Premier League", codigo_fd: Some("E0"), carpeta: "estadisticas/premier" },
-    Liga { id: 7, nombre: "Champions League", codigo_fd: None, carpeta: "" },
+// Serie A y Bundesliga: de momento solo cuotas, hasta pasar su validación.
+const LIGAS: [Liga; 5] = [
+    Liga { id: 8, nombre: "LaLiga", codigo_fd: Some("SP1"), carpeta: "estadisticas", tablas: &["SP1"] },
+    Liga { id: 17, nombre: "Premier League", codigo_fd: Some("E0"), carpeta: "estadisticas/premier", tablas: &["E0"] },
+    Liga { id: 7, nombre: "Champions League", codigo_fd: None, carpeta: "", tablas: &["SP1", "E0"] },
+    Liga { id: 23, nombre: "Serie A", codigo_fd: None, carpeta: "", tablas: &[] },
+    Liga { id: 35, nombre: "Bundesliga", codigo_fd: None, carpeta: "", tablas: &[] },
 ];
+
+// La petición por torneo admite como mucho 3 torneos: las ligas van en grupos de 3
+const TORNEOS_POR_PETICION: usize = 3;
+
+// Tope de peticiones por ejecución. Una ejecución normal gasta 11 (1 lista de partidos
+// + 2 grupos × 3 casas + 4 de tenis). Con ~17 ejecuciones al mes, 13 × 17 = 221 < 250.
+// Lo que es opcional (plan B de LaLiga, tenis) solo se pide si queda sitio.
+const MAX_PETICIONES: usize = 13;
 
 // Cuántos días hacia delante buscamos partidos
 const DIAS: i64 = 7;
@@ -64,8 +78,9 @@ const MAX_PARTIDOS_LIGA: usize = 20;
 
 // Plan B: si la petición por torneo falla, se piden las cuotas partido a partido
 // (como antes), solo de LaLiga y como mucho estos partidos.
-// OJO: cada partido gasta 1 petición, y el plan gratis tiene 250 al mes.
-const MAX_PARTIDOS_RESCATE: usize = 8;
+// OJO: cada partido gasta 1 petición, y el plan gratis tiene 250 al mes
+// (además, nunca se pasa de MAX_PETICIONES).
+const MAX_PARTIDOS_RESCATE: usize = 6;
 
 // La API pide esperar al menos 1 segundo entre peticiones
 const ESPERA_MS: u64 = 1100;
@@ -203,17 +218,24 @@ fn main() {
         println!("(Sin API key) Modo prueba con ejemplo_partidos.json y ejemplo_cuotas.json\n");
     }
 
-    // 1. Lista de partidos de cada liga
-    let ejemplo_partidos = if modo_prueba { leer_json("ejemplo_partidos.json") } else { Value::Null };
+    // 1. Lista de partidos de cada liga: todo el fútbol de los próximos días en una petición
+    //    (plan B: liga a liga, si esa petición falla)
+    let todos_los_partidos = if modo_prueba {
+        leer_json("ejemplo_partidos.json")
+    } else {
+        descargar_todos_los_partidos(&api_key)
+    };
+    let liga_a_liga = !modo_prueba && todos_los_partidos.is_null();
+    if liga_a_liga {
+        println!("⚠️  La lista de todos los partidos ha fallado: se pide liga a liga.");
+    }
     let mut lista: Vec<(Value, Liga)> = Vec::new();
-    for (i, liga) in LIGAS.iter().enumerate() {
-        let partidos = if modo_prueba {
-            ejemplo_partidos.clone()
-        } else {
-            if i > 0 {
-                esperar();
-            }
+    for liga in &LIGAS {
+        let partidos = if liga_a_liga {
+            esperar();
             descargar_partidos(&api_key, liga.id)
+        } else {
+            todos_los_partidos.clone()
         };
         let de_la_liga = sacar_lista(&partidos, liga.id);
         println!("Partidos de {} encontrados: {}", liga.nombre, de_la_liga.len());
@@ -248,6 +270,7 @@ fn main() {
     // Si la petición por torneo no ha funcionado, el tenis (que también la usa) no se intenta:
     // así el plan B de LaLiga nunca nos pasa de las 250 peticiones del mes
     let torneos_fallan = !modo_prueba && !por_partido && !lista.is_empty() && cuotas_torneos.is_empty();
+    // Partidos que no han salido en la petición por torneo (plan B: LaLiga, uno a uno)
     let mut rescates = 0;
 
     for (partido, liga) in &lista {
@@ -260,7 +283,7 @@ fn main() {
             ejemplo_cuotas[&id].clone()
         } else if let Some(c) = cuotas_torneos.remove(&id) {
             c
-        } else if liga.nombre == LIGAS[0].nombre && rescates < MAX_PARTIDOS_RESCATE {
+        } else if liga.nombre == LIGAS[0].nombre && rescates < MAX_PARTIDOS_RESCATE && peticiones_libres() > 0 {
             // Plan B (solo LaLiga): pedir las cuotas de este partido como antes
             rescates += 1;
             println!("Descargando cuotas de {local} vs {visitante} (partido a partido)...");
@@ -281,8 +304,8 @@ fn main() {
         }
 
         // En la app se enseña el nombre corto ("Deportivo" en vez de "RC Deportivo de A Coruna")
-        let local = nombre_para_app(liga.codigo_fd, &local);
-        let visitante = nombre_para_app(liga.codigo_fd, &visitante);
+        let local = nombre_para_app(liga.tablas, &local);
+        let visitante = nombre_para_app(liga.tablas, &visitante);
         if let Some(resumen) = calcular_mejores_cuotas(&cuotas, liga.nombre, local, visitante, fecha) {
             todos.push(resumen);
         } else {
@@ -326,6 +349,9 @@ fn main() {
     // 3. Guardamos el resultado en cuotas.json
     // Tenis (no impide guardar el fútbol si falla)
     let tenis = if modo_prueba || torneos_fallan {
+        Vec::new()
+    } else if peticiones_libres() < tenis::PETICIONES {
+        println!("\n🎾 Tenis: no queda sitio en las peticiones de esta ejecución (se salta).");
         Vec::new()
     } else {
         esperar();
@@ -388,8 +414,8 @@ fn analizar_partido(
         &cuotas["data"]["bookmakerOdds"]
     };
 
-    let local_app = nombre_para_app(Some(codigo_liga), local);
-    let visitante_app = nombre_para_app(Some(codigo_liga), visitante);
+    let local_app = nombre_para_app(&[codigo_liga], local);
+    let visitante_app = nombre_para_app(&[codigo_liga], visitante);
     modelo::mejor_apuesta(
         casas_api, &CASAS, catalogo, &prevision, id, fecha, &local_app, &visitante_app, local_fd, visitante_fd,
         jugados, dia,
@@ -568,7 +594,17 @@ fn actualizar_historial(picks: &[Pick], jugados: &HashMap<&str, Vec<PartidoJugad
 //  Peticiones a la API
 // ---------------------------------------------------------------------
 
-/// Pide los partidos de una liga de los próximos DIAS días
+/// Pide TODOS los partidos de fútbol de los próximos DIAS días (una sola petición).
+/// La API lo permite si el periodo es de menos de 10 días.
+fn descargar_todos_los_partidos(api_key: &str) -> Value {
+    let ahora = chrono::Utc::now();
+    let desde = ahora.format("%Y-%m-%dT%H:%M:%SZ");
+    let hasta = (ahora + chrono::Duration::days(DIAS)).format("%Y-%m-%dT%H:%M:%SZ");
+    println!("Descargando los partidos de fútbol de los próximos {DIAS} días...");
+    hacer_peticion(&format!("{}/fixtures?apiKey={api_key}&sportId={ID_FUTBOL}&from={desde}&to={hasta}", url_api()))
+}
+
+/// Pide los partidos de una liga de los próximos DIAS días (plan B)
 fn descargar_partidos(api_key: &str, id_liga: u64) -> Value {
     let ahora = chrono::Utc::now();
     let desde = ahora.format("%Y-%m-%dT%H:%M:%SZ");
@@ -592,23 +628,31 @@ fn descargar_cuotas(api_key: &str, id_partido: &str) -> Value {
     hacer_peticion(&url)
 }
 
-/// Pide las cuotas de todos los próximos partidos de las 3 ligas.
-/// La API solo deja una casa por petición: son 3 peticiones (una por casa).
+/// Grupos de como mucho 3 ligas: "8,17,7" y "23,35"
+fn grupos_de_torneos() -> Vec<String> {
+    LIGAS
+        .chunks(TORNEOS_POR_PETICION)
+        .map(|grupo| grupo.iter().map(|l| l.id.to_string()).collect::<Vec<_>>().join(","))
+        .collect()
+}
+
+/// Pide las cuotas de todos los próximos partidos de las ligas.
+/// La API solo deja una casa y 3 torneos por petición: son 3 casas × 2 grupos = 6 peticiones.
 /// Devuelve, por id de partido, un JSON con "bookmakerOdds" igual que el de /odds.
 fn descargar_cuotas_torneos(api_key: &str) -> HashMap<String, Value> {
-    let torneos: Vec<String> = LIGAS.iter().map(|l| l.id.to_string()).collect();
     let mut respuestas = Vec::new();
-    for (i, (codigo, nombre)) in CASAS.iter().enumerate() {
-        if i > 0 {
-            esperar();
+    for (g, grupo) in grupos_de_torneos().iter().enumerate() {
+        for (i, (codigo, nombre)) in CASAS.iter().enumerate() {
+            if g > 0 || i > 0 {
+                esperar();
+            }
+            println!("Descargando cuotas de {nombre} (ligas {grupo})...");
+            let url = format!(
+                "{}/odds-by-tournaments?apiKey={api_key}&tournamentIds={grupo}&bookmaker={codigo}",
+                url_api()
+            );
+            respuestas.push(hacer_peticion(&url));
         }
-        println!("Descargando cuotas de {nombre} (las {} ligas a la vez)...", LIGAS.len());
-        let url = format!(
-            "{}/odds-by-tournaments?apiKey={api_key}&tournamentIds={}&bookmaker={codigo}",
-            url_api(),
-            torneos.join(",")
-        );
-        respuestas.push(hacer_peticion(&url));
     }
     fusionar_cuotas(&respuestas)
 }
@@ -644,8 +688,17 @@ fn esperar() {
     std::thread::sleep(std::time::Duration::from_millis(ESPERA_MS));
 }
 
+// Peticiones hechas en esta ejecución
+static PETICIONES_HECHAS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// Cuántas peticiones quedan en esta ejecución antes de llegar a MAX_PETICIONES
+fn peticiones_libres() -> usize {
+    MAX_PETICIONES.saturating_sub(PETICIONES_HECHAS.load(std::sync::atomic::Ordering::Relaxed))
+}
+
 /// Hace la petición y devuelve el JSON. Si falla, enseña el error y devuelve Null.
 fn hacer_peticion(url: &str) -> Value {
+    PETICIONES_HECHAS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let respuesta = match reqwest::blocking::get(url) {
         Ok(r) => r,
         Err(e) => {
@@ -819,13 +872,9 @@ fn sacar_cuotas_jugadores(casas_api: &Value) -> Vec<CuotaJugador> {
 }
 
 /// Nombre que ve el usuario. Los de LaLiga y la Premier salen de las tablas del modelo
-/// ("Deportivo", "Manchester City"); en la Champions se prueban las dos tablas,
-/// y si no está en ninguna solo pierde el "FC" ("FC Bayern Munchen" -> "Bayern Munchen").
-fn nombre_para_app(codigo_liga: Option<&str>, nombre: &str) -> String {
-    let tablas = match codigo_liga {
-        Some(codigo) => vec![codigo],
-        None => vec!["SP1", "E0"],
-    };
+/// ("Deportivo", "Manchester City"); en la Champions se prueban las dos tablas.
+/// Si no está en ninguna, solo pierde el "FC", "AC"... ("FC Bayern Munchen" -> "Bayern Munchen").
+fn nombre_para_app(tablas: &[&str], nombre: &str) -> String {
     if let Some(app) = tablas.iter().find_map(|c| modelo::nombre_app_liga(c, nombre)) {
         return app;
     }
@@ -833,7 +882,8 @@ fn nombre_para_app(codigo_liga: Option<&str>, nombre: &str) -> String {
     for final_ in [" FC", " AFC", " F.C."] {
         limpio = limpio.strip_suffix(final_).unwrap_or(limpio);
     }
-    for inicio in ["FC ", "AFC "] {
+    // "FC Bayern Munchen", "AC Milan", "SSC Napoli", "AS Roma"...
+    for inicio in ["FC ", "AFC ", "AC ", "AS ", "SS ", "SSC ", "US ", "ACF "] {
         limpio = limpio.strip_prefix(inicio).unwrap_or(limpio);
     }
     if limpio.is_empty() { nombre.to_string() } else { limpio.to_string() }
@@ -952,15 +1002,23 @@ mod pruebas {
 
     #[test]
     fn nombres_sin_fc() {
-        assert_eq!(nombre_para_app(Some("E0"), "Arsenal FC"), "Arsenal");
-        assert_eq!(nombre_para_app(Some("E0"), "Manchester United"), "Manchester United");
-        assert_eq!(nombre_para_app(Some("SP1"), "RC Deportivo de A Coruna"), "Deportivo");
+        let champions: &[&str] = &["SP1", "E0"];
+        assert_eq!(nombre_para_app(&["E0"], "Arsenal FC"), "Arsenal");
+        assert_eq!(nombre_para_app(&["E0"], "Manchester United"), "Manchester United");
+        assert_eq!(nombre_para_app(&["SP1"], "RC Deportivo de A Coruna"), "Deportivo");
+        // Serie A y Bundesliga (sin tabla): fuera "AC", "SSC", "FC"...
+        assert_eq!(nombre_para_app(&[], "AC Milan"), "Milan");
+        assert_eq!(nombre_para_app(&[], "SSC Napoli"), "Napoli");
+        assert_eq!(nombre_para_app(&[], "Inter Milano"), "Inter Milano");
+        assert_eq!(nombre_para_app(&[], "1. FC Union Berlin"), "1. FC Union Berlin");
+        // Sin tabla no se cuela un nombre de otra liga
+        assert_eq!(nombre_para_app(&[], "Real Madrid"), "Real Madrid");
         // Champions: equipos de LaLiga y Premier con su nombre; los demás sin "FC"
-        assert_eq!(nombre_para_app(None, "Atletico Madrid"), "Atlético de Madrid");
-        assert_eq!(nombre_para_app(None, "Tottenham Hotspur"), "Tottenham");
-        assert_eq!(nombre_para_app(None, "FC Bayern Munchen"), "Bayern Munchen");
-        assert_eq!(nombre_para_app(None, "Inter"), "Inter");
-        assert_eq!(nombre_para_app(None, "FC"), "FC");
+        assert_eq!(nombre_para_app(champions, "Atletico Madrid"), "Atlético de Madrid");
+        assert_eq!(nombre_para_app(champions, "Tottenham Hotspur"), "Tottenham");
+        assert_eq!(nombre_para_app(champions, "FC Bayern Munchen"), "Bayern Munchen");
+        assert_eq!(nombre_para_app(champions, "Inter"), "Inter");
+        assert_eq!(nombre_para_app(champions, "FC"), "FC");
     }
 
     #[test]
@@ -984,10 +1042,36 @@ mod pruebas {
     }
 
     #[test]
-    fn ligas_con_picks_y_caben_en_una_peticion() {
-        assert!(LIGAS.len() <= 3);
+    fn ligas_con_picks_y_grupos_de_tres() {
         let con_picks: Vec<&str> = LIGAS.iter().filter(|l| l.con_picks()).map(|l| l.nombre).collect();
         assert_eq!(con_picks, vec!["LaLiga", "Premier League"]);
+        assert_eq!(grupos_de_torneos(), vec!["8,17,7", "23,35"]);
+        // ids sin repetir
+        let mut ids: Vec<u64> = LIGAS.iter().map(|l| l.id).collect();
+        ids.dedup();
+        assert_eq!(ids.len(), LIGAS.len());
+    }
+
+    #[test]
+    fn el_tope_de_peticiones_cabe_en_el_mes() {
+        // 1 lista + 3 casas por grupo + tenis = lo normal; y nunca más del tope
+        let normal = 1 + CASAS.len() * grupos_de_torneos().len() + tenis::PETICIONES;
+        assert!(normal <= MAX_PETICIONES, "{normal}");
+        // unas 17,4 ejecuciones al mes (4 días por semana) y 1 para el catálogo de mercados
+        assert!((MAX_PETICIONES as f64) * 17.4 + 1.0 < 250.0);
+    }
+
+    #[test]
+    fn todas_las_ligas_salen_de_una_lista() {
+        let todo = json!([
+            { "fixtureId": "1", "tournamentId": 8 }, { "fixtureId": "2", "tournamentId": 23 },
+            { "fixtureId": "3", "tournamentId": 35 }, { "fixtureId": "4", "tournamentId": 45 },
+            { "fixtureId": "5", "tournamentId": 384 }
+        ]);
+        let ids = |liga: u64| -> Vec<String> { sacar_lista(&todo, liga).iter().map(|p| texto(&p["fixtureId"])).collect() };
+        assert_eq!(ids(23), vec!["2"]);
+        assert_eq!(ids(35), vec!["3"]); // la Bundesliga austriaca (45) no se cuela
+        assert_eq!(ids(8), vec!["1"]);
     }
 
     #[test]

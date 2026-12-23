@@ -26,6 +26,8 @@ const GANA_2: &str = "122";
 const DIAS_TENIS: i64 = 3;
 // La petición por torneo admite como mucho 3 torneos
 const MAX_TORNEOS: usize = 3;
+/// Peticiones que gasta el tenis cuando hay torneos: 1 lista + 1 por casa
+pub const PETICIONES: usize = 1 + CASAS.len();
 const GRAND_SLAMS: [&str; 5] = ["australian open", "french open", "roland garros", "wimbledon", "us open"];
 
 #[derive(Serialize, Clone, Debug)]

@@ -40,7 +40,7 @@ export function ventajasDelPlan(clave: Plan['clave']): Ventaja[] {
   if (clave === 'free') {
     return [
       { texto: '1 pick destacado por jornada', incluido: true },
-      { texto: 'Mejores cuotas de LaLiga, Premier, Champions y tenis', incluido: true },
+      { texto: 'Mejores cuotas de 5 ligas de fútbol y de tenis', incluido: true },
       { texto: 'Resultados de los picks', incluido: true },
       { texto: 'Todos los picks de la jornada', incluido: false },
       { texto: 'Probabilidades y valor de cada apuesta', incluido: false },

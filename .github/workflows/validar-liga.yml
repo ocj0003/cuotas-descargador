@@ -1,0 +1,78 @@
+# =====================================================================
+#  VALIDAR UNA LIGA
+#  Repite con otra liga la misma prueba que hicimos con LaLiga:
+#  - descarga los partidos de 5 temporadas (football-data.co.uk),
+#  - 2022/23 calienta los modelos, 2023/24 valida y 2024/25 a 2026/27 son la prueba,
+#  - mismos modelos y mismos parámetros que usa la app en LaLiga.
+#  Guarda el resultado en informes/<liga>/resultado.txt y
+#  validacion/resultados_<liga>.json. No cambia nada de la app.
+#  Solo se lanza a mano: botón "Run workflow" y se elige la liga.
+# =====================================================================
+
+name: Validar liga
+
+on:
+  workflow_dispatch:
+    inputs:
+      liga:
+        description: "Liga que se prueba"
+        required: true
+        type: choice
+        options:
+          - italia
+          - alemania
+          - premier
+
+permissions:
+  contents: write
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    env:
+      LIGA: ${{ inputs.liga }}
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar librerías de la validación
+        run: pip install -r validacion/requirements-validacion.txt
+
+      - name: Descargar 5 temporadas de la liga
+        run: |
+          case "$LIGA" in
+            premier)  CODIGO=E0 ;;
+            italia)   CODIGO=I1 ;;
+            alemania) CODIGO=D1 ;;
+            *) echo "Liga desconocida: $LIGA"; exit 1 ;;
+          esac
+          mkdir -p "validacion/datos_$LIGA"
+          for t in 2223 2324 2425 2526 2627; do
+            curl -sSfL -A "Mozilla/5.0 CuotaClara/1.0" \
+              "https://www.football-data.co.uk/mmz4281/$t/$CODIGO.csv" -o "validacion/datos_$LIGA/$t.csv"
+            # Si no es un CSV de partidos, paramos (mejor fallar que validar con datos malos)
+            head -1 "validacion/datos_$LIGA/$t.csv" | grep -q HomeTeam
+            echo "$t: $(($(wc -l < validacion/datos_$LIGA/$t.csv) - 1)) partidos"
+          done
+
+      - name: Hacer la prueba (puede tardar unos minutos)
+        working-directory: validacion
+        run: |
+          mkdir -p "../informes/$LIGA"
+          python evaluar.py
+          python analisis.py | tee "../informes/$LIGA/eleccion_parametros.txt"
+          python prueba_final.py | tee "../informes/$LIGA/resultado.txt"
+
+      - name: Guardar el resultado en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "validacion/datos_$LIGA" "validacion/resultados_$LIGA.json" "informes/$LIGA"
+          git commit -m "Validación de la liga: $LIGA" || echo "No hay cambios"
+          git pull --rebase -X theirs origin master
+          git push origin HEAD:master
