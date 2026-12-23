@@ -1,5 +1,126 @@
 [
   {
+    "id_partido": "id1000001772221546",
+    "fecha": "2026-12-29T19:30:00.000Z",
+    "local": "Hull City",
+    "visitante": "Leeds",
+    "local_fd": "Hull",
+    "visitante_fd": "Leeds",
+    "texto": "Hull City: más de 0,5 goles",
+    "categoria": "goles",
+    "cuota": 1.62,
+    "casa": "Winamax",
+    "probabilidad": 76.1,
+    "valor": 23.2,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Local",
+        "linea": 0.5,
+        "mas": true
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 1,4 goles del Hull City. La línea es 0,5, así que calcula un 76,1 % de que haya más de 0,5. La cuota 1,62 de Winamax equivale a un 61,7 %: es lo que cree la casa. El modelo le da un 76,1 %, por eso el pick tiene un valor de +23,2 %.",
+      "prob_casa": 61.7,
+      "estadistica": "goles",
+      "esperado_local": 1.43,
+      "esperado_visitante": 1.11,
+      "cuotas": [
+        {
+          "casa": "Winamax",
+          "cuota": 1.62
+        },
+        {
+          "casa": "Betway",
+          "cuota": 1.615
+        }
+      ],
+      "forma_local": "VEVVD",
+      "forma_visitante": "VDVEV",
+      "titulo_local": "Hull City en casa",
+      "titulo_visitante": "Leeds fuera",
+      "etiqueta_local": "goles marcados",
+      "etiqueta_visitante": "goles encajados",
+      "ultimos_local": [
+        {
+          "fecha": "14/12",
+          "rival": "Tottenham",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Nott'm Forest",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 1.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Brighton",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Ipswich",
+          "marcador": "2-2",
+          "resultado": "E",
+          "dato": 2.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Brentford",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 1.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "12/12",
+          "rival": "Liverpool",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 0.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Man City",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Chelsea",
+          "marcador": "1-4",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Bournemouth",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Sunderland",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 0.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000001772221520",
     "fecha": "2026-12-27T19:00:00.000Z",
     "local": "Crystal Palace",
@@ -119,6 +240,127 @@
           "marcador": "0-1",
           "resultado": "V",
           "dato": 1.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000001772221526",
+    "fecha": "2026-12-26T17:30:00.000Z",
+    "local": "Hull City",
+    "visitante": "Liverpool",
+    "local_fd": "Hull",
+    "visitante_fd": "Liverpool",
+    "texto": "Hull City: más de 0,5 goles",
+    "categoria": "goles",
+    "cuota": 1.5,
+    "casa": "Winamax",
+    "probabilidad": 77.7,
+    "valor": 16.6,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Local",
+        "linea": 0.5,
+        "mas": true
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 1,5 goles del Hull City. La línea es 0,5, así que calcula un 77,7 % de que haya más de 0,5. La cuota 1,50 de Winamax equivale a un 66,7 %: es lo que cree la casa. El modelo le da un 77,7 %, por eso el pick tiene un valor de +16,6 %.",
+      "prob_casa": 66.7,
+      "estadistica": "goles",
+      "esperado_local": 1.5,
+      "esperado_visitante": 1.38,
+      "cuotas": [
+        {
+          "casa": "Winamax",
+          "cuota": 1.5
+        },
+        {
+          "casa": "Betway",
+          "cuota": 1.5
+        }
+      ],
+      "forma_local": "VEVVD",
+      "forma_visitante": "EVDEV",
+      "titulo_local": "Hull City en casa",
+      "titulo_visitante": "Liverpool fuera",
+      "etiqueta_local": "goles marcados",
+      "etiqueta_visitante": "goles encajados",
+      "ultimos_local": [
+        {
+          "fecha": "14/12",
+          "rival": "Tottenham",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Nott'm Forest",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 1.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Brighton",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Ipswich",
+          "marcador": "2-2",
+          "resultado": "E",
+          "dato": 2.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Brentford",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 1.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "05/12",
+          "rival": "Chelsea",
+          "marcador": "3-0",
+          "resultado": "D",
+          "dato": 3.0
+        },
+        {
+          "fecha": "29/11",
+          "rival": "Everton",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 1.0
+        },
+        {
+          "fecha": "08/11",
+          "rival": "Crystal Palace",
+          "marcador": "1-3",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "17/10",
+          "rival": "Brentford",
+          "marcador": "1-2",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "20/09",
+          "rival": "Bournemouth",
+          "marcador": "0-1",
+          "resultado": "V",
+          "dato": 0.0
         }
       ]
     },

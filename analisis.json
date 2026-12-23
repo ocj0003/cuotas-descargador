@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22T15:05:35+00:00",
+ "generado": "2026-12-23T13:02:16+00:00",
  "modelo": {
   "nombre": "Dixon-Coles",
   "version": "dc-v1",
@@ -304,6 +304,90 @@
     {
      "marcador": "1-1",
      "prob": 11.2
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-29T19:30:00.000Z",
+   "local": "Hull City",
+   "visitante": "Leeds",
+   "disponible": true,
+   "pocos_datos": false,
+   "prob_local": 45.9,
+   "prob_empate": 31.9,
+   "prob_visitante": 22.1,
+   "goles_local": 1.32,
+   "goles_visitante": 0.85,
+   "mas_2_5": 36.8,
+   "ambos_marcan": 43.6,
+   "marcadores": [
+    {
+     "marcador": "1-1",
+     "prob": 14.6
+    },
+    {
+     "marcador": "1-0",
+     "prob": 13.3
+    },
+    {
+     "marcador": "0-0",
+     "prob": 13.3
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-29T19:30:00.000Z",
+   "local": "Tottenham",
+   "visitante": "Brighton",
+   "disponible": true,
+   "pocos_datos": false,
+   "prob_local": 26.0,
+   "prob_empate": 31.2,
+   "prob_visitante": 42.8,
+   "goles_local": 1.0,
+   "goles_visitante": 1.34,
+   "mas_2_5": 41.6,
+   "ambos_marcan": 48.5,
+   "marcadores": [
+    {
+     "marcador": "1-1",
+     "prob": 14.7
+    },
+    {
+     "marcador": "0-0",
+     "prob": 11.4
+    },
+    {
+     "marcador": "0-1",
+     "prob": 11.1
+    }
+   ]
+  },
+  {
+   "fecha": "2026-12-29T20:15:00.000Z",
+   "local": "Everton",
+   "visitante": "Manchester City",
+   "disponible": true,
+   "pocos_datos": false,
+   "prob_local": 21.1,
+   "prob_empate": 27.5,
+   "prob_visitante": 51.3,
+   "goles_local": 1.01,
+   "goles_visitante": 1.67,
+   "mas_2_5": 50.2,
+   "ambos_marcan": 53.2,
+   "marcadores": [
+    {
+     "marcador": "1-1",
+     "prob": 13.2
+    },
+    {
+     "marcador": "0-1",
+     "prob": 9.8
+    },
+    {
+     "marcador": "1-2",
+     "prob": 9.7
     }
    ]
   }
@@ -3511,7 +3595,7 @@
   }
  ],
  "movimientos": {
-  "actualizado": "2026-12-22T15:05:19+00:00",
+  "actualizado": "2026-12-23T13:01:56+00:00",
   "destacado_pct": 5.0,
   "partidos": [
    {
@@ -3527,20 +3611,20 @@
     "actual": {
      "1": 2.15,
      "X": 3.5,
-     "2": 3.1
+     "2": 3.3
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
+    "actual_desde": "2026-12-23T13:01:56+00:00",
     "anterior": {
-     "1": 2.2,
-     "X": 3.45,
-     "2": 3.0
+     "1": 2.15,
+     "X": 3.5,
+     "2": 3.1
     },
     "cambio_pct": {
      "1": -2.3,
      "X": 1.4,
-     "2": 3.3
+     "2": 10.0
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2026-12-26T15:00:00.000Z",
@@ -3553,18 +3637,22 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 1.85,
+     "X": 3.5,
+     "2": 4.75
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 1.84,
      "X": 3.5,
      "2": 4.75
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
+     "1": 0.5,
      "X": 0.0,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-26T15:00:00.000Z",
@@ -3577,18 +3665,22 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 3.9,
+     "X": 3.7,
+     "2": 1.875
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 3.8,
      "X": 3.8,
      "2": 1.84
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 2.6,
+     "X": -2.6,
+     "2": 1.9
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-26T15:00:00.000Z",
@@ -3601,18 +3693,22 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 4.75,
+     "X": 4.2,
+     "2": 1.667
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 4.5,
      "X": 4.2,
      "2": 1.65
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
+     "1": 5.6,
      "X": 0.0,
-     "2": 0.0
+     "2": 1.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-26T15:00:00.000Z",
@@ -3625,18 +3721,22 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 2.25,
+     "X": 3.6,
+     "2": 3.1
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 2.15,
      "X": 3.55,
      "2": 3.2
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 4.7,
+     "X": 1.4,
+     "2": -3.1
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-26T17:30:00.000Z",
@@ -3649,18 +3749,22 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 5.75,
+     "X": 4.5,
+     "2": 1.51
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 5.5,
      "X": 4.5,
      "2": 1.5
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
+     "1": 4.5,
      "X": 0.0,
-     "2": 0.0
+     "2": 0.7
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-26T20:00:00.000Z",
@@ -3673,18 +3777,22 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 4.0,
+     "X": 4.0,
+     "2": 1.8
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 3.7,
      "X": 4.0,
      "2": 1.81
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
+     "1": 8.1,
      "X": 0.0,
-     "2": 0.0
+     "2": -0.6
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-27T14:00:00.000Z",
@@ -3698,17 +3806,21 @@
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
      "1": 4.75,
+     "X": 4.5,
+     "2": 1.6
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
+     "1": 4.75,
      "X": 4.4,
      "2": 1.6
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
+     "X": 2.3,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-27T16:30:00.000Z",
@@ -3723,16 +3835,20 @@
     "actual": {
      "1": 2.05,
      "X": 3.75,
+     "2": 3.3
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
+     "1": 2.05,
+     "X": 3.75,
      "2": 3.2
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
      "X": 0.0,
-     "2": 0.0
+     "2": 3.1
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2026-12-27T19:00:00.000Z",
@@ -3745,11 +3861,87 @@
     },
     "primera_t": "2026-12-22T15:05:19+00:00",
     "actual": {
+     "1": 7.0,
+     "X": 5.0,
+     "2": 1.42
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": {
      "1": 6.5,
      "X": 4.9,
      "2": 1.43
     },
-    "actual_desde": "2026-12-22T15:05:19+00:00",
+    "cambio_pct": {
+     "1": 7.7,
+     "X": 2.0,
+     "2": -0.7
+    },
+    "cambios": 1
+   },
+   {
+    "fecha": "2026-12-29T19:30:00.000Z",
+    "local": "Hull City",
+    "visitante": "Leeds",
+    "primera": {
+     "1": 5.0,
+     "X": 3.6,
+     "2": 1.7
+    },
+    "primera_t": "2026-12-23T13:01:56+00:00",
+    "actual": {
+     "1": 5.0,
+     "X": 3.6,
+     "2": 1.7
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
+    "fecha": "2026-12-29T19:30:00.000Z",
+    "local": "Tottenham",
+    "visitante": "Brighton",
+    "primera": {
+     "1": 2.4,
+     "X": 3.5,
+     "2": 2.6
+    },
+    "primera_t": "2026-12-23T13:01:56+00:00",
+    "actual": {
+     "1": 2.4,
+     "X": 3.5,
+     "2": 2.6
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
+    "anterior": null,
+    "cambio_pct": {
+     "1": 0.0,
+     "X": 0.0,
+     "2": 0.0
+    },
+    "cambios": 0
+   },
+   {
+    "fecha": "2026-12-29T20:15:00.000Z",
+    "local": "Everton",
+    "visitante": "Manchester City",
+    "primera": {
+     "1": 4.5,
+     "X": 4.0,
+     "2": 1.65
+    },
+    "primera_t": "2026-12-23T13:01:56+00:00",
+    "actual": {
+     "1": 4.5,
+     "X": 4.0,
+     "2": 1.65
+    },
+    "actual_desde": "2026-12-23T13:01:56+00:00",
     "anterior": null,
     "cambio_pct": {
      "1": 0.0,
@@ -3760,17 +3952,17 @@
    }
   ],
   "picks": {
-   "id1000001772221520|Menos de 3,5 goles en el partido": {
-    "cuota": 1.56,
-    "casa": "Winamax"
-   },
-   "id1000001772221522|Sunderland: más de 0,5 goles": {
-    "cuota": 1.571,
-    "casa": "Betway"
-   },
-   "id1000001772221524|Brighton: menos de 5,5 córners": {
+   "id1000001772221520|Arsenal: menos de 6,5 córners": {
     "cuota": 1.66,
     "casa": "bet365"
+   },
+   "id1000001772221526|Hull City: más de 0,5 goles": {
+    "cuota": 1.5,
+    "casa": "Winamax"
+   },
+   "id1000001772221546|Hull City: más de 0,5 goles": {
+    "cuota": 1.62,
+    "casa": "Winamax"
    }
   }
  }
