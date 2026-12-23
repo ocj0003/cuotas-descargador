@@ -1,6 +1,7 @@
 # =====================================================================
 #  ACTUALIZAR CUOTAS
 #  1. El descargador de Rust calcula cuotas y picks (cuotas.json).
+#  1b. Se añaden los picks experimentales de la Serie A (modelo comb) a cuotas.json.
 #  2. El publicador guarda los picks en el historial inalterable (Supabase)
 #     y apunta los resultados de los partidos ya jugados.
 #  3. El análisis calcula las probabilidades 1X2 (Dixon-Coles), las
@@ -54,6 +55,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      # Estadísticas recientes de la Serie A (para el modelo experimental y para puntuar
+      # sus resultados). Si falla la descarga, el resto sigue igual.
+      - name: Descargar estadísticas de la Serie A
+        continue-on-error: true
+        run: |
+          mkdir -p estadisticas/italia
+          for t in 2425 2526 2627; do
+            curl -sSfL -A "Mozilla/5.0 CuotaClara/1.0" \
+              "https://www.football-data.co.uk/mmz4281/$t/I1.csv" -o "estadisticas/italia/$t.csv" || true
+            head -1 "estadisticas/italia/$t.csv" | grep -q HomeTeam || rm -f "estadisticas/italia/$t.csv"
+          done
+
+      # Picks EXPERIMENTALES de la Serie A (modelo comb). Si falla, los picks de las
+      # demás ligas ya están en cuotas.json y el resto sigue igual.
+      - name: Picks experimentales de la Serie A
+        continue-on-error: true
+        run: |
+          pip install -r requirements-analisis.txt
+          python -m analisis.picks_experimentales
 
       # Si los secretos de Supabase no están puestos, este paso avisa y no hace nada
       - name: Guardar los picks en el historial inalterable (Supabase)

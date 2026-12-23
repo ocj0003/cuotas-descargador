@@ -8,8 +8,8 @@ describe('ligas', () => {
       .toEqual(['LaLiga', 'Premier League', 'Serie A', 'Bundesliga', 'Champions League']);
   });
 
-  test('Serie A y Bundesliga: de momento sin modelo', () => {
-    expect(tieneModelo('Serie A')).toBe(false);
+  test('Serie A tiene picks; la Bundesliga todavía no', () => {
+    expect(tieneModelo('Serie A')).toBe(true);
     expect(tieneModelo('Bundesliga')).toBe(false);
     expect(nombreCortoLiga('Serie A')).toBe('Serie A');
   });

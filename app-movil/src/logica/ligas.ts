@@ -4,7 +4,7 @@
 export const ORDEN_LIGAS = ['LaLiga', 'Premier League', 'Serie A', 'Bundesliga', 'Champions League'];
 
 /** Ligas con modelo propio y picks (las dos se han probado con tres temporadas). */
-export const LIGAS_CON_MODELO = ['LaLiga', 'Premier League'];
+export const LIGAS_CON_MODELO = ['LaLiga', 'Premier League', 'Serie A'];
 
 const CORTOS: Record<string, string> = { 'Premier League': 'Premier', 'Champions League': 'Champions' };
 

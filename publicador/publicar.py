@@ -26,8 +26,9 @@ def publicar_picks(cliente, picks: list[dict], ahora: datetime) -> list[str]:
         if _fecha(p["fecha"]) - ahora < MARGEN_ANTES:
             print(f"   ⏱️  {p['local']} - {p['visitante']}: el partido ya empieza, no se publica")
             continue
-        # Los picks sin "liga" (de antes de la Premier) son de LaLiga
-        canonico = pick_canonico(p, liga=p.get("liga") or "LaLiga")
+        # Los picks sin "liga" (de antes de la Premier) son de LaLiga.
+        # La Serie A usa otro modelo (comb-v1); el resto, el modelo normal.
+        canonico = pick_canonico(p, liga=p.get("liga") or "LaLiga", modelo=p.get("modelo") or "actual-v1")
         cliente.insertar("picks", {"canonico": canonico, "detalle": p.get("detalle")})
         nuevos.append(p["id_partido"])
         print(f"   ✅ Publicado: {p['local']} - {p['visitante']} · {p['texto']} · {p['cuota']}")

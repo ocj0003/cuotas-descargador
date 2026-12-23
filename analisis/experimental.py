@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
@@ -35,6 +35,56 @@ MAX_PICKS = 3           # como mucho 3 picks por jornada
 LIGA = "Serie A"
 
 MERCADOS = ("1", "X", "2")  # el experimento que valida este modelo usa solo 1/X/2
+
+# --- Equipos de la Serie A: del nombre de OddsPapi/app al de football-data ---
+# Palabras clave en orden: las más específicas primero (p. ej. "inter" antes que "milan",
+# para que "Inter Milano" no se confunda con "Milan").
+EQUIPOS_SERIE_A = [
+    ("Inter", ["inter", "internazionale"]),
+    ("Milan", ["milan"]),
+    ("Napoli", ["napoli"]),
+    ("Roma", ["roma"]),
+    ("Juventus", ["juventus", "juve"]),
+    ("Lazio", ["lazio"]),
+    ("Atalanta", ["atalanta"]),
+    ("Fiorentina", ["fiorentina"]),
+    ("Bologna", ["bologna"]),
+    ("Torino", ["torino"]),
+    ("Udinese", ["udinese"]),
+    ("Genoa", ["genoa"]),
+    ("Cagliari", ["cagliari"]),
+    ("Lecce", ["lecce"]),
+    ("Verona", ["verona", "hellas"]),
+    ("Empoli", ["empoli"]),
+    ("Monza", ["monza"]),
+    ("Parma", ["parma"]),
+    ("Como", ["como"]),
+    ("Venezia", ["venezia"]),
+    ("Cremonese", ["cremonese"]),
+    ("Pisa", ["pisa"]),
+    ("Sassuolo", ["sassuolo"]),
+    ("Salernitana", ["salernitana"]),
+    ("Sampdoria", ["sampdoria"]),
+    ("Spezia", ["spezia"]),
+    ("Frosinone", ["frosinone"]),
+]
+
+
+def _normalizar(nombre: str) -> str:
+    import unicodedata
+    n = unicodedata.normalize("NFKD", nombre.lower())
+    return "".join(c for c in n if not unicodedata.combining(c))
+
+
+def nombre_fd(nombre_oddspapi: str) -> str | None:
+    """Nombre de football-data de un equipo de la Serie A (o None si no se reconoce)."""
+    n = _normalizar(nombre_oddspapi)
+    for fd, claves in EQUIPOS_SERIE_A:
+        if any(c in n for c in claves):
+            return fd
+    return None
+
+
 
 
 class Elo:
@@ -64,9 +114,17 @@ class Elo:
         self.r[p.visitante] -= cambio
 
 
-def jornada(f: date) -> date:
+def _a_fecha(f) -> date:
+    """Acepta una fecha o un texto ISO ('2027-01-12T19:00:00.000Z')."""
+    if isinstance(f, date):
+        return f
+    return datetime.fromisoformat(str(f).replace("Z", "+00:00")).date()
+
+
+def jornada(f) -> date:
     """Martes de la semana del partido (las jornadas van de martes a lunes)."""
-    return f - timedelta(days=(f.weekday() - 1) % 7)
+    d = _a_fecha(f)
+    return d - timedelta(days=(d.weekday() - 1) % 7)
 
 
 @dataclass
@@ -154,7 +212,9 @@ def elegir_picks(partidos: list[dict]) -> list[dict]:
                 valor = prob * cuota - 1
                 if VALOR_MIN <= valor <= VALOR_MAX and (mejor is None or valor > mejor["valor"]):
                     mejor = {"fecha": p["fecha"], "local": p["local"], "visitante": p["visitante"],
-                             "mercado": mercado, "cuota": cuota, "probabilidad": prob, "valor": valor}
+                             "local_app": p.get("local_app", p["local"]), "visitante_app": p.get("visitante_app", p["visitante"]),
+                             "mercado": mercado, "cuota": cuota, "casa": p.get("casas", {}).get(mercado),
+                             "probabilidad": prob, "valor": valor}
             if mejor:
                 candidatos.append(mejor)
         candidatos.sort(key=lambda c: -c["probabilidad"])
