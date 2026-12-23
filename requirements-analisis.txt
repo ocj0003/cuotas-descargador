@@ -4,3 +4,6 @@ scipy==1.15.3
 
 # Modelo experimental de la Serie A (picks en pruebas)
 scikit-learn==1.7.2
+
+# Las pruebas del modelo experimental leen los CSV con pandas (y la validación también)
+pandas==2.3.3
