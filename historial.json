@@ -1,5 +1,126 @@
 [
   {
+    "id_partido": "id1000000872478818",
+    "fecha": "2027-01-02T13:00:00.000Z",
+    "local": "Rayo Vallecano",
+    "visitante": "Atlético de Madrid",
+    "local_fd": "Vallecano",
+    "visitante_fd": "Ath Madrid",
+    "texto": "Atlético de Madrid: menos de 1,5 goles",
+    "categoria": "goles",
+    "cuota": 2.0,
+    "casa": "Winamax",
+    "probabilidad": 53.4,
+    "valor": 6.7,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Visitante",
+        "linea": 1.5,
+        "mas": false
+      }
+    },
+    "liga": "LaLiga",
+    "detalle": {
+      "explicacion": "El modelo espera 1,6 goles del Atlético de Madrid. La línea es 1,5, así que calcula un 53,4 % de que haya menos de 1,5. La cuota 2,00 de Winamax equivale a un 50,0 %: es lo que cree la casa. El modelo le da un 53,4 %, por eso el pick tiene un valor de +6,7 %.",
+      "prob_casa": 50.0,
+      "estadistica": "goles",
+      "esperado_local": 1.41,
+      "esperado_visitante": 1.57,
+      "cuotas": [
+        {
+          "casa": "Winamax",
+          "cuota": 2.0
+        },
+        {
+          "casa": "Betway",
+          "cuota": 2.0
+        }
+      ],
+      "forma_local": "DVVDV",
+      "forma_visitante": "VDDEV",
+      "titulo_local": "Rayo Vallecano en casa",
+      "titulo_visitante": "Atlético de Madrid fuera",
+      "etiqueta_local": "goles encajados",
+      "etiqueta_visitante": "goles marcados",
+      "ultimos_local": [
+        {
+          "fecha": "20/12",
+          "rival": "Málaga",
+          "marcador": "3-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "05/12",
+          "rival": "Levante",
+          "marcador": "2-1",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Valencia",
+          "marcador": "0-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Celta de Vigo",
+          "marcador": "3-0",
+          "resultado": "V",
+          "dato": 0.0
+        },
+        {
+          "fecha": "24/10",
+          "rival": "Elche",
+          "marcador": "0-3",
+          "resultado": "D",
+          "dato": 3.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "20/12",
+          "rival": "Celta de Vigo",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Barcelona",
+          "marcador": "2-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "28/11",
+          "rival": "Elche",
+          "marcador": "2-3",
+          "resultado": "V",
+          "dato": 3.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Getafe",
+          "marcador": "0-3",
+          "resultado": "V",
+          "dato": 3.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Levante",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 2.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000001772221546",
     "fecha": "2026-12-29T19:30:00.000Z",
     "local": "Hull City",
@@ -240,6 +361,127 @@
           "marcador": "0-1",
           "resultado": "V",
           "dato": 1.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000001772221518",
+    "fecha": "2026-12-27T14:00:00.000Z",
+    "local": "Coventry",
+    "visitante": "Chelsea",
+    "local_fd": "Coventry",
+    "visitante_fd": "Chelsea",
+    "texto": "Chelsea: menos de 6,5 córners",
+    "categoria": "córners",
+    "cuota": 1.571,
+    "casa": "Betway",
+    "probabilidad": 70.2,
+    "valor": 10.2,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Corners",
+        "alcance": "Visitante",
+        "linea": 6.5,
+        "mas": false
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 5,3 córners del Chelsea. La línea es 6,5, así que calcula un 70,2 % de que haya menos de 6,5. La cuota 1,57 de Betway equivale a un 63,7 %: es lo que cree la casa. El modelo le da un 70,2 %, por eso el pick tiene un valor de +10,2 %.",
+      "prob_casa": 63.7,
+      "estadistica": "córners",
+      "esperado_local": 4.55,
+      "esperado_visitante": 5.28,
+      "cuotas": [
+        {
+          "casa": "Betway",
+          "cuota": 1.571
+        },
+        {
+          "casa": "bet365",
+          "cuota": 1.53
+        }
+      ],
+      "forma_local": "DVDDE",
+      "forma_visitante": "DVVED",
+      "titulo_local": "Coventry en casa",
+      "titulo_visitante": "Chelsea fuera",
+      "etiqueta_local": "córners en contra",
+      "etiqueta_visitante": "córners a favor",
+      "ultimos_local": [
+        {
+          "fecha": "13/12",
+          "rival": "Aston Villa",
+          "marcador": "0-6",
+          "resultado": "D",
+          "dato": 6.0
+        },
+        {
+          "fecha": "01/12",
+          "rival": "Ipswich",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 7.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Crystal Palace",
+          "marcador": "3-2",
+          "resultado": "V",
+          "dato": 6.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Sunderland",
+          "marcador": "3-1",
+          "resultado": "V",
+          "dato": 4.0
+        },
+        {
+          "fecha": "24/10",
+          "rival": "Fulham",
+          "marcador": "0-1",
+          "resultado": "D",
+          "dato": 6.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "12/12",
+          "rival": "Man City",
+          "marcador": "3-3",
+          "resultado": "E",
+          "dato": 5.0
+        },
+        {
+          "fecha": "27/11",
+          "rival": "Nott'm Forest",
+          "marcador": "3-2",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "08/11",
+          "rival": "Sunderland",
+          "marcador": "1-0",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "17/10",
+          "rival": "Everton",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 7.0
+        },
+        {
+          "fecha": "18/09",
+          "rival": "Brentford",
+          "marcador": "3-0",
+          "resultado": "D",
+          "dato": 12.0
         }
       ]
     },
