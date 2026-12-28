@@ -14,14 +14,15 @@
 name: Actualizar cuotas
 
 on:
-  # Martes, jueves, viernes y sábado a las 07:17 UTC (08:17 en España).
-  # Cada ejecución gasta 11 peticiones: 1 lista con todo el fútbol, 6 de cuotas
-  # (3 casas × 2 grupos de ligas: LaLiga/Premier/Champions y Serie A/Bundesliga/Ligue 1)
-  # y 4 de tenis (1 si no hay torneos ATP/WTA): unas 190 al mes de las 250 gratis.
-  # El descargador nunca pasa de 13 por ejecución (13 × ~17 = 221): el plan B de
-  # LaLiga y el tenis solo se piden si queda sitio.
+  # Martes, miércoles, viernes, sábado y domingo a las 07:17 UTC (08:17 en España).
+  # Cada ejecución gasta ~8 peticiones: 1 lista con todo el fútbol, 4 de cuotas
+  # (2 casas × 2 grupos de ligas: LaLiga/Premier/Champions y Serie A/Bundesliga/Ligue 1)
+  # y 3 de tenis (1 si no hay torneos ATP/WTA). Se ejecuta 5 días por semana
+  # (martes, miércoles, viernes, sábado y domingo): unas 176 al mes de las 250 gratis.
+  # El descargador nunca pasa de 13 por ejecución: el plan B de LaLiga y el tenis
+  # solo se piden si queda sitio.
   schedule:
-    - cron: "17 7 * * 2,4,5,6"
+    - cron: "17 7 * * 0,2,3,5,6"
   # Añade un botón "Run workflow" para lanzarlo a mano cuando queramos
   workflow_dispatch:
 

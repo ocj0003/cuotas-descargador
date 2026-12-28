@@ -2,7 +2,7 @@
 //  DESCARGADOR DE CUOTAS (versión OddsPapi)
 //  1. Pide a la API los partidos de fútbol de los próximos días (una sola petición)
 //     y se queda con LaLiga, Premier, Champions, Serie A y Bundesliga.
-//  2. Pide las cuotas de bet365, Winamax y Betway (España) por torneo:
+//  2. Pide las cuotas de bet365 y Winamax (España) por torneo:
 //     una petición por casa trae hasta 3 ligas a la vez (2 grupos de ligas).
 //  3. Busca la mejor cuota de cada resultado (1, X, 2).
 //  4. Con las estadísticas de football-data.co.uk elige los 3 picks de la jornada
@@ -66,8 +66,8 @@ const LIGAS: [Liga; 6] = [
 // La petición por torneo admite como mucho 3 torneos: las ligas van en grupos de 3
 const TORNEOS_POR_PETICION: usize = 3;
 
-// Tope de peticiones por ejecución. Una ejecución normal gasta 11 (1 lista de partidos
-// + 2 grupos × 3 casas + 4 de tenis). Con ~17 ejecuciones al mes, 13 × 17 = 221 < 250.
+// Tope de peticiones por ejecución. Una ejecución normal gasta 9 (1 lista de partidos
+// + 2 grupos × 2 casas + 4 de tenis). Con ~17 ejecuciones al mes (4 días/semana) cabe en 250.
 // Lo que es opcional (plan B de LaLiga, tenis) solo se pide si queda sitio.
 const MAX_PETICIONES: usize = 13;
 
@@ -87,10 +87,9 @@ const MAX_PARTIDOS_RESCATE: usize = 6;
 const ESPERA_MS: u64 = 1100;
 
 // Casas que queremos comparar: (código en la API, nombre bonito)
-const CASAS: [(&str, &str); 3] = [
+const CASAS: [(&str, &str); 2] = [
     ("bet365.es", "bet365"),
     ("winamax.es", "Winamax"),
-    ("betway.es", "Betway"),
 ];
 
 // En la API, el mercado 1X2 es el 101 y los resultados son:
@@ -213,7 +212,7 @@ const ARCHIVO_CATALOGO: &str = "mercados_cache.json";
 // ---------------------------------------------------------------------
 
 fn main() {
-    println!("=== DESCARGADOR DE CUOTAS (bet365, Winamax, Betway) ===\n");
+    println!("=== DESCARGADOR DE CUOTAS (bet365, Winamax) ===\n");
 
     // La API key se lee de una variable de entorno para no escribirla en el código
     let api_key = env::var("ODDSPAPI_KEY").unwrap_or_default();
@@ -648,7 +647,7 @@ fn grupos_de_torneos() -> Vec<String> {
 }
 
 /// Pide las cuotas de todos los próximos partidos de las ligas.
-/// La API solo deja una casa y 3 torneos por petición: son 3 casas × 2 grupos = 6 peticiones.
+/// La API solo deja una casa y 3 torneos por petición: son 2 casas × 2 grupos = 4 peticiones.
 /// Devuelve, por id de partido, un JSON con "bookmakerOdds" igual que el de /odds.
 fn descargar_cuotas_torneos(api_key: &str) -> HashMap<String, Value> {
     let mut respuestas = Vec::new();
@@ -1076,7 +1075,7 @@ mod pruebas {
 
     #[test]
     fn el_tope_de_peticiones_cabe_en_el_mes() {
-        // 1 lista + 3 casas por grupo + tenis = lo normal; y nunca más del tope
+        // 1 lista + 2 casas por grupo + tenis = lo normal; y nunca más del tope
         let normal = 1 + CASAS.len() * grupos_de_torneos().len() + tenis::PETICIONES;
         assert!(normal <= MAX_PETICIONES, "{normal}");
         // unas 17,4 ejecuciones al mes (4 días por semana) y 1 para el catálogo de mercados

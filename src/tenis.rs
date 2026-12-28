@@ -252,7 +252,6 @@ mod pruebas {
         let respuestas = [
             json!([{ "fixtureId": "a", "bookmakerOdds": { "bet365.es": ganador(1.90, 1.90) } }]),
             json!([{ "fixtureId": "a", "bookmakerOdds": { "winamax.es": ganador(2.00, 1.80) } }]),
-            json!([{ "fixtureId": "a", "bookmakerOdds": { "betway.es": ganador(1.85, 1.95) } }]),
         ];
         let cuotas = fusionar_cuotas(&respuestas);
         let r = resumir(&principales, &[1], &cuotas);
@@ -260,8 +259,8 @@ mod pruebas {
         let p = &r[0];
         assert_eq!((p.jugador_1.as_str(), p.jugador_2.as_str()), ("Carlos Alcaraz", "Jannik Sinner"));
         assert_eq!((p.mejor_1.cuota, p.mejor_1.casa.as_str()), (2.0, "Winamax"));
-        assert_eq!((p.mejor_2.cuota, p.mejor_2.casa.as_str()), (1.95, "Betway"));
-        assert_eq!((p.torneo.as_str(), p.circuito.as_str(), p.numero_casas), ("Brisbane", "ATP", 3));
+        assert_eq!((p.mejor_2.cuota, p.mejor_2.casa.as_str()), (1.90, "bet365"));
+        assert_eq!((p.torneo.as_str(), p.circuito.as_str(), p.numero_casas), ("Brisbane", "ATP", 2));
         // de otro torneo no elegido: fuera
         assert!(resumir(&principales, &[99], &cuotas).is_empty());
     }
