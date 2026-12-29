@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28T12:49:49+00:00",
+ "generado": "2026-12-29T15:46:22+00:00",
  "modelo": {
   "nombre": "Dixon-Coles",
   "version": "dc-v1",
@@ -18,9 +18,9 @@
   },
   {
    "liga": "Premier League",
-   "partidos_usados": 540,
+   "partidos_usados": 550,
    "listo": true,
-   "datos_hasta": "2026-12-21",
+   "datos_hasta": "2026-12-27",
    "temporada": "2026/27"
   }
  ],
@@ -34,24 +34,24 @@
    "disponible": true,
    "pocos_datos": false,
    "prob_local": 45.9,
-   "prob_empate": 31.9,
-   "prob_visitante": 22.1,
-   "goles_local": 1.32,
-   "goles_visitante": 0.85,
-   "mas_2_5": 36.8,
-   "ambos_marcan": 43.6,
+   "prob_empate": 32.2,
+   "prob_visitante": 21.9,
+   "goles_local": 1.31,
+   "goles_visitante": 0.84,
+   "mas_2_5": 36.4,
+   "ambos_marcan": 43.3,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 14.6
-    },
-    {
-     "marcador": "1-0",
-     "prob": 13.3
+     "prob": 14.7
     },
     {
      "marcador": "0-0",
-     "prob": 13.3
+     "prob": 13.5
+    },
+    {
+     "marcador": "1-0",
+     "prob": 13.4
     }
    ]
   },
@@ -61,13 +61,13 @@
    "visitante": "Brighton",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 26.0,
-   "prob_empate": 31.2,
-   "prob_visitante": 42.8,
-   "goles_local": 1.0,
-   "goles_visitante": 1.34,
+   "prob_local": 25.1,
+   "prob_empate": 31.1,
+   "prob_visitante": 43.7,
+   "goles_local": 0.98,
+   "goles_visitante": 1.36,
    "mas_2_5": 41.6,
-   "ambos_marcan": 48.5,
+   "ambos_marcan": 48.4,
    "marcadores": [
     {
      "marcador": "1-1",
@@ -75,11 +75,11 @@
     },
     {
      "marcador": "0-0",
-     "prob": 11.4
+     "prob": 11.5
     },
     {
      "marcador": "0-1",
-     "prob": 11.1
+     "prob": 11.2
     }
    ]
   },
@@ -89,25 +89,25 @@
    "visitante": "Manchester City",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 21.1,
-   "prob_empate": 27.5,
-   "prob_visitante": 51.3,
-   "goles_local": 1.01,
-   "goles_visitante": 1.67,
-   "mas_2_5": 50.2,
-   "ambos_marcan": 53.2,
+   "prob_local": 20.1,
+   "prob_empate": 27.3,
+   "prob_visitante": 52.6,
+   "goles_local": 0.99,
+   "goles_visitante": 1.71,
+   "mas_2_5": 50.6,
+   "ambos_marcan": 53.1,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 13.2
+     "prob": 13.0
     },
     {
      "marcador": "0-1",
      "prob": 9.8
     },
     {
-     "marcador": "1-2",
-     "prob": 9.7
+     "marcador": "0-2",
+     "prob": 9.8
     }
    ]
   },
@@ -117,17 +117,17 @@
    "visitante": "Brentford",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 18.2,
-   "prob_empate": 23.4,
-   "prob_visitante": 58.5,
-   "goles_local": 1.11,
-   "goles_visitante": 2.08,
-   "mas_2_5": 61.8,
-   "ambos_marcan": 59.9,
+   "prob_local": 17.4,
+   "prob_empate": 23.3,
+   "prob_visitante": 59.3,
+   "goles_local": 1.08,
+   "goles_visitante": 2.09,
+   "mas_2_5": 61.4,
+   "ambos_marcan": 59.2,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 10.8
+     "prob": 10.9
     },
     {
      "marcador": "1-2",
@@ -135,7 +135,7 @@
     },
     {
      "marcador": "0-2",
-     "prob": 8.9
+     "prob": 9.2
     }
    ]
   },
@@ -145,25 +145,25 @@
    "visitante": "Bournemouth",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 30.9,
-   "prob_empate": 27.4,
-   "prob_visitante": 41.8,
-   "goles_local": 1.36,
-   "goles_visitante": 1.61,
-   "mas_2_5": 57.1,
-   "ambos_marcan": 61.1,
+   "prob_local": 31.6,
+   "prob_empate": 27.8,
+   "prob_visitante": 40.6,
+   "goles_local": 1.37,
+   "goles_visitante": 1.57,
+   "mas_2_5": 56.2,
+   "ambos_marcan": 60.6,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 12.8
+     "prob": 13.1
     },
     {
      "marcador": "1-2",
-     "prob": 9.0
+     "prob": 8.9
     },
     {
      "marcador": "2-1",
-     "prob": 7.6
+     "prob": 7.8
     }
    ]
   },
@@ -173,24 +173,24 @@
    "visitante": "Arsenal",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 14.9,
-   "prob_empate": 28.6,
-   "prob_visitante": 56.5,
+   "prob_local": 14.2,
+   "prob_empate": 28.0,
+   "prob_visitante": 57.8,
    "goles_local": 0.69,
-   "goles_visitante": 1.56,
-   "mas_2_5": 39.0,
-   "ambos_marcan": 41.0,
+   "goles_visitante": 1.6,
+   "mas_2_5": 40.1,
+   "ambos_marcan": 41.3,
    "marcadores": [
     {
      "marcador": "0-1",
-     "prob": 14.8
-    },
-    {
-     "marcador": "1-1",
-     "prob": 13.0
+     "prob": 14.6
     },
     {
      "marcador": "0-2",
+     "prob": 13.0
+    },
+    {
+     "marcador": "1-1",
      "prob": 12.8
     }
    ]
@@ -201,25 +201,25 @@
    "visitante": "Sunderland",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 51.9,
-   "prob_empate": 26.7,
-   "prob_visitante": 21.3,
-   "goles_local": 1.75,
-   "goles_visitante": 1.06,
-   "mas_2_5": 53.3,
-   "ambos_marcan": 55.6,
+   "prob_local": 51.1,
+   "prob_empate": 27.1,
+   "prob_visitante": 21.8,
+   "goles_local": 1.73,
+   "goles_visitante": 1.07,
+   "mas_2_5": 53.0,
+   "ambos_marcan": 55.7,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 12.7
+     "prob": 12.9
     },
     {
      "marcador": "2-1",
-     "prob": 9.8
+     "prob": 9.7
     },
     {
      "marcador": "2-0",
-     "prob": 9.2
+     "prob": 9.1
     }
    ]
   },
@@ -229,13 +229,13 @@
    "visitante": "Nottingham Forest",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 45.4,
-   "prob_empate": 29.0,
-   "prob_visitante": 25.7,
+   "prob_local": 45.7,
+   "prob_empate": 29.1,
+   "prob_visitante": 25.2,
    "goles_local": 1.53,
-   "goles_visitante": 1.1,
-   "mas_2_5": 48.9,
-   "ambos_marcan": 54.0,
+   "goles_visitante": 1.09,
+   "mas_2_5": 48.7,
+   "ambos_marcan": 53.8,
    "marcadores": [
     {
      "marcador": "1-1",
@@ -243,7 +243,7 @@
     },
     {
      "marcador": "1-0",
-     "prob": 9.3
+     "prob": 9.4
     },
     {
      "marcador": "2-1",
@@ -257,17 +257,17 @@
    "visitante": "Liverpool",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 41.2,
-   "prob_empate": 27.3,
-   "prob_visitante": 31.5,
+   "prob_local": 41.6,
+   "prob_empate": 27.5,
+   "prob_visitante": 31.0,
    "goles_local": 1.61,
-   "goles_visitante": 1.39,
-   "mas_2_5": 57.6,
-   "ambos_marcan": 61.6,
+   "goles_visitante": 1.37,
+   "mas_2_5": 57.3,
+   "ambos_marcan": 61.4,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 12.7
+     "prob": 12.8
     },
     {
      "marcador": "2-1",
@@ -285,25 +285,25 @@
    "visitante": "Chelsea",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 22.2,
-   "prob_empate": 22.3,
-   "prob_visitante": 55.5,
-   "goles_local": 1.4,
-   "goles_visitante": 2.25,
-   "mas_2_5": 70.6,
-   "ambos_marcan": 68.6,
+   "prob_local": 21.9,
+   "prob_empate": 23.1,
+   "prob_visitante": 55.1,
+   "goles_local": 1.33,
+   "goles_visitante": 2.16,
+   "mas_2_5": 67.9,
+   "ambos_marcan": 66.5,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 9.3
+     "prob": 10.0
     },
     {
      "marcador": "1-2",
-     "prob": 9.2
+     "prob": 9.5
     },
     {
-     "marcador": "1-3",
-     "prob": 6.9
+     "marcador": "0-2",
+     "prob": 7.1
     }
    ]
   },
@@ -313,25 +313,25 @@
    "visitante": "Everton",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 45.2,
-   "prob_empate": 30.8,
-   "prob_visitante": 24.0,
+   "prob_local": 45.4,
+   "prob_empate": 30.9,
+   "prob_visitante": 23.7,
    "goles_local": 1.39,
    "goles_visitante": 0.95,
-   "mas_2_5": 41.5,
-   "ambos_marcan": 47.9,
+   "mas_2_5": 41.4,
+   "ambos_marcan": 47.8,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 14.5
+     "prob": 14.6
     },
     {
      "marcador": "1-0",
-     "prob": 11.5
+     "prob": 11.6
     },
     {
      "marcador": "0-0",
-     "prob": 11.4
+     "prob": 11.5
     }
    ]
   },
@@ -347,17 +347,17 @@
    "visitante": "Manchester United",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 54.4,
-   "prob_empate": 25.1,
-   "prob_visitante": 20.6,
-   "goles_local": 1.91,
-   "goles_visitante": 1.12,
-   "mas_2_5": 58.5,
-   "ambos_marcan": 59.0,
+   "prob_local": 55.4,
+   "prob_empate": 24.8,
+   "prob_visitante": 19.8,
+   "goles_local": 1.95,
+   "goles_visitante": 1.11,
+   "mas_2_5": 59.2,
+   "ambos_marcan": 59.1,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 11.8
+     "prob": 11.6
     },
     {
      "marcador": "2-1",
@@ -365,7 +365,7 @@
     },
     {
      "marcador": "2-0",
-     "prob": 8.8
+     "prob": 8.9
     }
    ]
   },
@@ -415,25 +415,25 @@
    "visitante": "Ipswich",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 85.3,
-   "prob_empate": 11.1,
-   "prob_visitante": 3.6,
-   "goles_local": 3.05,
-   "goles_visitante": 0.57,
-   "mas_2_5": 70.0,
-   "ambos_marcan": 42.1,
+   "prob_local": 83.8,
+   "prob_empate": 12.4,
+   "prob_visitante": 3.8,
+   "goles_local": 2.87,
+   "goles_visitante": 0.55,
+   "mas_2_5": 66.4,
+   "ambos_marcan": 40.6,
    "marcadores": [
     {
-     "marcador": "3-0",
-     "prob": 12.7
+     "marcador": "2-0",
+     "prob": 13.5
     },
     {
-     "marcador": "2-0",
-     "prob": 12.5
+     "marcador": "3-0",
+     "prob": 12.9
     },
     {
      "marcador": "4-0",
-     "prob": 9.6
+     "prob": 9.3
     }
    ]
   },
@@ -443,21 +443,21 @@
    "visitante": "Crystal Palace",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 62.1,
-   "prob_empate": 22.6,
-   "prob_visitante": 15.3,
-   "goles_local": 2.13,
+   "prob_local": 60.8,
+   "prob_empate": 23.4,
+   "prob_visitante": 15.8,
+   "goles_local": 2.06,
    "goles_visitante": 0.99,
-   "mas_2_5": 60.4,
-   "ambos_marcan": 56.8,
+   "mas_2_5": 58.8,
+   "ambos_marcan": 56.2,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 10.6
+     "prob": 11.1
     },
     {
      "marcador": "2-0",
-     "prob": 10.0
+     "prob": 10.1
     },
     {
      "marcador": "2-1",
@@ -471,25 +471,25 @@
    "visitante": "Coventry",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 72.7,
-   "prob_empate": 17.6,
-   "prob_visitante": 9.7,
-   "goles_local": 2.58,
-   "goles_visitante": 0.89,
-   "mas_2_5": 67.4,
-   "ambos_marcan": 55.6,
+   "prob_local": 74.1,
+   "prob_empate": 16.9,
+   "prob_visitante": 9.0,
+   "goles_local": 2.65,
+   "goles_visitante": 0.88,
+   "mas_2_5": 68.5,
+   "ambos_marcan": 55.4,
    "marcadores": [
     {
      "marcador": "2-0",
      "prob": 10.3
     },
     {
-     "marcador": "2-1",
-     "prob": 9.2
+     "marcador": "3-0",
+     "prob": 9.1
     },
     {
-     "marcador": "3-0",
-     "prob": 8.9
+     "marcador": "2-1",
+     "prob": 9.0
     }
    ]
   },
@@ -499,13 +499,13 @@
    "visitante": "Fulham",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 42.1,
-   "prob_empate": 31.9,
-   "prob_visitante": 26.0,
-   "goles_local": 1.29,
-   "goles_visitante": 0.97,
-   "mas_2_5": 39.2,
-   "ambos_marcan": 46.7,
+   "prob_local": 42.9,
+   "prob_empate": 31.8,
+   "prob_visitante": 25.4,
+   "goles_local": 1.32,
+   "goles_visitante": 0.96,
+   "mas_2_5": 39.8,
+   "ambos_marcan": 47.1,
    "marcadores": [
     {
      "marcador": "1-1",
@@ -513,11 +513,11 @@
     },
     {
      "marcador": "0-0",
-     "prob": 12.3
+     "prob": 12.2
     },
     {
      "marcador": "1-0",
-     "prob": 11.7
+     "prob": 11.6
     }
    ]
   },
@@ -527,25 +527,25 @@
    "visitante": "Hull City",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 25.0,
-   "prob_empate": 34.3,
-   "prob_visitante": 40.7,
-   "goles_local": 0.84,
-   "goles_visitante": 1.14,
-   "mas_2_5": 31.8,
-   "ambos_marcan": 40.5,
+   "prob_local": 26.0,
+   "prob_empate": 34.7,
+   "prob_visitante": 39.3,
+   "goles_local": 0.86,
+   "goles_visitante": 1.11,
+   "mas_2_5": 31.5,
+   "ambos_marcan": 40.6,
    "marcadores": [
     {
      "marcador": "0-0",
-     "prob": 15.7
+     "prob": 15.9
     },
     {
      "marcador": "1-1",
-     "prob": 15.1
+     "prob": 15.3
     },
     {
      "marcador": "0-1",
-     "prob": 13.9
+     "prob": 13.6
     }
    ]
   },
@@ -623,25 +623,25 @@
    "visitante": "Aston Villa",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 40.3,
-   "prob_empate": 27.1,
-   "prob_visitante": 32.7,
-   "goles_local": 1.61,
+   "prob_local": 38.8,
+   "prob_empate": 27.5,
+   "prob_visitante": 33.7,
+   "goles_local": 1.56,
    "goles_visitante": 1.44,
-   "mas_2_5": 58.8,
-   "ambos_marcan": 62.6,
+   "mas_2_5": 57.7,
+   "ambos_marcan": 61.9,
    "marcadores": [
     {
      "marcador": "1-1",
-     "prob": 12.5
+     "prob": 12.8
     },
     {
      "marcador": "2-1",
-     "prob": 8.9
+     "prob": 8.7
     },
     {
      "marcador": "1-2",
-     "prob": 7.9
+     "prob": 8.1
     }
    ]
   },
@@ -743,13 +743,13 @@
    "visitante": "Newcastle",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 47.0,
-   "prob_empate": 25.3,
-   "prob_visitante": 27.7,
-   "goles_local": 1.87,
+   "prob_local": 47.6,
+   "prob_empate": 25.2,
+   "prob_visitante": 27.2,
+   "goles_local": 1.89,
    "goles_visitante": 1.41,
-   "mas_2_5": 63.6,
-   "ambos_marcan": 65.3,
+   "mas_2_5": 64.1,
+   "ambos_marcan": 65.6,
    "marcadores": [
     {
      "marcador": "1-1",
@@ -761,7 +761,7 @@
     },
     {
      "marcador": "1-2",
-     "prob": 7.0
+     "prob": 6.9
     }
    ]
   },
@@ -829,25 +829,25 @@
    "visitante": "Tottenham",
    "disponible": true,
    "pocos_datos": false,
-   "prob_local": 66.6,
-   "prob_empate": 21.7,
-   "prob_visitante": 11.7,
-   "goles_local": 2.13,
-   "goles_visitante": 0.81,
-   "mas_2_5": 56.3,
-   "ambos_marcan": 50.1,
+   "prob_local": 66.0,
+   "prob_empate": 22.2,
+   "prob_visitante": 11.8,
+   "goles_local": 2.1,
+   "goles_visitante": 0.8,
+   "mas_2_5": 55.4,
+   "ambos_marcan": 49.8,
    "marcadores": [
     {
      "marcador": "2-0",
-     "prob": 12.0
+     "prob": 12.1
     },
     {
      "marcador": "1-1",
-     "prob": 10.4
+     "prob": 10.6
     },
     {
      "marcador": "1-0",
-     "prob": 10.0
+     "prob": 10.2
     }
    ]
   },
@@ -950,6 +950,34 @@
     {
      "marcador": "2-0",
      "prob": 10.6
+    }
+   ]
+  },
+  {
+   "fecha": "2027-01-04T20:00:00.000Z",
+   "local": "Betis",
+   "visitante": "Alavés",
+   "disponible": true,
+   "pocos_datos": false,
+   "prob_local": 55.4,
+   "prob_empate": 24.1,
+   "prob_visitante": 20.6,
+   "goles_local": 1.87,
+   "goles_visitante": 1.06,
+   "mas_2_5": 56.2,
+   "ambos_marcan": 56.2,
+   "marcadores": [
+    {
+     "marcador": "1-1",
+     "prob": 11.4
+    },
+    {
+     "marcador": "2-1",
+     "prob": 9.9
+    },
+    {
+     "marcador": "2-0",
+     "prob": 9.3
     }
    ]
   }
@@ -2557,14 +2585,14 @@
   },
   {
    "nombre": "Arsenal",
-   "pj": 16,
+   "pj": 17,
    "g": 11,
-   "e": 4,
+   "e": 5,
    "p": 1,
-   "gf": 28,
-   "gc": 14,
-   "pts": 37,
-   "gf_media": 1.75,
+   "gf": 29,
+   "gc": 15,
+   "pts": 38,
+   "gf_media": 1.71,
    "gc_media": 0.88,
    "dg": 14,
    "casa": {
@@ -2579,21 +2607,28 @@
     "gc_media": 0.88
    },
    "fuera": {
-    "pj": 8,
+    "pj": 9,
     "g": 4,
-    "e": 3,
+    "e": 4,
     "p": 1,
-    "gf": 9,
-    "gc": 7,
-    "pts": 15,
-    "gf_media": 1.12,
-    "gc_media": 0.88
+    "gf": 10,
+    "gc": 8,
+    "pts": 16,
+    "gf_media": 1.11,
+    "gc_media": 0.89
    },
-   "mas_2_5_pct": 50.0,
-   "ambos_marcan_pct": 50.0,
-   "porteria_cero_pct": 43.8,
-   "sin_marcar_pct": 6.2,
+   "mas_2_5_pct": 47.1,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 41.2,
+   "sin_marcar_pct": 5.9,
    "forma": [
+    {
+     "fecha": "2026-12-27",
+     "rival": "Crystal Palace",
+     "en_casa": false,
+     "marcador": "1-1",
+     "resultado": "E"
+    },
     {
      "fecha": "2026-12-20",
      "rival": "Manchester United",
@@ -2621,32 +2656,25 @@
      "en_casa": false,
      "marcador": "1-1",
      "resultado": "E"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Manchester City",
-     "en_casa": true,
-     "marcador": "2-2",
-     "resultado": "E"
     }
    ],
    "posicion": 1,
-   "ataque": 1.482,
-   "defensa": 0.601,
+   "ataque": 1.472,
+   "defensa": 0.604,
    "liga": "Premier League"
   },
   {
    "nombre": "Manchester City",
-   "pj": 16,
-   "g": 9,
+   "pj": 17,
+   "g": 10,
    "e": 4,
    "p": 3,
-   "gf": 32,
-   "gc": 21,
-   "pts": 31,
+   "gf": 34,
+   "gc": 22,
+   "pts": 34,
    "gf_media": 2.0,
-   "gc_media": 1.31,
-   "dg": 11,
+   "gc_media": 1.29,
+   "dg": 12,
    "casa": {
     "pj": 9,
     "g": 6,
@@ -2659,21 +2687,28 @@
     "gc_media": 1.33
    },
    "fuera": {
-    "pj": 7,
-    "g": 3,
+    "pj": 8,
+    "g": 4,
     "e": 2,
     "p": 2,
-    "gf": 13,
-    "gc": 9,
-    "pts": 11,
-    "gf_media": 1.86,
-    "gc_media": 1.29
+    "gf": 15,
+    "gc": 10,
+    "pts": 14,
+    "gf_media": 1.88,
+    "gc_media": 1.25
    },
-   "mas_2_5_pct": 62.5,
-   "ambos_marcan_pct": 68.8,
-   "porteria_cero_pct": 25.0,
-   "sin_marcar_pct": 6.2,
+   "mas_2_5_pct": 64.7,
+   "ambos_marcan_pct": 70.6,
+   "porteria_cero_pct": 23.5,
+   "sin_marcar_pct": 5.9,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Newcastle",
+     "en_casa": false,
+     "marcador": "1-2",
+     "resultado": "V"
+    },
     {
      "fecha": "2026-12-19",
      "rival": "Hull City",
@@ -2701,32 +2736,25 @@
      "en_casa": true,
      "marcador": "2-0",
      "resultado": "V"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Arsenal",
-     "en_casa": false,
-     "marcador": "2-2",
-     "resultado": "E"
     }
    ],
    "posicion": 2,
-   "ataque": 1.612,
-   "defensa": 0.828,
+   "ataque": 1.621,
+   "defensa": 0.826,
    "liga": "Premier League"
   },
   {
    "nombre": "Brighton",
-   "pj": 16,
-   "g": 9,
+   "pj": 17,
+   "g": 10,
    "e": 3,
    "p": 4,
-   "gf": 32,
+   "gf": 36,
    "gc": 11,
-   "pts": 30,
-   "gf_media": 2.0,
-   "gc_media": 0.69,
-   "dg": 21,
+   "pts": 33,
+   "gf_media": 2.12,
+   "gc_media": 0.65,
+   "dg": 25,
    "casa": {
     "pj": 8,
     "g": 6,
@@ -2739,21 +2767,28 @@
     "gc_media": 0.38
    },
    "fuera": {
-    "pj": 8,
-    "g": 3,
+    "pj": 9,
+    "g": 4,
     "e": 2,
     "p": 3,
-    "gf": 11,
+    "gf": 15,
     "gc": 8,
-    "pts": 11,
-    "gf_media": 1.38,
-    "gc_media": 1.0
+    "pts": 14,
+    "gf_media": 1.67,
+    "gc_media": 0.89
    },
-   "mas_2_5_pct": 43.8,
-   "ambos_marcan_pct": 18.8,
-   "porteria_cero_pct": 62.5,
-   "sin_marcar_pct": 31.2,
+   "mas_2_5_pct": 47.1,
+   "ambos_marcan_pct": 17.6,
+   "porteria_cero_pct": 64.7,
+   "sin_marcar_pct": 29.4,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Fulham",
+     "en_casa": false,
+     "marcador": "0-4",
+     "resultado": "V"
+    },
     {
      "fecha": "2026-12-20",
      "rival": "Ipswich",
@@ -2781,30 +2816,23 @@
      "en_casa": false,
      "marcador": "0-0",
      "resultado": "E"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Newcastle",
-     "en_casa": true,
-     "marcador": "0-1",
-     "resultado": "D"
     }
    ],
    "posicion": 3,
-   "ataque": 1.259,
-   "defensa": 0.827,
+   "ataque": 1.304,
+   "defensa": 0.816,
    "liga": "Premier League"
   },
   {
    "nombre": "Liverpool",
-   "pj": 16,
+   "pj": 17,
    "g": 8,
-   "e": 5,
+   "e": 6,
    "p": 3,
-   "gf": 23,
-   "gc": 16,
-   "pts": 29,
-   "gf_media": 1.44,
+   "gf": 24,
+   "gc": 17,
+   "pts": 30,
+   "gf_media": 1.41,
    "gc_media": 1.0,
    "dg": 7,
    "casa": {
@@ -2819,21 +2847,28 @@
     "gc_media": 0.89
    },
    "fuera": {
-    "pj": 7,
+    "pj": 8,
     "g": 4,
-    "e": 2,
+    "e": 3,
     "p": 1,
-    "gf": 11,
-    "gc": 8,
-    "pts": 14,
-    "gf_media": 1.57,
-    "gc_media": 1.14
+    "gf": 12,
+    "gc": 9,
+    "pts": 15,
+    "gf_media": 1.5,
+    "gc_media": 1.12
    },
-   "mas_2_5_pct": 56.2,
-   "ambos_marcan_pct": 43.8,
-   "porteria_cero_pct": 37.5,
-   "sin_marcar_pct": 31.2,
+   "mas_2_5_pct": 52.9,
+   "ambos_marcan_pct": 47.1,
+   "porteria_cero_pct": 35.3,
+   "sin_marcar_pct": 29.4,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Hull City",
+     "en_casa": false,
+     "marcador": "1-1",
+     "resultado": "E"
+    },
     {
      "fecha": "2026-12-19",
      "rival": "Tottenham",
@@ -2861,202 +2896,35 @@
      "en_casa": true,
      "marcador": "2-1",
      "resultado": "V"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Everton",
-     "en_casa": false,
-     "marcador": "1-1",
-     "resultado": "E"
     }
    ],
    "posicion": 4,
-   "ataque": 1.311,
-   "defensa": 1.0,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Leeds",
-   "pj": 16,
-   "g": 7,
-   "e": 6,
-   "p": 3,
-   "gf": 22,
-   "gc": 12,
-   "pts": 27,
-   "gf_media": 1.38,
-   "gc_media": 0.75,
-   "dg": 10,
-   "casa": {
-    "pj": 8,
-    "g": 5,
-    "e": 3,
-    "p": 0,
-    "gf": 15,
-    "gc": 4,
-    "pts": 18,
-    "gf_media": 1.88,
-    "gc_media": 0.5
-   },
-   "fuera": {
-    "pj": 8,
-    "g": 2,
-    "e": 3,
-    "p": 3,
-    "gf": 7,
-    "gc": 8,
-    "pts": 9,
-    "gf_media": 0.88,
-    "gc_media": 1.0
-   },
-   "mas_2_5_pct": 37.5,
-   "ambos_marcan_pct": 43.8,
-   "porteria_cero_pct": 43.8,
-   "sin_marcar_pct": 31.2,
-   "forma": [
-    {
-     "fecha": "2026-12-19",
-     "rival": "Fulham",
-     "en_casa": true,
-     "marcador": "3-0",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-12-12",
-     "rival": "Liverpool",
-     "en_casa": false,
-     "marcador": "0-0",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-12-05",
-     "rival": "Ipswich",
-     "en_casa": true,
-     "marcador": "2-1",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-12-02",
-     "rival": "Manchester City",
-     "en_casa": false,
-     "marcador": "2-0",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-11-28",
-     "rival": "Coventry",
-     "en_casa": true,
-     "marcador": "3-0",
-     "resultado": "V"
-    }
-   ],
-   "posicion": 5,
-   "ataque": 1.079,
-   "defensa": 0.971,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Brentford",
-   "pj": 16,
-   "g": 6,
-   "e": 7,
-   "p": 3,
-   "gf": 29,
-   "gc": 17,
-   "pts": 25,
-   "gf_media": 1.81,
-   "gc_media": 1.06,
-   "dg": 12,
-   "casa": {
-    "pj": 9,
-    "g": 4,
-    "e": 3,
-    "p": 2,
-    "gf": 17,
-    "gc": 9,
-    "pts": 15,
-    "gf_media": 1.89,
-    "gc_media": 1.0
-   },
-   "fuera": {
-    "pj": 7,
-    "g": 2,
-    "e": 4,
-    "p": 1,
-    "gf": 12,
-    "gc": 8,
-    "pts": 10,
-    "gf_media": 1.71,
-    "gc_media": 1.14
-   },
-   "mas_2_5_pct": 50.0,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 37.5,
-   "sin_marcar_pct": 6.2,
-   "forma": [
-    {
-     "fecha": "2026-12-19",
-     "rival": "Newcastle",
-     "en_casa": true,
-     "marcador": "1-4",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-12",
-     "rival": "Fulham",
-     "en_casa": false,
-     "marcador": "0-2",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-12-05",
-     "rival": "Manchester City",
-     "en_casa": true,
-     "marcador": "1-1",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-12-02",
-     "rival": "Arsenal",
-     "en_casa": true,
-     "marcador": "1-1",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-11-28",
-     "rival": "Manchester United",
-     "en_casa": false,
-     "marcador": "0-4",
-     "resultado": "V"
-    }
-   ],
-   "posicion": 6,
-   "ataque": 1.311,
-   "defensa": 1.001,
+   "ataque": 1.316,
+   "defensa": 0.996,
    "liga": "Premier League"
   },
   {
    "nombre": "Aston Villa",
-   "pj": 16,
-   "g": 6,
+   "pj": 17,
+   "g": 7,
    "e": 7,
    "p": 3,
-   "gf": 29,
+   "gf": 31,
    "gc": 23,
-   "pts": 25,
-   "gf_media": 1.81,
-   "gc_media": 1.44,
-   "dg": 6,
+   "pts": 28,
+   "gf_media": 1.82,
+   "gc_media": 1.35,
+   "dg": 8,
    "casa": {
-    "pj": 8,
-    "g": 2,
+    "pj": 9,
+    "g": 3,
     "e": 4,
     "p": 2,
-    "gf": 11,
+    "gf": 13,
     "gc": 11,
-    "pts": 10,
-    "gf_media": 1.38,
-    "gc_media": 1.38
+    "pts": 13,
+    "gf_media": 1.44,
+    "gc_media": 1.22
    },
    "fuera": {
     "pj": 8,
@@ -3069,11 +2937,18 @@
     "gf_media": 2.25,
     "gc_media": 1.5
    },
-   "mas_2_5_pct": 62.5,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 31.2,
-   "sin_marcar_pct": 25.0,
+   "mas_2_5_pct": 58.8,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 35.3,
+   "sin_marcar_pct": 23.5,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Leeds",
+     "en_casa": true,
+     "marcador": "2-0",
+     "resultado": "V"
+    },
     {
      "fecha": "2026-12-21",
      "rival": "Chelsea",
@@ -3101,192 +2976,185 @@
      "en_casa": true,
      "marcador": "2-1",
      "resultado": "V"
-    },
-    {
-     "fecha": "2026-11-28",
-     "rival": "Ipswich",
-     "en_casa": false,
-     "marcador": "2-2",
-     "resultado": "E"
     }
    ],
-   "posicion": 7,
-   "ataque": 1.298,
-   "defensa": 1.058,
+   "posicion": 5,
+   "ataque": 1.307,
+   "defensa": 1.042,
    "liga": "Premier League"
   },
   {
-   "nombre": "Newcastle",
-   "pj": 16,
+   "nombre": "Leeds",
+   "pj": 17,
    "g": 7,
-   "e": 4,
-   "p": 5,
-   "gf": 25,
-   "gc": 21,
-   "pts": 25,
-   "gf_media": 1.56,
-   "gc_media": 1.31,
-   "dg": 4,
+   "e": 6,
+   "p": 4,
+   "gf": 22,
+   "gc": 14,
+   "pts": 27,
+   "gf_media": 1.29,
+   "gc_media": 0.82,
+   "dg": 8,
    "casa": {
     "pj": 8,
-    "g": 2,
+    "g": 5,
     "e": 3,
-    "p": 3,
-    "gf": 10,
-    "gc": 11,
-    "pts": 9,
-    "gf_media": 1.25,
-    "gc_media": 1.38
+    "p": 0,
+    "gf": 15,
+    "gc": 4,
+    "pts": 18,
+    "gf_media": 1.88,
+    "gc_media": 0.5
    },
    "fuera": {
-    "pj": 8,
-    "g": 5,
-    "e": 1,
-    "p": 2,
-    "gf": 15,
+    "pj": 9,
+    "g": 2,
+    "e": 3,
+    "p": 4,
+    "gf": 7,
     "gc": 10,
-    "pts": 16,
-    "gf_media": 1.88,
-    "gc_media": 1.25
+    "pts": 9,
+    "gf_media": 0.78,
+    "gc_media": 1.11
    },
-   "mas_2_5_pct": 56.2,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 25.0,
-   "sin_marcar_pct": 18.8,
+   "mas_2_5_pct": 35.3,
+   "ambos_marcan_pct": 41.2,
+   "porteria_cero_pct": 41.2,
+   "sin_marcar_pct": 35.3,
    "forma": [
     {
-     "fecha": "2026-12-19",
-     "rival": "Brentford",
+     "fecha": "2026-12-26",
+     "rival": "Aston Villa",
      "en_casa": false,
-     "marcador": "1-4",
+     "marcador": "2-0",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-19",
+     "rival": "Fulham",
+     "en_casa": true,
+     "marcador": "3-0",
      "resultado": "V"
     },
     {
      "fecha": "2026-12-12",
-     "rival": "Ipswich",
+     "rival": "Liverpool",
      "en_casa": false,
-     "marcador": "0-3",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-12-06",
-     "rival": "Sunderland",
-     "en_casa": true,
-     "marcador": "0-1",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-02",
-     "rival": "Manchester United",
-     "en_casa": true,
-     "marcador": "2-1",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Brighton",
-     "en_casa": false,
-     "marcador": "0-1",
-     "resultado": "V"
-    }
-   ],
-   "posicion": 8,
-   "ataque": 1.184,
-   "defensa": 1.11,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Hull City",
-   "pj": 16,
-   "g": 6,
-   "e": 6,
-   "p": 4,
-   "gf": 22,
-   "gc": 16,
-   "pts": 24,
-   "gf_media": 1.38,
-   "gc_media": 1.0,
-   "dg": 6,
-   "casa": {
-    "pj": 8,
-    "g": 3,
-    "e": 5,
-    "p": 0,
-    "gf": 12,
-    "gc": 6,
-    "pts": 14,
-    "gf_media": 1.5,
-    "gc_media": 0.75
-   },
-   "fuera": {
-    "pj": 8,
-    "g": 3,
-    "e": 1,
-    "p": 4,
-    "gf": 10,
-    "gc": 10,
-    "pts": 10,
-    "gf_media": 1.25,
-    "gc_media": 1.25
-   },
-   "mas_2_5_pct": 37.5,
-   "ambos_marcan_pct": 50.0,
-   "porteria_cero_pct": 37.5,
-   "sin_marcar_pct": 18.8,
-   "forma": [
-    {
-     "fecha": "2026-12-19",
-     "rival": "Manchester City",
-     "en_casa": false,
-     "marcador": "2-1",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-14",
-     "rival": "Tottenham",
-     "en_casa": true,
-     "marcador": "2-0",
-     "resultado": "V"
+     "marcador": "0-0",
+     "resultado": "E"
     },
     {
      "fecha": "2026-12-05",
-     "rival": "Bournemouth",
+     "rival": "Ipswich",
+     "en_casa": true,
+     "marcador": "2-1",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-02",
+     "rival": "Manchester City",
+     "en_casa": false,
+     "marcador": "2-0",
+     "resultado": "D"
+    }
+   ],
+   "posicion": 6,
+   "ataque": 1.066,
+   "defensa": 0.977,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Brentford",
+   "pj": 17,
+   "g": 6,
+   "e": 8,
+   "p": 3,
+   "gf": 29,
+   "gc": 17,
+   "pts": 26,
+   "gf_media": 1.71,
+   "gc_media": 1.0,
+   "dg": 12,
+   "casa": {
+    "pj": 9,
+    "g": 4,
+    "e": 3,
+    "p": 2,
+    "gf": 17,
+    "gc": 9,
+    "pts": 15,
+    "gf_media": 1.89,
+    "gc_media": 1.0
+   },
+   "fuera": {
+    "pj": 8,
+    "g": 2,
+    "e": 5,
+    "p": 1,
+    "gf": 12,
+    "gc": 8,
+    "pts": 11,
+    "gf_media": 1.5,
+    "gc_media": 1.0
+   },
+   "mas_2_5_pct": 47.1,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 41.2,
+   "sin_marcar_pct": 11.8,
+   "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Ipswich",
+     "en_casa": false,
+     "marcador": "0-0",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-19",
+     "rival": "Newcastle",
+     "en_casa": true,
+     "marcador": "1-4",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-12",
+     "rival": "Fulham",
      "en_casa": false,
      "marcador": "0-2",
      "resultado": "V"
     },
     {
-     "fecha": "2026-12-02",
-     "rival": "Nottingham Forest",
+     "fecha": "2026-12-05",
+     "rival": "Manchester City",
      "en_casa": true,
      "marcador": "1-1",
      "resultado": "E"
     },
     {
-     "fecha": "2026-11-29",
-     "rival": "Crystal Palace",
-     "en_casa": false,
-     "marcador": "2-3",
-     "resultado": "V"
+     "fecha": "2026-12-02",
+     "rival": "Arsenal",
+     "en_casa": true,
+     "marcador": "1-1",
+     "resultado": "E"
     }
    ],
-   "posicion": 9,
-   "ataque": 1.096,
-   "defensa": 0.783,
+   "posicion": 7,
+   "ataque": 1.284,
+   "defensa": 0.987,
    "liga": "Premier League"
   },
   {
    "nombre": "Chelsea",
-   "pj": 16,
-   "g": 7,
+   "pj": 17,
+   "g": 8,
    "e": 2,
    "p": 7,
-   "gf": 30,
-   "gc": 29,
-   "pts": 23,
-   "gf_media": 1.88,
-   "gc_media": 1.81,
-   "dg": 1,
+   "gf": 33,
+   "gc": 30,
+   "pts": 26,
+   "gf_media": 1.94,
+   "gc_media": 1.76,
+   "dg": 3,
    "casa": {
     "pj": 9,
     "g": 5,
@@ -3299,21 +3167,28 @@
     "gc_media": 1.67
    },
    "fuera": {
-    "pj": 7,
-    "g": 2,
+    "pj": 8,
+    "g": 3,
     "e": 1,
     "p": 4,
-    "gf": 11,
-    "gc": 14,
-    "pts": 7,
-    "gf_media": 1.57,
-    "gc_media": 2.0
+    "gf": 14,
+    "gc": 15,
+    "pts": 10,
+    "gf_media": 1.75,
+    "gc_media": 1.88
    },
-   "mas_2_5_pct": 68.8,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 18.8,
-   "sin_marcar_pct": 25.0,
+   "mas_2_5_pct": 70.6,
+   "ambos_marcan_pct": 58.8,
+   "porteria_cero_pct": 17.6,
+   "sin_marcar_pct": 23.5,
    "forma": [
+    {
+     "fecha": "2026-12-27",
+     "rival": "Coventry",
+     "en_casa": false,
+     "marcador": "1-3",
+     "resultado": "V"
+    },
     {
      "fecha": "2026-12-21",
      "rival": "Aston Villa",
@@ -3341,32 +3216,265 @@
      "en_casa": true,
      "marcador": "2-1",
      "resultado": "V"
+    }
+   ],
+   "posicion": 8,
+   "ataque": 1.373,
+   "defensa": 1.188,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Hull City",
+   "pj": 17,
+   "g": 6,
+   "e": 7,
+   "p": 4,
+   "gf": 23,
+   "gc": 17,
+   "pts": 25,
+   "gf_media": 1.35,
+   "gc_media": 1.0,
+   "dg": 6,
+   "casa": {
+    "pj": 9,
+    "g": 3,
+    "e": 6,
+    "p": 0,
+    "gf": 13,
+    "gc": 7,
+    "pts": 15,
+    "gf_media": 1.44,
+    "gc_media": 0.78
+   },
+   "fuera": {
+    "pj": 8,
+    "g": 3,
+    "e": 1,
+    "p": 4,
+    "gf": 10,
+    "gc": 10,
+    "pts": 10,
+    "gf_media": 1.25,
+    "gc_media": 1.25
+   },
+   "mas_2_5_pct": 35.3,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 35.3,
+   "sin_marcar_pct": 17.6,
+   "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Liverpool",
+     "en_casa": true,
+     "marcador": "1-1",
+     "resultado": "E"
     },
     {
-     "fecha": "2026-11-27",
-     "rival": "Nottingham Forest",
+     "fecha": "2026-12-19",
+     "rival": "Manchester City",
      "en_casa": false,
-     "marcador": "3-2",
+     "marcador": "2-1",
      "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-14",
+     "rival": "Tottenham",
+     "en_casa": true,
+     "marcador": "2-0",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-05",
+     "rival": "Bournemouth",
+     "en_casa": false,
+     "marcador": "0-2",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-02",
+     "rival": "Nottingham Forest",
+     "en_casa": true,
+     "marcador": "1-1",
+     "resultado": "E"
+    }
+   ],
+   "posicion": 9,
+   "ataque": 1.086,
+   "defensa": 0.785,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Newcastle",
+   "pj": 17,
+   "g": 7,
+   "e": 4,
+   "p": 6,
+   "gf": 26,
+   "gc": 23,
+   "pts": 25,
+   "gf_media": 1.53,
+   "gc_media": 1.35,
+   "dg": 3,
+   "casa": {
+    "pj": 9,
+    "g": 2,
+    "e": 3,
+    "p": 4,
+    "gf": 11,
+    "gc": 13,
+    "pts": 9,
+    "gf_media": 1.22,
+    "gc_media": 1.44
+   },
+   "fuera": {
+    "pj": 8,
+    "g": 5,
+    "e": 1,
+    "p": 2,
+    "gf": 15,
+    "gc": 10,
+    "pts": 16,
+    "gf_media": 1.88,
+    "gc_media": 1.25
+   },
+   "mas_2_5_pct": 58.8,
+   "ambos_marcan_pct": 58.8,
+   "porteria_cero_pct": 23.5,
+   "sin_marcar_pct": 17.6,
+   "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Manchester City",
+     "en_casa": true,
+     "marcador": "1-2",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-19",
+     "rival": "Brentford",
+     "en_casa": false,
+     "marcador": "1-4",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-12",
+     "rival": "Ipswich",
+     "en_casa": false,
+     "marcador": "0-3",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-06",
+     "rival": "Sunderland",
+     "en_casa": true,
+     "marcador": "0-1",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-02",
+     "rival": "Manchester United",
+     "en_casa": true,
+     "marcador": "2-1",
+     "resultado": "V"
     }
    ],
    "posicion": 10,
-   "ataque": 1.357,
-   "defensa": 1.191,
+   "ataque": 1.184,
+   "defensa": 1.115,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Tottenham",
+   "pj": 17,
+   "g": 6,
+   "e": 5,
+   "p": 6,
+   "gf": 18,
+   "gc": 17,
+   "pts": 23,
+   "gf_media": 1.06,
+   "gc_media": 1.0,
+   "dg": 1,
+   "casa": {
+    "pj": 9,
+    "g": 4,
+    "e": 3,
+    "p": 2,
+    "gf": 12,
+    "gc": 8,
+    "pts": 15,
+    "gf_media": 1.33,
+    "gc_media": 0.89
+   },
+   "fuera": {
+    "pj": 8,
+    "g": 2,
+    "e": 2,
+    "p": 4,
+    "gf": 6,
+    "gc": 9,
+    "pts": 8,
+    "gf_media": 0.75,
+    "gc_media": 1.12
+   },
+   "mas_2_5_pct": 23.5,
+   "ambos_marcan_pct": 35.3,
+   "porteria_cero_pct": 41.2,
+   "sin_marcar_pct": 35.3,
+   "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Bournemouth",
+     "en_casa": true,
+     "marcador": "1-0",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-19",
+     "rival": "Liverpool",
+     "en_casa": false,
+     "marcador": "2-1",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-14",
+     "rival": "Hull City",
+     "en_casa": false,
+     "marcador": "2-0",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-06",
+     "rival": "Arsenal",
+     "en_casa": true,
+     "marcador": "1-1",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-03",
+     "rival": "Fulham",
+     "en_casa": true,
+     "marcador": "1-1",
+     "resultado": "E"
+    }
+   ],
+   "posicion": 11,
+   "ataque": 0.971,
+   "defensa": 1.046,
    "liga": "Premier League"
   },
   {
    "nombre": "Bournemouth",
-   "pj": 16,
+   "pj": 17,
    "g": 6,
    "e": 5,
-   "p": 5,
+   "p": 6,
    "gf": 22,
-   "gc": 22,
+   "gc": 23,
    "pts": 23,
-   "gf_media": 1.38,
-   "gc_media": 1.38,
-   "dg": 0,
+   "gf_media": 1.29,
+   "gc_media": 1.35,
+   "dg": -1,
    "casa": {
     "pj": 9,
     "g": 3,
@@ -3379,21 +3487,28 @@
     "gc_media": 0.78
    },
    "fuera": {
-    "pj": 7,
+    "pj": 8,
     "g": 3,
     "e": 1,
-    "p": 3,
+    "p": 4,
     "gf": 12,
-    "gc": 15,
+    "gc": 16,
     "pts": 10,
-    "gf_media": 1.71,
-    "gc_media": 2.14
+    "gf_media": 1.5,
+    "gc_media": 2.0
    },
-   "mas_2_5_pct": 50.0,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 31.2,
-   "sin_marcar_pct": 18.8,
+   "mas_2_5_pct": 47.1,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 29.4,
+   "sin_marcar_pct": 23.5,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Tottenham",
+     "en_casa": false,
+     "marcador": "1-0",
+     "resultado": "D"
+    },
     {
      "fecha": "2026-12-19",
      "rival": "Coventry",
@@ -3421,112 +3536,25 @@
      "en_casa": true,
      "marcador": "0-0",
      "resultado": "E"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Fulham",
-     "en_casa": false,
-     "marcador": "1-2",
-     "resultado": "V"
-    }
-   ],
-   "posicion": 11,
-   "ataque": 1.229,
-   "defensa": 1.108,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Tottenham",
-   "pj": 16,
-   "g": 5,
-   "e": 5,
-   "p": 6,
-   "gf": 17,
-   "gc": 17,
-   "pts": 20,
-   "gf_media": 1.06,
-   "gc_media": 1.06,
-   "dg": 0,
-   "casa": {
-    "pj": 8,
-    "g": 3,
-    "e": 3,
-    "p": 2,
-    "gf": 11,
-    "gc": 8,
-    "pts": 12,
-    "gf_media": 1.38,
-    "gc_media": 1.0
-   },
-   "fuera": {
-    "pj": 8,
-    "g": 2,
-    "e": 2,
-    "p": 4,
-    "gf": 6,
-    "gc": 9,
-    "pts": 8,
-    "gf_media": 0.75,
-    "gc_media": 1.12
-   },
-   "mas_2_5_pct": 25.0,
-   "ambos_marcan_pct": 37.5,
-   "porteria_cero_pct": 37.5,
-   "sin_marcar_pct": 37.5,
-   "forma": [
-    {
-     "fecha": "2026-12-19",
-     "rival": "Liverpool",
-     "en_casa": false,
-     "marcador": "2-1",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-14",
-     "rival": "Hull City",
-     "en_casa": false,
-     "marcador": "2-0",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-06",
-     "rival": "Arsenal",
-     "en_casa": true,
-     "marcador": "1-1",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-12-03",
-     "rival": "Fulham",
-     "en_casa": true,
-     "marcador": "1-1",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Sunderland",
-     "en_casa": false,
-     "marcador": "0-2",
-     "resultado": "V"
     }
    ],
    "posicion": 12,
-   "ataque": 0.975,
-   "defensa": 1.067,
+   "ataque": 1.208,
+   "defensa": 1.104,
    "liga": "Premier League"
   },
   {
    "nombre": "Nottingham Forest",
-   "pj": 16,
+   "pj": 17,
    "g": 4,
    "e": 6,
-   "p": 6,
+   "p": 7,
    "gf": 17,
-   "gc": 21,
+   "gc": 23,
    "pts": 18,
-   "gf_media": 1.06,
-   "gc_media": 1.31,
-   "dg": -4,
+   "gf_media": 1.0,
+   "gc_media": 1.35,
+   "dg": -6,
    "casa": {
     "pj": 8,
     "g": 3,
@@ -3539,21 +3567,28 @@
     "gc_media": 0.88
    },
    "fuera": {
-    "pj": 8,
+    "pj": 9,
     "g": 1,
     "e": 4,
-    "p": 3,
+    "p": 4,
     "gf": 9,
-    "gc": 14,
+    "gc": 16,
     "pts": 7,
-    "gf_media": 1.12,
-    "gc_media": 1.75
+    "gf_media": 1.0,
+    "gc_media": 1.78
    },
-   "mas_2_5_pct": 43.8,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 12.5,
-   "sin_marcar_pct": 43.8,
+   "mas_2_5_pct": 41.2,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 11.8,
+   "sin_marcar_pct": 47.1,
    "forma": [
+    {
+     "fecha": "2026-12-27",
+     "rival": "Manchester United",
+     "en_casa": false,
+     "marcador": "2-0",
+     "resultado": "D"
+    },
     {
      "fecha": "2026-12-20",
      "rival": "Everton",
@@ -3581,42 +3616,35 @@
      "en_casa": false,
      "marcador": "1-1",
      "resultado": "E"
-    },
-    {
-     "fecha": "2026-11-27",
-     "rival": "Chelsea",
-     "en_casa": true,
-     "marcador": "3-2",
-     "resultado": "V"
     }
    ],
    "posicion": 13,
-   "ataque": 0.992,
-   "defensa": 1.041,
+   "ataque": 0.976,
+   "defensa": 1.045,
    "liga": "Premier League"
   },
   {
    "nombre": "Everton",
-   "pj": 16,
+   "pj": 17,
    "g": 4,
    "e": 6,
-   "p": 6,
+   "p": 7,
    "gf": 18,
-   "gc": 23,
+   "gc": 25,
    "pts": 18,
-   "gf_media": 1.12,
-   "gc_media": 1.44,
-   "dg": -5,
+   "gf_media": 1.06,
+   "gc_media": 1.47,
+   "dg": -7,
    "casa": {
-    "pj": 7,
+    "pj": 8,
     "g": 3,
     "e": 3,
-    "p": 1,
+    "p": 2,
     "gf": 11,
-    "gc": 8,
+    "gc": 10,
     "pts": 12,
-    "gf_media": 1.57,
-    "gc_media": 1.14
+    "gf_media": 1.38,
+    "gc_media": 1.25
    },
    "fuera": {
     "pj": 9,
@@ -3629,11 +3657,18 @@
     "gf_media": 0.78,
     "gc_media": 1.67
    },
-   "mas_2_5_pct": 50.0,
-   "ambos_marcan_pct": 56.2,
-   "porteria_cero_pct": 25.0,
-   "sin_marcar_pct": 25.0,
+   "mas_2_5_pct": 47.1,
+   "ambos_marcan_pct": 52.9,
+   "porteria_cero_pct": 23.5,
+   "sin_marcar_pct": 29.4,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Sunderland",
+     "en_casa": true,
+     "marcador": "0-2",
+     "resultado": "D"
+    },
     {
      "fecha": "2026-12-20",
      "rival": "Nottingham Forest",
@@ -3661,112 +3696,25 @@
      "en_casa": false,
      "marcador": "2-1",
      "resultado": "D"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Liverpool",
-     "en_casa": true,
-     "marcador": "1-1",
-     "resultado": "E"
     }
    ],
    "posicion": 14,
-   "ataque": 0.983,
-   "defensa": 1.038,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Coventry",
-   "pj": 16,
-   "g": 5,
-   "e": 1,
-   "p": 10,
-   "gf": 17,
-   "gc": 34,
-   "pts": 16,
-   "gf_media": 1.06,
-   "gc_media": 2.12,
-   "dg": -17,
-   "casa": {
-    "pj": 8,
-    "g": 4,
-    "e": 0,
-    "p": 4,
-    "gf": 12,
-    "gc": 17,
-    "pts": 12,
-    "gf_media": 1.5,
-    "gc_media": 2.12
-   },
-   "fuera": {
-    "pj": 8,
-    "g": 1,
-    "e": 1,
-    "p": 6,
-    "gf": 5,
-    "gc": 17,
-    "pts": 4,
-    "gf_media": 0.62,
-    "gc_media": 2.12
-   },
-   "mas_2_5_pct": 62.5,
-   "ambos_marcan_pct": 43.8,
-   "porteria_cero_pct": 12.5,
-   "sin_marcar_pct": 43.8,
-   "forma": [
-    {
-     "fecha": "2026-12-19",
-     "rival": "Bournemouth",
-     "en_casa": false,
-     "marcador": "1-1",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-12-13",
-     "rival": "Aston Villa",
-     "en_casa": true,
-     "marcador": "0-6",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-05",
-     "rival": "Manchester United",
-     "en_casa": false,
-     "marcador": "3-1",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-01",
-     "rival": "Ipswich",
-     "en_casa": true,
-     "marcador": "2-0",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-11-28",
-     "rival": "Leeds",
-     "en_casa": false,
-     "marcador": "3-0",
-     "resultado": "D"
-    }
-   ],
-   "posicion": 15,
-   "ataque": 0.892,
-   "defensa": 1.589,
+   "ataque": 0.967,
+   "defensa": 1.055,
    "liga": "Premier League"
   },
   {
    "nombre": "Sunderland",
-   "pj": 16,
-   "g": 3,
+   "pj": 17,
+   "g": 4,
    "e": 5,
    "p": 8,
-   "gf": 14,
+   "gf": 16,
    "gc": 25,
-   "pts": 14,
-   "gf_media": 0.88,
-   "gc_media": 1.56,
-   "dg": -11,
+   "pts": 17,
+   "gf_media": 0.94,
+   "gc_media": 1.47,
+   "dg": -9,
    "casa": {
     "pj": 8,
     "g": 2,
@@ -3779,21 +3727,28 @@
     "gc_media": 1.25
    },
    "fuera": {
-    "pj": 8,
-    "g": 1,
+    "pj": 9,
+    "g": 2,
     "e": 2,
     "p": 5,
-    "gf": 8,
+    "gf": 10,
     "gc": 15,
-    "pts": 5,
-    "gf_media": 1.0,
-    "gc_media": 1.88
+    "pts": 8,
+    "gf_media": 1.11,
+    "gc_media": 1.67
    },
-   "mas_2_5_pct": 37.5,
-   "ambos_marcan_pct": 43.8,
-   "porteria_cero_pct": 31.2,
-   "sin_marcar_pct": 37.5,
+   "mas_2_5_pct": 35.3,
+   "ambos_marcan_pct": 41.2,
+   "porteria_cero_pct": 35.3,
+   "sin_marcar_pct": 35.3,
    "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Everton",
+     "en_casa": false,
+     "marcador": "0-2",
+     "resultado": "V"
+    },
     {
      "fecha": "2026-12-20",
      "rival": "Crystal Palace",
@@ -3821,282 +3776,115 @@
      "en_casa": false,
      "marcador": "2-1",
      "resultado": "D"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Tottenham",
-     "en_casa": true,
-     "marcador": "0-2",
-     "resultado": "D"
     }
    ],
-   "posicion": 16,
-   "ataque": 0.865,
-   "defensa": 1.04,
+   "posicion": 15,
+   "ataque": 0.884,
+   "defensa": 1.024,
    "liga": "Premier League"
   },
   {
-   "nombre": "Fulham",
-   "pj": 16,
-   "g": 2,
-   "e": 7,
-   "p": 7,
-   "gf": 15,
-   "gc": 23,
-   "pts": 13,
-   "gf_media": 0.94,
-   "gc_media": 1.44,
-   "dg": -8,
+   "nombre": "Coventry",
+   "pj": 17,
+   "g": 5,
+   "e": 1,
+   "p": 11,
+   "gf": 18,
+   "gc": 37,
+   "pts": 16,
+   "gf_media": 1.06,
+   "gc_media": 2.18,
+   "dg": -19,
    "casa": {
-    "pj": 7,
-    "g": 1,
-    "e": 2,
-    "p": 4,
-    "gf": 8,
-    "gc": 12,
-    "pts": 5,
-    "gf_media": 1.14,
-    "gc_media": 1.71
+    "pj": 9,
+    "g": 4,
+    "e": 0,
+    "p": 5,
+    "gf": 13,
+    "gc": 20,
+    "pts": 12,
+    "gf_media": 1.44,
+    "gc_media": 2.22
    },
    "fuera": {
-    "pj": 9,
+    "pj": 8,
     "g": 1,
-    "e": 5,
-    "p": 3,
-    "gf": 7,
-    "gc": 11,
-    "pts": 8,
-    "gf_media": 0.78,
-    "gc_media": 1.22
+    "e": 1,
+    "p": 6,
+    "gf": 5,
+    "gc": 17,
+    "pts": 4,
+    "gf_media": 0.62,
+    "gc_media": 2.12
    },
-   "mas_2_5_pct": 37.5,
-   "ambos_marcan_pct": 62.5,
-   "porteria_cero_pct": 18.8,
-   "sin_marcar_pct": 25.0,
+   "mas_2_5_pct": 64.7,
+   "ambos_marcan_pct": 47.1,
+   "porteria_cero_pct": 11.8,
+   "sin_marcar_pct": 41.2,
    "forma": [
     {
-     "fecha": "2026-12-19",
-     "rival": "Leeds",
-     "en_casa": false,
-     "marcador": "3-0",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-12",
-     "rival": "Brentford",
+     "fecha": "2026-12-27",
+     "rival": "Chelsea",
      "en_casa": true,
-     "marcador": "0-2",
+     "marcador": "1-3",
      "resultado": "D"
     },
     {
-     "fecha": "2026-12-06",
-     "rival": "Everton",
-     "en_casa": false,
-     "marcador": "2-2",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-12-03",
-     "rival": "Tottenham",
+     "fecha": "2026-12-19",
+     "rival": "Bournemouth",
      "en_casa": false,
      "marcador": "1-1",
      "resultado": "E"
     },
     {
-     "fecha": "2026-11-29",
-     "rival": "Bournemouth",
-     "en_casa": true,
-     "marcador": "1-2",
-     "resultado": "D"
-    }
-   ],
-   "posicion": 17,
-   "ataque": 0.929,
-   "defensa": 1.049,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Crystal Palace",
-   "pj": 16,
-   "g": 3,
-   "e": 3,
-   "p": 10,
-   "gf": 22,
-   "gc": 38,
-   "pts": 12,
-   "gf_media": 1.38,
-   "gc_media": 2.38,
-   "dg": -16,
-   "casa": {
-    "pj": 7,
-    "g": 2,
-    "e": 0,
-    "p": 5,
-    "gf": 11,
-    "gc": 17,
-    "pts": 6,
-    "gf_media": 1.57,
-    "gc_media": 2.43
-   },
-   "fuera": {
-    "pj": 9,
-    "g": 1,
-    "e": 3,
-    "p": 5,
-    "gf": 11,
-    "gc": 21,
-    "pts": 6,
-    "gf_media": 1.22,
-    "gc_media": 2.33
-   },
-   "mas_2_5_pct": 75.0,
-   "ambos_marcan_pct": 68.8,
-   "porteria_cero_pct": 6.2,
-   "sin_marcar_pct": 31.2,
-   "forma": [
-    {
-     "fecha": "2026-12-20",
-     "rival": "Sunderland",
-     "en_casa": false,
-     "marcador": "2-2",
-     "resultado": "E"
-    },
-    {
      "fecha": "2026-12-13",
-     "rival": "Manchester United",
-     "en_casa": true,
-     "marcador": "2-1",
-     "resultado": "V"
-    },
-    {
-     "fecha": "2026-12-05",
      "rival": "Aston Villa",
-     "en_casa": false,
-     "marcador": "3-3",
-     "resultado": "E"
-    },
-    {
-     "fecha": "2026-12-02",
-     "rival": "Chelsea",
-     "en_casa": false,
-     "marcador": "2-1",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-11-29",
-     "rival": "Hull City",
      "en_casa": true,
-     "marcador": "2-3",
-     "resultado": "D"
-    }
-   ],
-   "posicion": 18,
-   "ataque": 0.993,
-   "defensa": 1.31,
-   "liga": "Premier League"
-  },
-  {
-   "nombre": "Ipswich",
-   "pj": 16,
-   "g": 3,
-   "e": 3,
-   "p": 10,
-   "gf": 18,
-   "gc": 35,
-   "pts": 12,
-   "gf_media": 1.12,
-   "gc_media": 2.19,
-   "dg": -17,
-   "casa": {
-    "pj": 7,
-    "g": 2,
-    "e": 2,
-    "p": 3,
-    "gf": 8,
-    "gc": 12,
-    "pts": 8,
-    "gf_media": 1.14,
-    "gc_media": 1.71
-   },
-   "fuera": {
-    "pj": 9,
-    "g": 1,
-    "e": 1,
-    "p": 7,
-    "gf": 10,
-    "gc": 23,
-    "pts": 4,
-    "gf_media": 1.11,
-    "gc_media": 2.56
-   },
-   "mas_2_5_pct": 68.8,
-   "ambos_marcan_pct": 62.5,
-   "porteria_cero_pct": 0.0,
-   "sin_marcar_pct": 37.5,
-   "forma": [
-    {
-     "fecha": "2026-12-20",
-     "rival": "Brighton",
-     "en_casa": false,
-     "marcador": "4-0",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-12-12",
-     "rival": "Newcastle",
-     "en_casa": true,
-     "marcador": "0-3",
+     "marcador": "0-6",
      "resultado": "D"
     },
     {
      "fecha": "2026-12-05",
-     "rival": "Leeds",
+     "rival": "Manchester United",
      "en_casa": false,
-     "marcador": "2-1",
+     "marcador": "3-1",
      "resultado": "D"
     },
     {
      "fecha": "2026-12-01",
-     "rival": "Coventry",
-     "en_casa": false,
-     "marcador": "2-0",
-     "resultado": "D"
-    },
-    {
-     "fecha": "2026-11-28",
-     "rival": "Aston Villa",
+     "rival": "Ipswich",
      "en_casa": true,
-     "marcador": "2-2",
-     "resultado": "E"
+     "marcador": "2-0",
+     "resultado": "V"
     }
    ],
-   "posicion": 19,
-   "ataque": 0.949,
-   "defensa": 1.658,
+   "posicion": 16,
+   "ataque": 0.883,
+   "defensa": 1.629,
    "liga": "Premier League"
   },
   {
    "nombre": "Manchester United",
-   "pj": 16,
-   "g": 2,
+   "pj": 17,
+   "g": 3,
    "e": 5,
    "p": 9,
-   "gf": 21,
+   "gf": 23,
    "gc": 35,
-   "pts": 11,
-   "gf_media": 1.31,
-   "gc_media": 2.19,
-   "dg": -14,
+   "pts": 14,
+   "gf_media": 1.35,
+   "gc_media": 2.06,
+   "dg": -12,
    "casa": {
-    "pj": 7,
-    "g": 2,
+    "pj": 8,
+    "g": 3,
     "e": 2,
     "p": 3,
-    "gf": 13,
+    "gf": 15,
     "gc": 16,
-    "pts": 8,
-    "gf_media": 1.86,
-    "gc_media": 2.29
+    "pts": 11,
+    "gf_media": 1.88,
+    "gc_media": 2.0
    },
    "fuera": {
     "pj": 9,
@@ -4109,11 +3897,18 @@
     "gf_media": 0.89,
     "gc_media": 2.11
    },
-   "mas_2_5_pct": 62.5,
-   "ambos_marcan_pct": 62.5,
-   "porteria_cero_pct": 0.0,
-   "sin_marcar_pct": 37.5,
+   "mas_2_5_pct": 58.8,
+   "ambos_marcan_pct": 58.8,
+   "porteria_cero_pct": 5.9,
+   "sin_marcar_pct": 35.3,
    "forma": [
+    {
+     "fecha": "2026-12-27",
+     "rival": "Nottingham Forest",
+     "en_casa": true,
+     "marcador": "2-0",
+     "resultado": "V"
+    },
     {
      "fecha": "2026-12-20",
      "rival": "Arsenal",
@@ -4141,23 +3936,256 @@
      "en_casa": false,
      "marcador": "2-1",
      "resultado": "D"
-    },
+    }
+   ],
+   "posicion": 17,
+   "ataque": 1.364,
+   "defensa": 1.211,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Fulham",
+   "pj": 17,
+   "g": 2,
+   "e": 7,
+   "p": 8,
+   "gf": 15,
+   "gc": 27,
+   "pts": 13,
+   "gf_media": 0.88,
+   "gc_media": 1.59,
+   "dg": -12,
+   "casa": {
+    "pj": 8,
+    "g": 1,
+    "e": 2,
+    "p": 5,
+    "gf": 8,
+    "gc": 16,
+    "pts": 5,
+    "gf_media": 1.0,
+    "gc_media": 2.0
+   },
+   "fuera": {
+    "pj": 9,
+    "g": 1,
+    "e": 5,
+    "p": 3,
+    "gf": 7,
+    "gc": 11,
+    "pts": 8,
+    "gf_media": 0.78,
+    "gc_media": 1.22
+   },
+   "mas_2_5_pct": 41.2,
+   "ambos_marcan_pct": 58.8,
+   "porteria_cero_pct": 17.6,
+   "sin_marcar_pct": 29.4,
+   "forma": [
     {
-     "fecha": "2026-11-28",
-     "rival": "Brentford",
+     "fecha": "2026-12-26",
+     "rival": "Brighton",
      "en_casa": true,
      "marcador": "0-4",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-19",
+     "rival": "Leeds",
+     "en_casa": false,
+     "marcador": "3-0",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-12",
+     "rival": "Brentford",
+     "en_casa": true,
+     "marcador": "0-2",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-06",
+     "rival": "Everton",
+     "en_casa": false,
+     "marcador": "2-2",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-03",
+     "rival": "Tottenham",
+     "en_casa": false,
+     "marcador": "1-1",
+     "resultado": "E"
+    }
+   ],
+   "posicion": 18,
+   "ataque": 0.919,
+   "defensa": 1.088,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Crystal Palace",
+   "pj": 17,
+   "g": 3,
+   "e": 4,
+   "p": 10,
+   "gf": 23,
+   "gc": 39,
+   "pts": 13,
+   "gf_media": 1.35,
+   "gc_media": 2.29,
+   "dg": -16,
+   "casa": {
+    "pj": 8,
+    "g": 2,
+    "e": 1,
+    "p": 5,
+    "gf": 12,
+    "gc": 18,
+    "pts": 7,
+    "gf_media": 1.5,
+    "gc_media": 2.25
+   },
+   "fuera": {
+    "pj": 9,
+    "g": 1,
+    "e": 3,
+    "p": 5,
+    "gf": 11,
+    "gc": 21,
+    "pts": 6,
+    "gf_media": 1.22,
+    "gc_media": 2.33
+   },
+   "mas_2_5_pct": 70.6,
+   "ambos_marcan_pct": 70.6,
+   "porteria_cero_pct": 5.9,
+   "sin_marcar_pct": 29.4,
+   "forma": [
+    {
+     "fecha": "2026-12-27",
+     "rival": "Arsenal",
+     "en_casa": true,
+     "marcador": "1-1",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-20",
+     "rival": "Sunderland",
+     "en_casa": false,
+     "marcador": "2-2",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-13",
+     "rival": "Manchester United",
+     "en_casa": true,
+     "marcador": "2-1",
+     "resultado": "V"
+    },
+    {
+     "fecha": "2026-12-05",
+     "rival": "Aston Villa",
+     "en_casa": false,
+     "marcador": "3-3",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-02",
+     "rival": "Chelsea",
+     "en_casa": false,
+     "marcador": "2-1",
+     "resultado": "D"
+    }
+   ],
+   "posicion": 19,
+   "ataque": 1.0,
+   "defensa": 1.297,
+   "liga": "Premier League"
+  },
+  {
+   "nombre": "Ipswich",
+   "pj": 17,
+   "g": 3,
+   "e": 4,
+   "p": 10,
+   "gf": 18,
+   "gc": 35,
+   "pts": 13,
+   "gf_media": 1.06,
+   "gc_media": 2.06,
+   "dg": -17,
+   "casa": {
+    "pj": 8,
+    "g": 2,
+    "e": 3,
+    "p": 3,
+    "gf": 8,
+    "gc": 12,
+    "pts": 9,
+    "gf_media": 1.0,
+    "gc_media": 1.5
+   },
+   "fuera": {
+    "pj": 9,
+    "g": 1,
+    "e": 1,
+    "p": 7,
+    "gf": 10,
+    "gc": 23,
+    "pts": 4,
+    "gf_media": 1.11,
+    "gc_media": 2.56
+   },
+   "mas_2_5_pct": 64.7,
+   "ambos_marcan_pct": 58.8,
+   "porteria_cero_pct": 5.9,
+   "sin_marcar_pct": 41.2,
+   "forma": [
+    {
+     "fecha": "2026-12-26",
+     "rival": "Brentford",
+     "en_casa": true,
+     "marcador": "0-0",
+     "resultado": "E"
+    },
+    {
+     "fecha": "2026-12-20",
+     "rival": "Brighton",
+     "en_casa": false,
+     "marcador": "4-0",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-12",
+     "rival": "Newcastle",
+     "en_casa": true,
+     "marcador": "0-3",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-05",
+     "rival": "Leeds",
+     "en_casa": false,
+     "marcador": "2-1",
+     "resultado": "D"
+    },
+    {
+     "fecha": "2026-12-01",
+     "rival": "Coventry",
+     "en_casa": false,
+     "marcador": "2-0",
      "resultado": "D"
     }
    ],
    "posicion": 20,
-   "ataque": 1.357,
-   "defensa": 1.226,
+   "ataque": 0.908,
+   "defensa": 1.575,
    "liga": "Premier League"
   }
  ],
  "movimientos": {
-  "actualizado": "2026-12-28T12:49:12+00:00",
+  "actualizado": "2026-12-29T15:45:50+00:00",
   "destacado_pct": 5.0,
   "partidos": [
    {
@@ -4171,22 +4199,22 @@
     },
     "primera_t": "2026-12-23T13:01:56+00:00",
     "actual": {
+     "1": 4.4,
+     "X": 3.55,
+     "2": 1.81
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 4.5,
      "X": 3.6,
      "2": 1.82
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 4.75,
-     "X": 3.6,
-     "2": 1.75
-    },
     "cambio_pct": {
-     "1": -10.0,
-     "X": 0.0,
-     "2": 7.1
+     "1": -12.0,
+     "X": -1.4,
+     "2": 6.5
     },
-    "cambios": 3
+    "cambios": 4
    },
    {
     "fecha": "2026-12-29T19:30:00.000Z",
@@ -4199,22 +4227,22 @@
     },
     "primera_t": "2026-12-23T13:01:56+00:00",
     "actual": {
+     "1": 3.1,
+     "X": 3.4,
+     "2": 2.25
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 2.85,
      "X": 3.3,
      "2": 2.4
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 2.5,
-     "X": 3.5,
-     "2": 2.625
-    },
     "cambio_pct": {
-     "1": 18.8,
-     "X": -5.7,
-     "2": -7.7
+     "1": 29.2,
+     "X": -2.9,
+     "2": -13.5
     },
-    "cambios": 2
+    "cambios": 3
    },
    {
     "fecha": "2026-12-29T20:15:00.000Z",
@@ -4227,22 +4255,22 @@
     },
     "primera_t": "2026-12-23T13:01:56+00:00",
     "actual": {
+     "1": 5.0,
+     "X": 4.2,
+     "2": 1.6
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 4.75,
      "X": 4.3,
      "2": 1.58
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 4.75,
-     "X": 4.1,
-     "2": 1.667
-    },
     "cambio_pct": {
-     "1": 5.6,
-     "X": 7.5,
-     "2": -4.2
+     "1": 11.1,
+     "X": 5.0,
+     "2": -3.0
     },
-    "cambios": 3
+    "cambios": 4
    },
    {
     "fecha": "2026-12-30T19:30:00.000Z",
@@ -4255,22 +4283,22 @@
     },
     "primera_t": "2026-12-24T14:54:20+00:00",
     "actual": {
+     "1": 4.2,
+     "X": 4.1,
+     "2": 1.74
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 4.1,
      "X": 4.0,
      "2": 1.76
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 3.8,
-     "X": 4.0,
-     "2": 1.79
-    },
     "cambio_pct": {
-     "1": 7.9,
-     "X": 0.0,
-     "2": -1.7
+     "1": 10.5,
+     "X": 2.5,
+     "2": -2.8
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2026-12-30T19:30:00.000Z",
@@ -4283,22 +4311,22 @@
     },
     "primera_t": "2026-12-24T14:54:20+00:00",
     "actual": {
+     "1": 3.5,
+     "X": 3.85,
+     "2": 1.96
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 3.4,
      "X": 3.8,
      "2": 2.01
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 3.6,
-     "X": 3.8,
-     "2": 1.909
-    },
     "cambio_pct": {
-     "1": -5.6,
-     "X": 0.0,
-     "2": 5.3
+     "1": -2.8,
+     "X": 1.3,
+     "2": 2.7
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2026-12-30T19:30:00.000Z",
@@ -4311,22 +4339,22 @@
     },
     "primera_t": "2026-12-24T14:54:20+00:00",
     "actual": {
+     "1": 7.0,
+     "X": 4.5,
+     "2": 1.48
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 6.5,
      "X": 4.5,
      "2": 1.48
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 5.5,
-     "X": 4.0,
-     "2": 1.55
-    },
     "cambio_pct": {
-     "1": 18.2,
+     "1": 27.3,
      "X": 12.5,
      "2": -4.5
     },
-    "cambios": 3
+    "cambios": 4
    },
    {
     "fecha": "2026-12-30T19:30:00.000Z",
@@ -4339,22 +4367,22 @@
     },
     "primera_t": "2026-12-24T14:54:20+00:00",
     "actual": {
+     "1": 1.58,
+     "X": 4.33,
+     "2": 5.25
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.56,
      "X": 4.4,
      "2": 5.5
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 1.6,
-     "X": 4.0,
+    "cambio_pct": {
+     "1": -1.2,
+     "X": 8.3,
      "2": 5.0
     },
-    "cambio_pct": {
-     "1": -2.5,
-     "X": 10.0,
-     "2": 10.0
-    },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2026-12-30T19:30:00.000Z",
@@ -4367,22 +4395,22 @@
     },
     "primera_t": "2026-12-24T14:54:20+00:00",
     "actual": {
+     "1": 2.1,
+     "X": 3.55,
+     "2": 3.4
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 2.05,
      "X": 3.55,
      "2": 3.4
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 2.05,
-     "X": 3.5,
-     "2": 3.3
-    },
     "cambio_pct": {
-     "1": 0.0,
+     "1": 2.4,
      "X": 1.4,
      "2": 3.0
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2026-12-30T20:15:00.000Z",
@@ -4424,21 +4452,21 @@
     "primera_t": "2026-12-24T14:54:20+00:00",
     "actual": {
      "1": 5.25,
+     "X": 4.4,
+     "2": 1.58
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 5.25,
      "X": 4.6,
      "2": 1.54
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 4.5,
-     "X": 4.2,
-     "2": 1.64
-    },
     "cambio_pct": {
      "1": 21.2,
-     "X": 9.5,
-     "2": -7.6
+     "X": 4.8,
+     "2": -5.2
     },
-    "cambios": 2
+    "cambios": 3
    },
    {
     "fecha": "2027-01-01T20:00:00.000Z",
@@ -4475,22 +4503,22 @@
     },
     "primera_t": "2026-12-26T14:16:10+00:00",
     "actual": {
+     "1": 2.7,
+     "X": 3.1,
+     "2": 2.8
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 2.57,
      "X": 3.0,
      "2": 2.7
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 2.65,
-     "X": 3.0,
-     "2": 2.75
-    },
     "cambio_pct": {
-     "1": -3.0,
-     "X": 0.0,
-     "2": -1.8
+     "1": 1.9,
+     "X": 3.3,
+     "2": 1.8
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2027-01-02T12:30:00.000Z",
@@ -4503,18 +4531,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.66,
+     "X": 4.3,
+     "2": 4.5
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.61,
      "X": 4.0,
      "2": 4.5
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 3.1,
+     "X": 7.5,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T13:00:00.000Z",
@@ -4528,21 +4560,21 @@
     "primera_t": "2026-12-26T14:16:10+00:00",
     "actual": {
      "1": 4.5,
+     "X": 4.0,
+     "2": 1.72
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 4.5,
      "X": 3.75,
      "2": 1.66
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 4.5,
-     "X": 3.95,
-     "2": 1.72
-    },
     "cambio_pct": {
      "1": 0.0,
-     "X": -5.1,
-     "2": -3.5
+     "X": 1.3,
+     "2": 0.0
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2027-01-02T14:00:00.000Z",
@@ -4557,20 +4589,20 @@
     "actual": {
      "1": 3.4,
      "X": 4.0,
-     "2": 1.86
+     "2": 1.96
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
+    "actual_desde": "2026-12-29T15:45:50+00:00",
     "anterior": {
-     "1": 3.3,
+     "1": 3.4,
      "X": 4.0,
-     "2": 2.0
+     "2": 1.86
     },
     "cambio_pct": {
      "1": 3.0,
      "X": 0.0,
-     "2": -7.0
+     "2": -2.0
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2027-01-02T14:00:00.000Z",
@@ -4584,21 +4616,21 @@
     "primera_t": "2026-12-26T14:16:10+00:00",
     "actual": {
      "1": 2.2,
+     "X": 3.3,
+     "2": 3.2
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 2.2,
      "X": 3.35,
      "2": 3.2
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": {
-     "1": 2.2,
-     "X": 3.25,
-     "2": 3.25
-    },
     "cambio_pct": {
      "1": 0.0,
-     "X": 3.1,
+     "X": 1.5,
      "2": -1.5
     },
-    "cambios": 1
+    "cambios": 2
    },
    {
     "fecha": "2027-01-02T15:00:00.000Z",
@@ -4635,18 +4667,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.62,
+     "X": 4.3,
+     "2": 5.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.57,
      "X": 3.9,
      "2": 5.0
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 3.2,
+     "X": 10.3,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T15:00:00.000Z",
@@ -4683,18 +4719,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.92,
+     "X": 3.6,
+     "2": 3.85
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.86,
      "X": 3.5,
      "2": 3.6
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 3.2,
+     "X": 2.9,
+     "2": 6.9
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T15:00:00.000Z",
@@ -4731,18 +4771,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 2.5,
+     "X": 3.45,
+     "2": 2.7
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 2.4,
      "X": 3.3,
      "2": 2.65
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 4.2,
+     "X": 4.5,
+     "2": 1.9
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T16:00:00.000Z",
@@ -4756,17 +4800,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 2.55,
+     "X": 3.7,
+     "2": 2.55
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 2.55,
      "X": 3.25,
      "2": 2.55
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
+     "X": 13.8,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T17:00:00.000Z",
@@ -4779,18 +4827,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.41,
+     "X": 5.6,
+     "2": 5.75
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.35,
      "X": 5.0,
      "2": 6.25
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 4.4,
+     "X": 12.0,
+     "2": -8.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T17:30:00.000Z",
@@ -4803,18 +4855,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.64,
+     "X": 4.2,
+     "2": 4.75
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.61,
      "X": 3.9,
      "2": 4.75
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 1.9,
+     "X": 7.7,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T17:30:00.000Z",
@@ -4852,17 +4908,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 5.0,
+     "X": 3.95,
+     "2": 1.7
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 5.0,
      "X": 3.7,
      "2": 1.66
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "X": 6.8,
+     "2": 2.4
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T20:00:00.000Z",
@@ -4899,18 +4959,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.72,
+     "X": 3.9,
+     "2": 4.75
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.66,
      "X": 3.6,
      "2": 4.75
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 3.6,
+     "X": 8.3,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T20:00:00.000Z",
@@ -4923,18 +4987,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.88,
+     "X": 3.95,
+     "2": 3.7
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.92,
      "X": 3.8,
      "2": 3.7
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": -2.1,
+     "X": 3.9,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T20:00:00.000Z",
@@ -4947,18 +5015,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.5,
+     "X": 4.7,
+     "2": 6.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.45,
      "X": 4.2,
      "2": 6.0
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 3.4,
+     "X": 11.9,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-02T20:00:00.000Z",
@@ -4972,17 +5044,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 3.6,
+     "X": 3.9,
+     "2": 1.94
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 3.6,
      "X": 3.6,
      "2": 1.86
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "X": 8.3,
+     "2": 4.3
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T11:30:00.000Z",
@@ -4995,18 +5071,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.22,
+     "X": 7.5,
+     "2": 11.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.17,
      "X": 6.5,
      "2": 11.0
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 4.3,
+     "X": 15.4,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T13:00:00.000Z",
@@ -5020,17 +5100,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 1.86,
+     "X": 4.0,
+     "2": 4.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 1.86,
      "X": 3.75,
      "2": 3.6
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "X": 6.7,
+     "2": 11.1
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T14:00:00.000Z",
@@ -5067,18 +5151,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.28,
+     "X": 6.25,
+     "2": 10.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.19,
      "X": 6.0,
      "2": 12.0
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 7.6,
+     "X": 4.2,
+     "2": -16.7
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T14:00:00.000Z",
@@ -5092,17 +5180,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 3.25,
+     "X": 3.75,
+     "2": 2.05
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 3.25,
      "X": 3.6,
      "2": 2.01
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "X": 4.2,
+     "2": 2.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T14:00:00.000Z",
@@ -5116,17 +5208,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 4.0,
+     "X": 3.65,
+     "2": 1.92
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 4.0,
      "X": 3.5,
      "2": 1.86
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "X": 4.3,
+     "2": 3.2
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T15:15:00.000Z",
@@ -5139,18 +5235,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.09,
+     "X": 12.5,
+     "2": 23.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.08,
      "X": 9.5,
      "2": 21.0
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 0.9,
+     "X": 31.6,
+     "2": 9.5
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T16:15:00.000Z",
@@ -5163,18 +5263,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.92,
+     "X": 3.65,
+     "2": 4.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.86,
      "X": 3.4,
      "2": 4.0
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 3.2,
+     "X": 7.4,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T16:15:00.000Z",
@@ -5187,18 +5291,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.34,
+     "X": 5.7,
+     "2": 8.5
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.3,
      "X": 4.75,
      "2": 8.5
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
+     "1": 3.1,
+     "X": 20.0,
      "2": 0.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T16:30:00.000Z",
@@ -5235,18 +5343,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 7.0,
+     "X": 5.0,
+     "2": 1.41
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 7.5,
      "X": 4.75,
      "2": 1.33
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": -6.7,
+     "X": 5.3,
+     "2": 6.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T17:30:00.000Z",
@@ -5259,18 +5371,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 2.45,
+     "X": 3.65,
+     "2": 2.55
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 2.5,
      "X": 3.5,
      "2": 2.5
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": -2.0,
+     "X": 4.3,
+     "2": 2.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T17:30:00.000Z",
@@ -5283,18 +5399,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 4.2,
+     "X": 4.3,
+     "2": 1.7
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 4.1,
      "X": 4.1,
      "2": 1.68
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": 2.4,
+     "X": 4.9,
+     "2": 1.2
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T19:45:00.000Z",
@@ -5307,18 +5427,22 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 3.8,
+     "X": 3.45,
+     "2": 2.0
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 4.33,
      "X": 3.5,
      "2": 1.79
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
-     "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "1": -12.2,
+     "X": -1.4,
+     "2": 11.7
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T19:45:00.000Z",
@@ -5332,17 +5456,21 @@
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
      "1": 5.0,
+     "X": 4.6,
+     "2": 1.58
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
+     "1": 5.0,
      "X": 4.5,
      "2": 1.49
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
-    "anterior": null,
     "cambio_pct": {
      "1": 0.0,
-     "X": 0.0,
-     "2": 0.0
+     "X": 2.2,
+     "2": 6.0
     },
-    "cambios": 0
+    "cambios": 1
    },
    {
     "fecha": "2027-01-03T20:00:00.000Z",
@@ -5355,11 +5483,39 @@
     },
     "primera_t": "2026-12-28T12:49:12+00:00",
     "actual": {
+     "1": 1.92,
+     "X": 3.6,
+     "2": 4.1
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
+    "anterior": {
      "1": 1.81,
      "X": 3.5,
      "2": 4.1
     },
-    "actual_desde": "2026-12-28T12:49:12+00:00",
+    "cambio_pct": {
+     "1": 6.1,
+     "X": 2.9,
+     "2": 0.0
+    },
+    "cambios": 1
+   },
+   {
+    "fecha": "2027-01-04T20:00:00.000Z",
+    "local": "Betis",
+    "visitante": "Alavés",
+    "primera": {
+     "1": 1.62,
+     "X": 3.9,
+     "2": 4.5
+    },
+    "primera_t": "2026-12-29T15:45:50+00:00",
+    "actual": {
+     "1": 1.62,
+     "X": 3.9,
+     "2": 4.5
+    },
+    "actual_desde": "2026-12-29T15:45:50+00:00",
     "anterior": null,
     "cambio_pct": {
      "1": 0.0,
@@ -5378,19 +5534,19 @@
     "cuota": 1.5,
     "casa": "bet365"
    },
-   "id1000000872478814|Más de 2,5 goles en el partido": {
+   "id1000000872478814|Elche o empate": {
+    "cuota": 1.54,
+    "casa": "Winamax"
+   },
+   "id1000001772221538|Brentford: menos de 5,5 córners": {
     "cuota": 1.72,
     "casa": "bet365"
    },
-   "id1000001772221544|Arsenal: menos de 6,5 córners": {
+   "id1000001772221550|Sunderland: más de 0,5 goles": {
     "cuota": 1.5,
     "casa": "bet365"
    },
-   "id1000001772221548|Chelsea: menos de 2,5 goles": {
-    "cuota": 1.5,
-    "casa": "bet365"
-   },
-   "id1000001772221570|Menos de 3,5 goles en el partido": {
+   "id1000001772221568|Coventry: más de 2,5 córners": {
     "cuota": 1.66,
     "casa": "bet365"
    },
@@ -5399,8 +5555,8 @@
     "casa": "Winamax"
    },
    "seriea-2027-01-03-udinese-atalanta|Gana Atalanta BC": {
-    "cuota": 2.01,
-    "casa": "bet365"
+    "cuota": 2.05,
+    "casa": "Winamax"
    }
   }
  }

@@ -467,6 +467,123 @@
     "estado": "pendiente"
   },
   {
+    "id_partido": "id1000001772221568",
+    "fecha": "2027-01-02T15:00:00.000Z",
+    "local": "Liverpool",
+    "visitante": "Coventry",
+    "local_fd": "Liverpool",
+    "visitante_fd": "Coventry",
+    "texto": "Coventry: más de 2,5 córners",
+    "categoria": "córners",
+    "cuota": 1.66,
+    "casa": "bet365",
+    "probabilidad": 67.9,
+    "valor": 12.6,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Corners",
+        "alcance": "Visitante",
+        "linea": 2.5,
+        "mas": true
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 3,9 córners del Coventry. La línea es 2,5, así que calcula un 67,9 % de que haya más de 2,5. La cuota 1,66 de bet365 equivale a un 60,2 %: es lo que cree la casa. El modelo le da un 67,9 %, por eso el pick tiene un valor de +12,6 %.",
+      "prob_casa": 60.2,
+      "estadistica": "córners",
+      "esperado_local": 7.3,
+      "esperado_visitante": 3.87,
+      "cuotas": [
+        {
+          "casa": "bet365",
+          "cuota": 1.66
+        }
+      ],
+      "forma_local": "VDEVE",
+      "forma_visitante": "VDDED",
+      "titulo_local": "Liverpool en casa",
+      "titulo_visitante": "Coventry fuera",
+      "etiqueta_local": "córners en contra",
+      "etiqueta_visitante": "córners a favor",
+      "ultimos_local": [
+        {
+          "fecha": "19/12",
+          "rival": "Tottenham",
+          "marcador": "2-1",
+          "resultado": "V",
+          "dato": 5.0
+        },
+        {
+          "fecha": "12/12",
+          "rival": "Leeds",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 3.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Sunderland",
+          "marcador": "2-1",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "22/11",
+          "rival": "Man United",
+          "marcador": "4-0",
+          "resultado": "V",
+          "dato": 5.0
+        },
+        {
+          "fecha": "01/11",
+          "rival": "Arsenal",
+          "marcador": "0-1",
+          "resultado": "D",
+          "dato": 4.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "19/12",
+          "rival": "Bournemouth",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 3.0
+        },
+        {
+          "fecha": "05/12",
+          "rival": "Man United",
+          "marcador": "3-1",
+          "resultado": "D",
+          "dato": 5.0
+        },
+        {
+          "fecha": "28/11",
+          "rival": "Leeds",
+          "marcador": "3-0",
+          "resultado": "D",
+          "dato": 3.0
+        },
+        {
+          "fecha": "06/11",
+          "rival": "Everton",
+          "marcador": "3-1",
+          "resultado": "D",
+          "dato": 2.0
+        },
+        {
+          "fecha": "19/10",
+          "rival": "Tottenham",
+          "marcador": "3-1",
+          "resultado": "D",
+          "dato": 4.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000000872478818",
     "fecha": "2027-01-02T13:00:00.000Z",
     "local": "Rayo Vallecano",
@@ -826,6 +943,248 @@
     "estado": "pendiente"
   },
   {
+    "id_partido": "id1000001772221550",
+    "fecha": "2026-12-30T19:30:00.000Z",
+    "local": "Manchester United",
+    "visitante": "Sunderland",
+    "local_fd": "Man United",
+    "visitante_fd": "Sunderland",
+    "texto": "Sunderland: más de 0,5 goles",
+    "categoria": "goles",
+    "cuota": 1.5,
+    "casa": "bet365",
+    "probabilidad": 72.9,
+    "valor": 9.3,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Goles",
+        "alcance": "Visitante",
+        "linea": 0.5,
+        "mas": true
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 1,3 goles del Sunderland. La línea es 0,5, así que calcula un 72,9 % de que haya más de 0,5. La cuota 1,50 de bet365 equivale a un 66,7 %: es lo que cree la casa. El modelo le da un 72,9 %, por eso el pick tiene un valor de +9,3 %.",
+      "prob_casa": 66.7,
+      "estadistica": "goles",
+      "esperado_local": 1.88,
+      "esperado_visitante": 1.31,
+      "cuotas": [
+        {
+          "casa": "bet365",
+          "cuota": 1.5
+        },
+        {
+          "casa": "Winamax",
+          "cuota": 1.5
+        }
+      ],
+      "forma_local": "DVDDV",
+      "forma_visitante": "DVEEV",
+      "titulo_local": "Manchester United en casa",
+      "titulo_visitante": "Sunderland fuera",
+      "etiqueta_local": "goles encajados",
+      "etiqueta_visitante": "goles marcados",
+      "ultimos_local": [
+        {
+          "fecha": "27/12",
+          "rival": "Nott'm Forest",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 0.0
+        },
+        {
+          "fecha": "05/12",
+          "rival": "Coventry",
+          "marcador": "3-1",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "28/11",
+          "rival": "Brentford",
+          "marcador": "0-4",
+          "resultado": "D",
+          "dato": 4.0
+        },
+        {
+          "fecha": "08/11",
+          "rival": "Aston Villa",
+          "marcador": "4-4",
+          "resultado": "E",
+          "dato": 4.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Bournemouth",
+          "marcador": "0-3",
+          "resultado": "D",
+          "dato": 3.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "26/12",
+          "rival": "Everton",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "06/12",
+          "rival": "Newcastle",
+          "marcador": "0-1",
+          "resultado": "V",
+          "dato": 1.0
+        },
+        {
+          "fecha": "02/12",
+          "rival": "Liverpool",
+          "marcador": "2-1",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Aston Villa",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 0.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Coventry",
+          "marcador": "3-1",
+          "resultado": "D",
+          "dato": 1.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
+    "id_partido": "id1000001772221538",
+    "fecha": "2026-12-30T19:30:00.000Z",
+    "local": "Coventry",
+    "visitante": "Brentford",
+    "local_fd": "Coventry",
+    "visitante_fd": "Brentford",
+    "texto": "Brentford: menos de 5,5 córners",
+    "categoria": "córners",
+    "cuota": 1.72,
+    "casa": "bet365",
+    "probabilidad": 72.5,
+    "valor": 24.7,
+    "apuesta": {
+      "MasMenos": {
+        "est": "Corners",
+        "alcance": "Visitante",
+        "linea": 5.5,
+        "mas": false
+      }
+    },
+    "liga": "Premier League",
+    "detalle": {
+      "explicacion": "El modelo espera 4,2 córners del Brentford. La línea es 5,5, así que calcula un 72,5 % de que haya menos de 5,5. La cuota 1,72 de bet365 equivale a un 58,1 %: es lo que cree la casa. El modelo le da un 72,5 %, por eso el pick tiene un valor de +24,7 %.",
+      "prob_casa": 58.1,
+      "estadistica": "córners",
+      "esperado_local": 4.77,
+      "esperado_visitante": 4.24,
+      "cuotas": [
+        {
+          "casa": "bet365",
+          "cuota": 1.72
+        },
+        {
+          "casa": "Winamax",
+          "cuota": 1.66
+        }
+      ],
+      "forma_local": "VDDED",
+      "forma_visitante": "EEVDE",
+      "titulo_local": "Coventry en casa",
+      "titulo_visitante": "Brentford fuera",
+      "etiqueta_local": "córners en contra",
+      "etiqueta_visitante": "córners a favor",
+      "ultimos_local": [
+        {
+          "fecha": "27/12",
+          "rival": "Chelsea",
+          "marcador": "1-3",
+          "resultado": "D",
+          "dato": 1.0
+        },
+        {
+          "fecha": "13/12",
+          "rival": "Aston Villa",
+          "marcador": "0-6",
+          "resultado": "D",
+          "dato": 6.0
+        },
+        {
+          "fecha": "01/12",
+          "rival": "Ipswich",
+          "marcador": "2-0",
+          "resultado": "V",
+          "dato": 7.0
+        },
+        {
+          "fecha": "21/11",
+          "rival": "Crystal Palace",
+          "marcador": "3-2",
+          "resultado": "V",
+          "dato": 6.0
+        },
+        {
+          "fecha": "31/10",
+          "rival": "Sunderland",
+          "marcador": "3-1",
+          "resultado": "V",
+          "dato": 4.0
+        }
+      ],
+      "ultimos_visitante": [
+        {
+          "fecha": "26/12",
+          "rival": "Ipswich",
+          "marcador": "0-0",
+          "resultado": "E",
+          "dato": 3.0
+        },
+        {
+          "fecha": "12/12",
+          "rival": "Fulham",
+          "marcador": "0-2",
+          "resultado": "V",
+          "dato": 2.0
+        },
+        {
+          "fecha": "28/11",
+          "rival": "Man United",
+          "marcador": "0-4",
+          "resultado": "V",
+          "dato": 5.0
+        },
+        {
+          "fecha": "08/11",
+          "rival": "Brighton",
+          "marcador": "2-0",
+          "resultado": "D",
+          "dato": 3.0
+        },
+        {
+          "fecha": "25/10",
+          "rival": "Hull",
+          "marcador": "1-1",
+          "resultado": "E",
+          "dato": 6.0
+        }
+      ]
+    },
+    "estado": "pendiente"
+  },
+  {
     "id_partido": "id1000001772221546",
     "fecha": "2026-12-29T19:30:00.000Z",
     "local": "Hull City",
@@ -1069,7 +1428,7 @@
         }
       ]
     },
-    "estado": "pendiente"
+    "estado": "acierto"
   },
   {
     "id_partido": "id1000001772221518",
@@ -1190,7 +1549,7 @@
         }
       ]
     },
-    "estado": "pendiente"
+    "estado": "acierto"
   },
   {
     "id_partido": "id1000001772221526",
@@ -1311,7 +1670,7 @@
         }
       ]
     },
-    "estado": "pendiente"
+    "estado": "acierto"
   },
   {
     "id_partido": "id1000001772221522",
@@ -1432,7 +1791,7 @@
         }
       ]
     },
-    "estado": "pendiente"
+    "estado": "acierto"
   },
   {
     "id_partido": "id1000001772221524",
@@ -1549,7 +1908,7 @@
         }
       ]
     },
-    "estado": "pendiente"
+    "estado": "fallo"
   },
   {
     "id_partido": "id1000000872478792",
